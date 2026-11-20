@@ -2,7 +2,7 @@ AC_PREREQ([2.71])
 
 AC_INIT(
   [libfsapfs],
-  [20261111],
+  [20261120],
   [https://github.com/libyal/libfsapfs/issues])
 
 AC_CONFIG_SRCDIR(
