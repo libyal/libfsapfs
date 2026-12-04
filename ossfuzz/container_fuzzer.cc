@@ -36,32 +36,32 @@ extern "C" {
  */
 LIBFSAPFS_EXTERN \
 int libfsapfs_check_container_signature_file_io_handle(
-      libbfio_handle_t *file_io_handle,
-      libfsapfs_error_t **error );
+     libbfio_handle_t *file_io_handle,
+     libfsapfs_error_t **error );
 
 /* Determines if a file contains an APFS volume signature using a Basic File IO (bfio) handle
  * Returns 1 if true, 0 if not or -1 on error
  */
 LIBFSAPFS_EXTERN \
 int libfsapfs_check_volume_signature_file_io_handle(
-      libbfio_handle_t *file_io_handle,
-      libfsapfs_error_t **error );
+     libbfio_handle_t *file_io_handle,
+     libfsapfs_error_t **error );
 
 /* Opens a container using a Basic File IO (bfio) handle
  * Returns 1 if successful or -1 on error
  */
 LIBFSAPFS_EXTERN \
 int libfsapfs_container_open_file_io_handle(
-      libfsapfs_container_t *container,
-      libbfio_handle_t *file_io_handle,
-      int access_flags,
-      libfsapfs_error_t **error );
+     libfsapfs_container_t *container,
+     libbfio_handle_t *file_io_handle,
+     int access_flags,
+     libfsapfs_error_t **error );
 
 #endif /* !defined( LIBFSAPFS_HAVE_BFIO ) */
 
 int LLVMFuzzerTestOneInput(
-      const uint8_t *data,
-      size_t size )
+     const uint8_t *data,
+     size_t size )
 {
 	uint8_t container_identifier[ 16 ];
 
@@ -127,8 +127,8 @@ int LLVMFuzzerTestOneInput(
 		goto on_error_libfsapfs;
 	}
 	is_locked = libfsapfs_container_is_locked(
-	               container,
-	               NULL );
+	             container,
+	             NULL );
 
 	if( is_locked == -1 )
 	{

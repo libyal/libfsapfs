@@ -2323,6 +2323,17 @@ int libfsapfs_volume_set_utf8_recovery_password(
 	}
 	internal_volume = (libfsapfs_internal_volume_t *) volume;
 
+	if( utf8_string == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid UTF-8 string.",
+		 function );
+
+		return( -1 );
+	}
 #if defined( HAVE_LIBFSAPFS_MULTI_THREAD_SUPPORT )
 	if( libcthreads_read_write_lock_grab_for_write(
 	     internal_volume->read_write_lock,
@@ -2481,6 +2492,17 @@ int libfsapfs_volume_set_utf16_recovery_password(
 	}
 	internal_volume = (libfsapfs_internal_volume_t *) volume;
 
+	if( utf16_string == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid UTF-16 string.",
+		 function );
+
+		return( -1 );
+	}
 #if defined( HAVE_LIBFSAPFS_MULTI_THREAD_SUPPORT )
 	if( libcthreads_read_write_lock_grab_for_write(
 	     internal_volume->read_write_lock,
@@ -3531,7 +3553,7 @@ int libfsapfs_volume_get_snapshot_by_index(
 		 function,
 		 snapshot_index );
 
-		return( -1 );
+		goto on_error;
 	}
 	if( snapshot_metadata == NULL )
 	{

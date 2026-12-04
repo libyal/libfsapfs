@@ -1,6 +1,6 @@
 dnl Checks for libhmac required headers and functions
 dnl
-dnl Version: 20240520
+dnl Version: 20261204
 
 dnl Function to detect if libhmac is available
 dnl ac_libhmac_dummy is used to prevent AC_CHECK_LIB adding unnecessary -l<library> arguments
@@ -20,7 +20,7 @@ AC_DEFUN([AX_LIBHMAC_CHECK_LIB],
         [test "x$cross_compiling" != "xyes" && test "x$PKGCONFIG" != "x"],
         [PKG_CHECK_MODULES(
           [libhmac],
-          [libhmac >= 20200104],
+          [libhmac >= 20240417],
           [ac_cv_libhmac=yes],
           [ac_cv_libhmac=check])
         ])
@@ -44,26 +44,26 @@ AC_DEFUN([AX_LIBHMAC_CHECK_LIB],
           [libhmac],
           [hmac],
           [[libhmac_get_version],
-           [libhmac_md5_initialize],
-           [libhmac_md5_update],
-           [libhmac_md5_finalize],
-           [libhmac_md5_free],
-           [libhmac_sha1_initialize],
-           [libhmac_sha1_update],
-           [libhmac_sha1_finalize],
-           [libhmac_sha1_free],
-           [libhmac_sha224_initialize],
-           [libhmac_sha224_update],
-           [libhmac_sha224_finalize],
-           [libhmac_sha224_free],
-           [libhmac_sha256_initialize],
-           [libhmac_sha256_update],
-           [libhmac_sha256_finalize],
-           [libhmac_sha256_free],
-           [libhmac_sha512_initialize],
-           [libhmac_sha512_update],
-           [libhmac_sha512_finalize],
-           [libhmac_sha512_free]])
+           [libhmac_md5_context_initialize],
+           [libhmac_md5_context_update],
+           [libhmac_md5_context_finalize],
+           [libhmac_md5_context_free],
+           [libhmac_sha1_context_initialize],
+           [libhmac_sha1_context_update],
+           [libhmac_sha1_context_finalize],
+           [libhmac_sha1_context_free],
+           [libhmac_sha224_context_initialize],
+           [libhmac_sha224_context_update],
+           [libhmac_sha224_context_finalize],
+           [libhmac_sha224_context_free],
+           [libhmac_sha256_context_initialize],
+           [libhmac_sha256_context_update],
+           [libhmac_sha256_context_finalize],
+           [libhmac_sha256_context_free],
+           [libhmac_sha512_context_initialize],
+           [libhmac_sha512_context_update],
+           [libhmac_sha512_context_finalize],
+           [libhmac_sha512_context_free]])
 
         ac_cv_libhmac_LIBADD="-lhmac"])
       ])

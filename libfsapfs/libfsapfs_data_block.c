@@ -24,13 +24,13 @@
 #include <memory.h>
 #include <types.h>
 
+#include "libfsapfs_data_block.h"
 #include "libfsapfs_definitions.h"
 #include "libfsapfs_encryption_context.h"
 #include "libfsapfs_io_handle.h"
 #include "libfsapfs_libbfio.h"
 #include "libfsapfs_libcerror.h"
 #include "libfsapfs_libcnotify.h"
-#include "libfsapfs_data_block.h"
 
 /* Creates data block
  * Make sure the value data_block is referencing, is set to NULL

@@ -252,6 +252,7 @@ int pyfsapfs_container_init(
 {
 	libcerror_error_t *error = NULL;
 	static char *function    = "pyfsapfs_container_init";
+	int result               = 0;
 
 	if( pyfsapfs_container == NULL )
 	{
@@ -267,9 +268,15 @@ int pyfsapfs_container_init(
 	pyfsapfs_container->container      = NULL;
 	pyfsapfs_container->file_io_handle = NULL;
 
-	if( libfsapfs_container_initialize(
-	     &( pyfsapfs_container->container ),
-	     &error ) != 1 )
+	Py_BEGIN_ALLOW_THREADS
+
+	result = libfsapfs_container_initialize(
+	          &( pyfsapfs_container->container ),
+	          &error );
+
+	Py_END_ALLOW_THREADS
+
+	if( result != 1 )
 	{
 		pyfsapfs_error_raise(
 		 error,
@@ -357,7 +364,7 @@ void pyfsapfs_container_free(
 		}
 	}
 	ob_type->tp_free(
-	 (PyObject*) pyfsapfs_container );
+	 (PyObject *) pyfsapfs_container );
 }
 
 /* Signals the container to abort the current activity
@@ -703,8 +710,7 @@ PyObject *pyfsapfs_container_open_file_object(
 	}
 	if( pyfsapfs_container->file_io_handle != NULL )
 	{
-		pyfsapfs_error_raise(
-		 error,
+		PyErr_Format(
 		 PyExc_IOError,
 		 "%s: invalid container - file IO handle already set.",
 		 function );
@@ -1130,9 +1136,13 @@ PyObject *pyfsapfs_container_get_volume_by_index(
 on_error:
 	if( volume != NULL )
 	{
+		Py_BEGIN_ALLOW_THREADS
+
 		libfsapfs_volume_free(
 		 &volume,
 		 NULL );
+
+		Py_END_ALLOW_THREADS
 	}
 	return( NULL );
 }
@@ -1218,8 +1228,7 @@ PyObject *pyfsapfs_container_get_volumes(
 
 	if( sequence_object == NULL )
 	{
-		pyfsapfs_error_raise(
-		 error,
+		PyErr_Format(
 		 PyExc_MemoryError,
 		 "%s: unable to create sequence object.",
 		 function );

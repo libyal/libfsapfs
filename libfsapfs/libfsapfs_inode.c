@@ -777,6 +777,7 @@ int libfsapfs_inode_read_value_data(
 						 "\n" );
 					}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 					break;
 
 				case 14:
@@ -807,6 +808,7 @@ int libfsapfs_inode_read_value_data(
 						 "\n" );
 					}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 					break;
 
 				default:

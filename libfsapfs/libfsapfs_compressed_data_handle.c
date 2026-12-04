@@ -843,7 +843,7 @@ on_error:
  */
 ssize_t libfsapfs_compressed_data_handle_read_segment_data(
          libfsapfs_compressed_data_handle_t *data_handle,
-         intptr_t *file_io_handle,
+         intptr_t *file_io_handle LIBFSAPFS_ATTRIBUTE_UNUSED,
          int segment_index,
          int segment_file_index LIBFSAPFS_ATTRIBUTE_UNUSED,
          uint8_t *segment_data,

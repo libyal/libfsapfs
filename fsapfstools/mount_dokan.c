@@ -386,7 +386,7 @@ int __stdcall mount_dokan_CreateFile(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		 "%s: %ls\n",
+		 "%s: %" PRIs_SYSTEM "\n",
 		 function,
 		 path );
 	}
@@ -475,7 +475,7 @@ int __stdcall mount_dokan_CreateFile(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve file entry for path: %ls.",
+		 "%s: unable to retrieve file entry for path: %" PRIs_SYSTEM ".",
 		 function,
 		 path );
 
@@ -584,7 +584,7 @@ NTSTATUS __stdcall mount_dokan_ZwCreateFile(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve file entry for path: %ls.",
+		 "%s: unable to retrieve file entry for path: %" PRIs_SYSTEM ".",
 		 function,
 		 path );
 
@@ -624,7 +624,7 @@ int __stdcall mount_dokan_OpenDirectory(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		 "%s: %ls\n",
+		 "%s: %" PRIs_SYSTEM "\n",
 		 function,
 		 path );
 	}
@@ -678,7 +678,7 @@ int __stdcall mount_dokan_OpenDirectory(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve file entry for path: %ls.",
+		 "%s: unable to retrieve file entry for path: %" PRIs_SYSTEM ".",
 		 function,
 		 path );
 
@@ -722,7 +722,7 @@ NTSTATUS __stdcall mount_dokan_CloseFile(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		 "%s: %ls\n",
+		 "%s: %" PRIs_SYSTEM "\n",
 		 function,
 		 path );
 	}
@@ -814,7 +814,7 @@ NTSTATUS __stdcall mount_dokan_ReadFile(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		 "%s: %ls\n",
+		 "%s: %" PRIs_SYSTEM "\n",
 		 function,
 		 path );
 	}
@@ -966,7 +966,7 @@ NTSTATUS __stdcall mount_dokan_FindFiles(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		 "%s: %ls\n",
+		 "%s: %" PRIs_SYSTEM "\n",
 		 function,
 		 path );
 	}
@@ -994,7 +994,7 @@ NTSTATUS __stdcall mount_dokan_FindFiles(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve file entry for path: %ls.",
+		 "%s: unable to retrieve file entry for path: %" PRIs_SYSTEM ".",
 		 function,
 		 path );
 
@@ -1289,7 +1289,7 @@ NTSTATUS __stdcall mount_dokan_GetFileInformation(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		 "%s: %ls\n",
+		 "%s: %" PRIs_SYSTEM "\n",
 		 function,
 		 path );
 	}
@@ -1317,7 +1317,7 @@ NTSTATUS __stdcall mount_dokan_GetFileInformation(
 		 &error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve file entry for path: %ls.",
+		 "%s: unable to retrieve file entry for path: %" PRIs_SYSTEM ".",
 		 function,
 		 path );
 
@@ -1499,7 +1499,7 @@ NTSTATUS __stdcall mount_dokan_GetVolumeInformation(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		 "%s: %ls\n",
+		 "%s: %" PRIs_SYSTEM "\n",
 		 function,
 		 volume_name );
 	}

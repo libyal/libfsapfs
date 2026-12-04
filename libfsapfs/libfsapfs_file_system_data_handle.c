@@ -27,6 +27,7 @@
 #include "libfsapfs_definitions.h"
 #include "libfsapfs_encryption_context.h"
 #include "libfsapfs_file_extent.h"
+#include "libfsapfs_file_system_data_handle.h"
 #include "libfsapfs_libbfio.h"
 #include "libfsapfs_libcdata.h"
 #include "libfsapfs_libcerror.h"
@@ -34,7 +35,6 @@
 #include "libfsapfs_libfdata.h"
 #include "libfsapfs_profiler.h"
 #include "libfsapfs_unused.h"
-#include "libfsapfs_file_system_data_handle.h"
 
 /* Creates file system data handle
  * Make sure the value file_system_data_handle is referencing, is set to NULL
@@ -184,7 +184,7 @@ int libfsapfs_file_system_data_handle_read_data_block(
 	int64_t profiler_start_timestamp     = 0;
 #endif
 
-	LIBFSAPFS_UNREFERENCED_PARAMETER( read_flags );
+	LIBFSAPFS_UNREFERENCED_PARAMETER( read_flags )
 
 	if( file_system_data_handle == NULL )
 	{

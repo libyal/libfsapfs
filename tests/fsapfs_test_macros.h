@@ -60,14 +60,14 @@
 #define FSAPFS_TEST_ASSERT_EQUAL_INTPTR( name, value, expected_value ) \
 	if( value != expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (0x%08x" PRIjx ") != 0x%08x" PRIjx "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (0x%08" PRIjx ") != 0x%08" PRIjx "\n", __FILE__, __LINE__, name, value, expected_value ); \
 		goto on_error; \
 	}
 
 #define FSAPFS_TEST_ASSERT_NOT_EQUAL_INTPTR( name, value, expected_value ) \
 	if( value == expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (0x%08x" PRIjx ") == 0x%08x" PRIjx "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (0x%08" PRIjx ") == 0x%08" PRIjx "\n", __FILE__, __LINE__, name, value, expected_value ); \
 		goto on_error; \
 	}
 
@@ -88,7 +88,7 @@
 #define FSAPFS_TEST_ASSERT_EQUAL_SIZE( name, value, expected_value ) \
 	if( value != expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (%" PRIzd ") != %" PRIzd "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (%" PRIzu ") != %" PRIzu "\n", __FILE__, __LINE__, name, value, expected_value ); \
 		goto on_error; \
 	}
 
@@ -123,14 +123,14 @@
 #define FSAPFS_TEST_ASSERT_EQUAL_UINT8( name, value, expected_value ) \
 	if( value != expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (%" PRIi8 ") != %" PRIu8 "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (%" PRIu8 ") != %" PRIu8 "\n", __FILE__, __LINE__, name, value, expected_value ); \
 		goto on_error; \
 	}
 
 #define FSAPFS_TEST_ASSERT_LESS_THAN_UINT8( name, value, expected_value ) \
 	if( value >= expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (%" PRIi8 ") >= %" PRIu8 "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (%" PRIu8 ") >= %" PRIu8 "\n", __FILE__, __LINE__, name, value, expected_value ); \
 		goto on_error; \
 	}
 
@@ -151,14 +151,14 @@
 #define FSAPFS_TEST_ASSERT_EQUAL_UINT16( name, value, expected_value ) \
 	if( value != expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (%" PRIi16 ") != %" PRIu16 "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (%" PRIu16 ") != %" PRIu16 "\n", __FILE__, __LINE__, name, value, expected_value ); \
 		goto on_error; \
 	}
 
 #define FSAPFS_TEST_ASSERT_LESS_THAN_UINT16( name, value, expected_value ) \
 	if( value >= expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (%" PRIi16 ") >= %" PRIu16 "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (%" PRIu16 ") >= %" PRIu16 "\n", __FILE__, __LINE__, name, value, expected_value ); \
 		goto on_error; \
 	}
 

@@ -138,6 +138,8 @@ stamp-h[1-9]
 /tests/*.tmp
 /tests/atconfig
 /tests/atlocal
+/tests/fsapfs_test_attributes
+/tests/fsapfs_test_attribute_values
 /tests/fsapfs_test_bit_stream
 /tests/fsapfs_test_btree_entry
 /tests/fsapfs_test_btree_footer
@@ -149,6 +151,7 @@ stamp-h[1-9]
 /tests/fsapfs_test_checksum
 /tests/fsapfs_test_chunk_information_block
 /tests/fsapfs_test_compressed_data_handle
+/tests/fsapfs_test_compressed_data_header
 /tests/fsapfs_test_compression
 /tests/fsapfs_test_container
 /tests/fsapfs_test_container_data_handle
@@ -159,6 +162,7 @@ stamp-h[1-9]
 /tests/fsapfs_test_data_block_data_handle
 /tests/fsapfs_test_data_block_vector
 /tests/fsapfs_test_data_stream
+/tests/fsapfs_test_debug
 /tests/fsapfs_test_deflate
 /tests/fsapfs_test_directory_record
 /tests/fsapfs_test_encryption_context
@@ -185,6 +189,7 @@ stamp-h[1-9]
 /tests/fsapfs_test_object_map
 /tests/fsapfs_test_object_map_btree
 /tests/fsapfs_test_object_map_descriptor
+/tests/fsapfs_test_password
 /tests/fsapfs_test_profiler
 /tests/fsapfs_test_snapshot
 /tests/fsapfs_test_snapshot_metadata

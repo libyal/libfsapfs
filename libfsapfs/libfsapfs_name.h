@@ -25,9 +25,9 @@
 #include <common.h>
 #include <types.h>
 
+#include "libfsapfs_extern.h"
 #include "libfsapfs_libcerror.h"
 #include "libfsapfs_libuna.h"
-#include "libfsapfs_extern.h"
 
 #if defined( __cplusplus )
 extern "C" {

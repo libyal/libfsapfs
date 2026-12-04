@@ -86,25 +86,27 @@ extern "C" {
 
 #elif defined( __pdp11__ )
 #define _BYTE_STREAM_HOST_BYTE_ORDER _BYTE_STREAM_ENDIAN_MIDDLE
-#endif
+#endif /* defined( __BYTE_ORDER__ ) && defined( __ORDER_LITTLE_ENDIAN__ ) && defined( __ORDER_BIG_ENDIAN__ ) && defined( __ORDER_PDP_ENDIAN__ ) */
 
 #if !defined( _BYTE_STREAM_HOST_BYTE_ORDER )
 #error "Unable to determine host byte-order"
 #endif
 
-typedef union byte_stream_float32
+typedef union byte_stream_float32 byte_stream_float32_t;
+
+union byte_stream_float32
 {
 	float floating_point;
 	uint32_t integer;
+};
 
-} byte_stream_float32_t;
+typedef union byte_stream_float64 byte_stream_float64_t;
 
-typedef union byte_stream_float64
+union byte_stream_float64
 {
 	double floating_point;
 	uint64_t integer;
-
-} byte_stream_float64_t;
+};
 
 #define byte_stream_copy_to_uint16_big_endian( byte_stream, value ) \
 	( value )   = ( byte_stream )[ 0 ]; \

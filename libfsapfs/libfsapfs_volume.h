@@ -40,9 +40,9 @@
 #include "libfsapfs_libfdata.h"
 #include "libfsapfs_object_map_btree.h"
 #include "libfsapfs_snapshot_metadata_tree.h"
+#include "libfsapfs_types.h"
 #include "libfsapfs_volume_key_bag.h"
 #include "libfsapfs_volume_superblock.h"
-#include "libfsapfs_types.h"
 
 #if defined( __cplusplus )
 extern "C" {

@@ -194,13 +194,13 @@ int libfsapfs_key_bag_value_read_data(
 #endif
 	key_bag_value->tag = ( (fsapfs_key_bag_value_t *) data )->tag;
 
-	if( ( data[1] & 0x80 ) == 0 )
+	if( ( data[ 1 ] & 0x80 ) == 0 )
 	{
 		key_bag_value->extended_size = 0;
 	}
 	else
 	{
-		key_bag_value->extended_size = data[1] & 0x7f;
+		key_bag_value->extended_size = data[ 1 ] & 0x7f;
 	}
 	if( key_bag_value->extended_size > ( data_size - sizeof( fsapfs_key_bag_value_t ) ) )
 	{
@@ -215,11 +215,11 @@ int libfsapfs_key_bag_value_read_data(
 	}
 	if( key_bag_value->extended_size == 0 )
 	{
-		key_bag_value->data_size = (uint16_t) data[1];
+		key_bag_value->data_size = (uint16_t) data[ 1 ];
 	}
 	else if( key_bag_value->extended_size == 1 )
 	{
-		key_bag_value->data_size = (uint16_t) data[2];
+		key_bag_value->data_size = (uint16_t) data[ 2 ];
 	}
 	else if( key_bag_value->extended_size == 2 )
 	{

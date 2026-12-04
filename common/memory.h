@@ -83,7 +83,7 @@ extern "C" {
 #elif defined( HAVE_REALLOC )
 #define memory_reallocate( buffer, size ) \
 	realloc( (void *) buffer, size )
-#endif
+#endif /* defined( HAVE_GLIB_H ) */
 
 /* Memory free
  */

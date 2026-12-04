@@ -30,20 +30,23 @@ extern "C" {
 
 #if defined( HAVE_MEMORY_TESTS )
 
-/* Memory tests only support x86 or x86-64 architectures */
-#if defined( __x86__ ) || defined( __x86_64__ )
+/* Memory tests only support aarch64, x86 or x86-64 architectures
+ */
+#if defined( __aarch64__ ) || defined( __x86__ ) || defined( __x86_64__ )
 
-/* Memory tests cannot be used in combination with DLLs or CygWin */
+/* Memory tests cannot be used in combination with DLLs or CygWin
+ */
 #if !defined( LIBFSAPFS_DLL_IMPORT ) && !defined( __CYGWIN__ )
 
-/* Memory tests require dlsym */
+/* Memory tests require dlsym
+ */
 #if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ )
 
 #define HAVE_FSAPFS_TEST_MEMORY	1
 
 #endif /* defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) */
 #endif /* !defined( LIBFSAPFS_DLL_IMPORT ) && !defined( __CYGWIN__ ) */
-#endif /* defined( __x86__ ) || defined( __x86_64__ ) */
+#endif /* defined( __aarch64__ ) || defined( __x86__ ) || defined( __x86_64__ ) */
 #endif /* defined( HAVE_MEMORY_TESTS ) */
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )

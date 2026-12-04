@@ -155,7 +155,7 @@ PyTypeObject pyfsapfs_file_entries_type_object = {
  */
 PyObject *pyfsapfs_file_entries_new(
            PyObject *parent_object,
-           PyObject* (*get_item_by_index)(
+           PyObject *(*get_item_by_index)(
                         PyObject *parent_object,
                         int index ),
            int number_of_items )
@@ -291,7 +291,7 @@ void pyfsapfs_file_entries_free(
 		 (PyObject *) sequence_object->parent_object );
 	}
 	ob_type->tp_free(
-	 (PyObject*) sequence_object );
+	 (PyObject *) sequence_object );
 }
 
 /* The file entries len() function

@@ -28,9 +28,13 @@
 
 #include <libhmac_definitions.h>
 #include <libhmac_md5.h>
+#include <libhmac_md5_context.h>
 #include <libhmac_sha1.h>
+#include <libhmac_sha1_context.h>
 #include <libhmac_sha256.h>
+#include <libhmac_sha256_context.h>
 #include <libhmac_sha512.h>
+#include <libhmac_sha512_context.h>
 #include <libhmac_support.h>
 #include <libhmac_types.h>
 

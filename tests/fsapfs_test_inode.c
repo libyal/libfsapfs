@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -597,6 +598,887 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libfsapfs_inode getter functions
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_inode_getters(
+     void )
+{
+	uint8_t utf8_name[ 32 ];
+	uint16_t utf16_name[ 32 ];
+
+	libcerror_error_t *error        = NULL;
+	libfsapfs_inode_t *inode        = NULL;
+	size_t string_size              = 0;
+	uint64_t value_64bit            = 0;
+	int64_t timestamp               = 0;
+	uint32_t major_device_number    = 0;
+	uint32_t minor_device_number    = 0;
+	uint32_t value_32bit            = 0;
+	uint16_t file_mode              = 0;
+	int result                      = 0;
+
+	/* Initialize test
+	 */
+	result = libfsapfs_inode_initialize(
+	          &inode,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_inode_read_key_data(
+	          inode,
+	          fsapfs_test_inode_key_data1,
+	          8,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_inode_read_value_data(
+	          inode,
+	          fsapfs_test_inode_value_data1,
+	          160,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular and error cases for all getters
+	 */
+	result = libfsapfs_inode_get_identifier(
+	          inode,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT64(
+	 "value_64bit",
+	 value_64bit,
+	 (uint64_t) 2 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_inode_get_identifier(
+	          NULL,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_identifier(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_parent_identifier(
+	          inode,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT64(
+	 "value_64bit",
+	 value_64bit,
+	 (uint64_t) 16 );
+
+	result = libfsapfs_inode_get_parent_identifier(
+	          NULL,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_parent_identifier(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_creation_time(
+	          inode,
+	          &timestamp,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_inode_get_creation_time(
+	          NULL,
+	          &timestamp,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_creation_time(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_modification_time(
+	          inode,
+	          &timestamp,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_inode_get_modification_time(
+	          NULL,
+	          &timestamp,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_modification_time(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_inode_change_time(
+	          inode,
+	          &timestamp,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_inode_get_inode_change_time(
+	          NULL,
+	          &timestamp,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_inode_change_time(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_access_time(
+	          inode,
+	          &timestamp,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_inode_get_access_time(
+	          NULL,
+	          &timestamp,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_access_time(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_owner_identifier(
+	          inode,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT32(
+	 "value_32bit",
+	 value_32bit,
+	 (uint32_t) 99 );
+
+	result = libfsapfs_inode_get_owner_identifier(
+	          NULL,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_owner_identifier(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_group_identifier(
+	          inode,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT32(
+	 "value_32bit",
+	 value_32bit,
+	 (uint32_t) 99 );
+
+	result = libfsapfs_inode_get_group_identifier(
+	          NULL,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_group_identifier(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_device_identifier(
+	          inode,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	inode->file_mode         = LIBFSAPFS_FILE_TYPE_CHARACTER_DEVICE;
+	inode->device_identifier = 0x00000102UL;
+
+	result = libfsapfs_inode_get_device_identifier(
+	          inode,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT32(
+	 "value_32bit",
+	 value_32bit,
+	 (uint32_t) 0x00000102UL );
+
+	result = libfsapfs_inode_get_device_number(
+	          inode,
+	          &major_device_number,
+	          &minor_device_number,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT32(
+	 "major_device_number",
+	 major_device_number,
+	 (uint32_t) 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT32(
+	 "minor_device_number",
+	 minor_device_number,
+	 (uint32_t) 2 );
+
+	inode->file_mode         = LIBFSAPFS_FILE_TYPE_BLOCK_DEVICE;
+	inode->device_identifier = 0x03000004UL;
+
+	result = libfsapfs_inode_get_device_number(
+	          inode,
+	          &major_device_number,
+	          &minor_device_number,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT32(
+	 "major_device_number",
+	 major_device_number,
+	 (uint32_t) 3 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT32(
+	 "minor_device_number",
+	 minor_device_number,
+	 (uint32_t) 4 );
+
+	inode->file_mode         = 0x8180;
+	inode->device_identifier = 0;
+
+	result = libfsapfs_inode_get_device_identifier(
+	          NULL,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_device_identifier(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_device_number(
+	          inode,
+	          &major_device_number,
+	          &minor_device_number,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfsapfs_inode_get_device_number(
+	          NULL,
+	          &major_device_number,
+	          &minor_device_number,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_device_number(
+	          inode,
+	          NULL,
+	          &minor_device_number,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_device_number(
+	          inode,
+	          &major_device_number,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_file_mode(
+	          inode,
+	          &file_mode,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT16(
+	 "file_mode",
+	 file_mode,
+	 (uint16_t) 0x8180 );
+
+	result = libfsapfs_inode_get_file_mode(
+	          NULL,
+	          &file_mode,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_file_mode(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_number_of_links(
+	          inode,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_inode_get_number_of_links(
+	          NULL,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_number_of_links(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_utf8_name_size(
+	          inode,
+	          &string_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 15 );
+
+	result = libfsapfs_inode_get_utf8_name(
+	          inode,
+	          utf8_name,
+	          32,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = memory_compare(
+	          utf8_name,
+	          "fseventsd-uuid",
+	          15 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfsapfs_inode_get_utf8_name_size(
+	          NULL,
+	          &string_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_utf8_name(
+	          NULL,
+	          utf8_name,
+	          32,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_utf16_name_size(
+	          inode,
+	          &string_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 15 );
+
+	result = libfsapfs_inode_get_utf16_name(
+	          inode,
+	          utf16_name,
+	          32,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_inode_get_utf16_name_size(
+	          NULL,
+	          &string_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_utf16_name(
+	          NULL,
+	          utf16_name,
+	          32,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_flags(
+	          inode,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_inode_get_flags(
+	          NULL,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_flags(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_data_stream_identifier(
+	          inode,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT64(
+	 "value_64bit",
+	 value_64bit,
+	 (uint64_t) 17 );
+
+	result = libfsapfs_inode_get_data_stream_identifier(
+	          NULL,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_data_stream_identifier(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_data_stream_size(
+	          inode,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT64(
+	 "value_64bit",
+	 value_64bit,
+	 (uint64_t) 36 );
+
+	result = libfsapfs_inode_get_data_stream_size(
+	          NULL,
+	          &value_64bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_inode_get_data_stream_size(
+	          inode,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfsapfs_inode_free(
+	          &inode,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "inode",
+	 inode );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( inode != NULL )
+	{
+		libfsapfs_inode_free(
+		 &inode,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
 /* The main program
@@ -632,17 +1514,9 @@ int main(
 	 "libfsapfs_inode_read_value_data",
 	 fsapfs_test_inode_read_value_data );
 
-/* TODO add tests for libfsapfs_inode_get_identifier */
-
-/* TODO add tests for libfsapfs_inode_get_data_stream_identifier */
-
-/* TODO add tests for libfsapfs_inode_get_utf8_name_size */
-
-/* TODO add tests for libfsapfs_inode_get_utf8_name */
-
-/* TODO add tests for libfsapfs_inode_get_utf16_name_size */
-
-/* TODO add tests for libfsapfs_inode_get_utf16_name */
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_inode_getters",
+	 fsapfs_test_inode_getters );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 

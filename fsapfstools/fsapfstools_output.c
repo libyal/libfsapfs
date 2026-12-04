@@ -131,10 +131,10 @@ void fsapfstools_output_version_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s\n\n",
-         program,
+	 program,
 	 LIBFSAPFS_VERSION_STRING );
 }
 
@@ -152,10 +152,10 @@ void fsapfstools_output_version_detailed_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s (libfsapfs %s",
-         program,
+	 program,
 	 LIBFSAPFS_VERSION_STRING,
 	 LIBFSAPFS_VERSION_STRING );
 
@@ -174,7 +174,7 @@ void fsapfstools_output_version_detailed_fprint(
 	 ", libfdatetime %s",
 	 LIBFDATETIME_VERSION_STRING );
 
-        fprintf(
+	fprintf(
 	 stream,
 	 ")\n\n" );
 }

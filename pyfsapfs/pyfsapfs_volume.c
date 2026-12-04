@@ -414,7 +414,7 @@ void pyfsapfs_volume_free(
 		 pyfsapfs_volume->parent_object );
 	}
 	ob_type->tp_free(
-	 (PyObject*) pyfsapfs_volume );
+	 (PyObject *) pyfsapfs_volume );
 }
 
 /* Unlocks the volume
@@ -1049,9 +1049,13 @@ PyObject *pyfsapfs_volume_get_file_entry_by_identifier(
 on_error:
 	if( file_entry != NULL )
 	{
+		Py_BEGIN_ALLOW_THREADS
+
 		libfsapfs_file_entry_free(
 		 &file_entry,
 		 NULL );
+
+		Py_END_ALLOW_THREADS
 	}
 	return( NULL );
 }
@@ -1221,9 +1225,13 @@ PyObject *pyfsapfs_volume_get_file_entry_by_path(
 on_error:
 	if( file_entry != NULL )
 	{
+		Py_BEGIN_ALLOW_THREADS
+
 		libfsapfs_file_entry_free(
 		 &file_entry,
 		 NULL );
+
+		Py_END_ALLOW_THREADS
 	}
 	return( NULL );
 }

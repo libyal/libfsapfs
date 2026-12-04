@@ -280,7 +280,7 @@ void fsapfstools_getopt_usage_fprint(
       const fsapfstools_option_t *options,
       int number_of_options )
 {
-	const fsapfstools_option_t *option   = NULL;
+	const fsapfstools_option_t *option = NULL;
 	size_t description_length          = 0;
 	size_t largest_string_length       = 0;
 	size_t line_length                 = 0;
@@ -524,8 +524,8 @@ int fsapfstools_getopt_get_options_string(
      size_t options_string_size )
 {
 	const fsapfstools_option_t *option = NULL;
-	size_t options_string_index      = 0;
-	int option_index                 = 0;
+	size_t options_string_index        = 0;
+	int option_index                   = 0;
 
 	if( options == NULL )
 	{

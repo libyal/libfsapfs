@@ -191,6 +191,22 @@ int libfsapfs_snapshot_free(
 		internal_snapshot = (libfsapfs_internal_snapshot_t *) *snapshot;
 		*snapshot         = NULL;
 
+		if( internal_snapshot->volume_superblock != NULL )
+		{
+			if( libfsapfs_volume_superblock_free(
+			     &( internal_snapshot->volume_superblock ),
+			     error ) != 1 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+				 "%s: unable to free volume superblock.",
+				 function );
+
+				result = -1;
+			}
+		}
 #if defined( HAVE_LIBFSAPFS_MULTI_THREAD_SUPPORT )
 		if( libcthreads_read_write_lock_free(
 		     &( internal_snapshot->read_write_lock ),

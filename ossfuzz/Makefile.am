@@ -73,9 +73,9 @@ file_entry_fuzzer_LDADD = \
 	@LIBINTL@
 
 snapshot_fuzzer_SOURCES = \
-	snapshot_fuzzer.cc \
 	ossfuzz_libbfio.h \
-	ossfuzz_libfsapfs.h
+	ossfuzz_libfsapfs.h \
+	snapshot_fuzzer.cc
 
 snapshot_fuzzer_LDADD = \
 	@LIB_FUZZING_ENGINE@ \
@@ -91,9 +91,9 @@ snapshot_fuzzer_LDADD = \
 	@LIBINTL@
 
 volume_fuzzer_SOURCES = \
-	volume_fuzzer.cc \
 	ossfuzz_libbfio.h \
-	ossfuzz_libfsapfs.h
+	ossfuzz_libfsapfs.h \
+	volume_fuzzer.cc
 
 volume_fuzzer_LDADD = \
 	@LIB_FUZZING_ENGINE@ \

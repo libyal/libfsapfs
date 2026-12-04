@@ -119,7 +119,7 @@ PyMethodDef pyfsapfs_extended_attribute_object_methods[] = {
 	  "get_extent(extent_index) -> Tuple(Integer, Integer, Integer)\n"
 	  "\n"
 	  "Retrieves a specific extent.\n"
-          "The extent is a tuple of offset, size and flags." },
+	  "The extent is a tuple of offset, size and flags." },
 
 	/* Sentinel */
 	{ NULL, NULL, 0, NULL }
@@ -400,7 +400,7 @@ void pyfsapfs_extended_attribute_free(
 		 pyfsapfs_extended_attribute->parent_object );
 	}
 	ob_type->tp_free(
-	 (PyObject*) pyfsapfs_extended_attribute );
+	 (PyObject *) pyfsapfs_extended_attribute );
 }
 
 /* Retrieves the identifier
@@ -1048,7 +1048,7 @@ PyObject *pyfsapfs_extended_attribute_seek_offset(
 
 	Py_END_ALLOW_THREADS
 
- 	if( offset == -1 )
+	if( offset == -1 )
 	{
 		pyfsapfs_error_raise(
 		 error,
@@ -1286,7 +1286,7 @@ PyObject *pyfsapfs_extended_attribute_get_extent_by_index(
 		goto on_error;
 	}
 	tuple_object = PyTuple_New(
-                        3 );
+	                3 );
 
 	integer_object = pyfsapfs_integer_signed_new_from_64bit(
 	                  (int64_t) extent_offset );

@@ -23,8 +23,8 @@
 #include <types.h>
 
 #include "pyfsapfs_error.h"
-#include "pyfsapfs_libcerror.h"
 #include "pyfsapfs_integer.h"
+#include "pyfsapfs_libcerror.h"
 #include "pyfsapfs_python.h"
 
 /* Creates a new signed integer object from a 64-bit value

@@ -26,10 +26,18 @@
 #endif
 
 #if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ )
+#if !defined( __USE_GNU )
 #define __USE_GNU
-#include <dlfcn.h>
-#undef __USE_GNU
+#define FSAPFS_TEST_DEFINITION_GNU
 #endif
+
+#include <dlfcn.h>
+
+#if defined( FSAPFS_TEST_DEFINITION_GNU )
+#undef __USE_GNU
+#undef FSAPFS_TEST_DEFINITION_GNU
+#endif
+#endif /* defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) */
 
 #include "fsapfs_test_memory.h"
 

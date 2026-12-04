@@ -1228,6 +1228,290 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libfsapfs_check_container_signature_file_io_handle and
+ * libfsapfs_check_volume_signature_file_io_handle functions with in-memory data
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_check_signatures_memory(
+     void )
+{
+	uint8_t container_data[ 64 ];
+	uint8_t empty_data[ 64 ];
+	uint8_t volume_data[ 64 ];
+
+	libbfio_handle_t *file_io_handle = NULL;
+	libcerror_error_t *error         = NULL;
+	int result                       = 0;
+
+	if( memory_set(
+	     container_data,
+	     0,
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_set(
+	     volume_data,
+	     0,
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_set(
+	     empty_data,
+	     0,
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+	container_data[ 32 ] = 'N';
+	container_data[ 33 ] = 'X';
+	container_data[ 34 ] = 'S';
+	container_data[ 35 ] = 'B';
+
+	volume_data[ 32 ] = 'A';
+	volume_data[ 33 ] = 'P';
+	volume_data[ 34 ] = 'S';
+	volume_data[ 35 ] = 'B';
+
+	/* Test container signature match (unopened handle)
+	 */
+	result = libbfio_memory_range_initialize(
+	          &file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          container_data,
+	          64,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_check_container_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_check_volume_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test volume signature match
+	 */
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          volume_data,
+	          64,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_check_volume_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_check_container_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test short buffer error cases
+	 */
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          empty_data,
+	          16,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_check_container_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_check_volume_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test NULL handle error cases
+	 */
+	result = libfsapfs_check_container_signature_file_io_handle(
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_check_volume_signature_file_io_handle(
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_check_container_signature(
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_check_container_signature(
+	          "",
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_check_volume_signature(
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_check_volume_signature(
+	          "",
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -1293,9 +1577,9 @@ int main(
 		 result,
 		 1 );
 
-	        FSAPFS_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		FSAPFS_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 	}
 	FSAPFS_TEST_RUN(
 	 "libfsapfs_get_version",
@@ -1312,6 +1596,10 @@ int main(
 	FSAPFS_TEST_RUN(
 	 "libfsapfs_set_codepage",
 	 fsapfs_test_set_codepage );
+
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_check_signatures_memory",
+	 fsapfs_test_check_signatures_memory );
 
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
 	if( ( source != NULL )

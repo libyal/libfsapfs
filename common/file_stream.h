@@ -109,21 +109,21 @@ extern "C" {
  */
 #if defined( HAVE_FEOF ) || defined( WINAPI )
 #define file_stream_at_end( stream ) \
-        feof( stream )
+	feof( stream )
 #endif
 
 /* Get narrow character string from FILE stream
  */
 #if defined( HAVE_FGETS ) || defined( WINAPI )
 #define file_stream_get_string( stream, string, size ) \
-        fgets( string, size, stream )
+	fgets( string, size, stream )
 #endif
 
 /* Get wide characters string from FILE stream
  */
 #if defined( HAVE_FGETWS ) || defined( WINAPI )
 #define file_stream_get_string_wide( stream, string, size ) \
-        fgetws( string, size, stream )
+	fgetws( string, size, stream )
 #endif
 
 /* Variable arguments formatted print to stream function
@@ -141,7 +141,7 @@ extern "C" {
 #elif defined( HAVE_VFPRINTF ) || defined( WINAPI )
 #define file_stream_vfprintf( stream, format, ... ) \
 	vfprintf( stream, format, __VA_ARGS__ )
-#endif
+#endif /* defined( HAVE_GLIB_H ) */
 
 #if defined( __cplusplus )
 }

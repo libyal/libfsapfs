@@ -27,7 +27,7 @@
 #include "types.h"
 #include "wide_string.h"
 
-#if defined( _cplusplus )
+#if defined( __cplusplus )
 extern "C" {
 #endif
 
@@ -143,10 +143,11 @@ extern "C" {
 
 #endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
 
-/* For backwards compatibility */
+/* For backwards compatibility
+ */
 #define system_string_vsprintf system_string_vsnprintf
 
-#if defined( _cplusplus )
+#if defined( __cplusplus )
 }
 #endif
 

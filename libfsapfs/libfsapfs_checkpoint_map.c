@@ -435,7 +435,7 @@ int libfsapfs_checkpoint_map_read_data(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_INPUT,
 		 LIBCERROR_INPUT_ERROR_CHECKSUM_MISMATCH,
-		 "%s: mismatch in checksum ( 0x%08" PRIx64 " != 0x%08" PRIx64 " ).\n",
+		 "%s: mismatch in checksum ( 0x%08" PRIx64 " != 0x%08" PRIx64 " ).",
 		 function,
 		 stored_checksum,
 		 calculated_checksum );

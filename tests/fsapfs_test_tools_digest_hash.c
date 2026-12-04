@@ -23,8 +23,8 @@
 #include <file_stream.h>
 #include <memory.h>
 #include <narrow_string.h>
-#include <types.h>
 #include <system_string.h>
+#include <types.h>
 #include <wide_string.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )

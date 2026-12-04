@@ -36,16 +36,16 @@ extern "C" {
  */
 LIBFSAPFS_EXTERN \
 int libfsapfs_container_open_file_io_handle(
-      libfsapfs_container_t *container,
-      libbfio_handle_t *file_io_handle,
-      int access_flags,
-      libfsapfs_error_t **error );
+     libfsapfs_container_t *container,
+     libbfio_handle_t *file_io_handle,
+     int access_flags,
+     libfsapfs_error_t **error );
 
 #endif /* !defined( LIBFSAPFS_HAVE_BFIO ) */
 
 int LLVMFuzzerTestOneInput(
-      const uint8_t *data,
-      size_t size )
+     const uint8_t *data,
+     size_t size )
 {
 	uint8_t buffer[ 512 ];
 	uint8_t utf8_string[ 64 ];

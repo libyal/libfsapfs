@@ -88,7 +88,7 @@ extern "C" {
 #elif defined( HAVE_WCSCASECMP )
 #define wide_string_compare_no_case( string1, string2, size ) \
 	wcscasecmp( string1, string2 )
-#endif
+#endif /* defined( _MSC_VER ) || ( defined( __BORLANDC__ ) && ( __BORLANDC__ >= 0x0551 ) ) */
 
 /* String copy
  */
@@ -120,9 +120,10 @@ extern "C" {
 	(wchar_t *) wmemrchr( (void *) string, (wchar_t) character, size )
 
 #elif defined( HAVE_WCSRCHR ) || defined( WINAPI )
-/* (void)(size) is used to suppress unused variable warnings */
+/* (void) ( size ) is used to suppress unused variable warnings
+ */
 #define wide_string_search_character_reverse( string, character, size ) \
-	wcsrchr( string, (wchar_t) character ); (void)(size)
+	wcsrchr( string, (wchar_t) character ); (void) ( size )
 #endif
 
 /* String sub-string search
@@ -150,7 +151,7 @@ extern "C" {
 #elif defined( HAVE_SWPRINTF )
 #define wide_string_snwprintf( target, size, ... ) \
 	swprintf( target, size, __VA_ARGS__ )
-#endif
+#endif /* defined( _MSC_VER ) */
 
 /* Variable arguments formatted print to string function (vsnwprintf)
  */

@@ -27,8 +27,8 @@
 
 #include "libfsapfs_file_system_data_handle.h"
 #include "libfsapfs_io_handle.h"
-#include "libfsapfs_libcerror.h"
 #include "libfsapfs_libcdata.h"
+#include "libfsapfs_libcerror.h"
 #include "libfsapfs_libfdata.h"
 
 #if defined( __cplusplus )

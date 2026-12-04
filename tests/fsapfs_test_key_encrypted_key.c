@@ -1808,6 +1808,601 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libfsapfs_key_encrypted_key_unlock_with_key function
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_key_encrypted_key_unlock_with_key(
+     void )
+{
+	uint8_t expected_unlocked_128[ 32 ] = {
+		0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f,
+		0x17, 0x13, 0xf0, 0x4b, 0xc3, 0x60, 0x86, 0x61, 0xc3, 0x31, 0x7d, 0xae, 0xd1, 0x90, 0xc0, 0x91 };
+	uint8_t expected_unlocked_256[ 32 ] = {
+		0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f,
+		0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f };
+	uint8_t identifier[ 16 ]            = {
+		0xa0, 0xa1, 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 0xa7, 0xa8, 0xa9, 0xaa, 0xab, 0xac, 0xad, 0xae, 0xaf };
+	uint8_t key[ 32 ]                   = {
+		0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
+		0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f };
+	uint8_t wrong_key[ 32 ]             = {
+		0xff, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
+		0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f };
+	uint8_t wrapped_key_128[ 24 ]       = {
+		0xfb, 0x8c, 0xbd, 0x94, 0x0c, 0xd8, 0x08, 0x57, 0x28, 0x5e, 0xd5, 0x44, 0xd5, 0x51, 0x14, 0x1a,
+		0xd7, 0xd5, 0x6f, 0xdc, 0x5f, 0x9a, 0x01, 0x70 };
+	uint8_t wrapped_key_256[ 40 ]       = {
+		0x04, 0xf8, 0xa3, 0xc3, 0xc3, 0x02, 0xd3, 0xb0, 0xb7, 0xe9, 0x4b, 0x14, 0xdc, 0xf8, 0x5a, 0xd1,
+		0xda, 0x69, 0xcd, 0x74, 0x05, 0x6e, 0xd7, 0x90, 0x7d, 0x3c, 0xb4, 0x9f, 0xb2, 0x77, 0x99, 0xa4,
+		0x10, 0x4d, 0xb0, 0x58, 0xf2, 0x90, 0x1a, 0xdb };
+	uint8_t unlocked_key[ 32 ];
+
+	libcerror_error_t *error                         = NULL;
+	libfsapfs_key_encrypted_key_t *key_encrypted_key = NULL;
+	int result                                       = 0;
+
+	/* Initialize test
+	 */
+	result = libfsapfs_key_encrypted_key_initialize(
+	          &key_encrypted_key,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "key_encrypted_key",
+	 key_encrypted_key );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases (flags == 0, AES-256)
+	 */
+	key_encrypted_key->flags = 0;
+
+	memory_copy(
+	 key_encrypted_key->wrapped_kek,
+	 wrapped_key_256,
+	 40 );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          key_encrypted_key,
+	          key,
+	          256,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          unlocked_key,
+	          expected_unlocked_256,
+	          32 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test wrong key returns 0
+	 */
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          key_encrypted_key,
+	          wrong_key,
+	          256,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases (flags == 2, AES-128 + SHA-256 tweak)
+	 */
+	key_encrypted_key->flags = 2;
+
+	memory_copy(
+	 key_encrypted_key->identifier,
+	 identifier,
+	 16 );
+
+	memory_copy(
+	 key_encrypted_key->wrapped_kek,
+	 wrapped_key_128,
+	 24 );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          key_encrypted_key,
+	          key,
+	          256,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          unlocked_key,
+	          expected_unlocked_128,
+	          32 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test error cases
+	 */
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          NULL,
+	          key,
+	          256,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	key_encrypted_key->flags = 99;
+
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          key_encrypted_key,
+	          key,
+	          256,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	key_encrypted_key->flags = 0;
+
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          key_encrypted_key,
+	          NULL,
+	          256,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          key_encrypted_key,
+	          key,
+	          128,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          key_encrypted_key,
+	          key,
+	          256,
+	          NULL,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_key(
+	          key_encrypted_key,
+	          key,
+	          256,
+	          unlocked_key,
+	          128,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfsapfs_key_encrypted_key_free(
+	          &key_encrypted_key,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "key_encrypted_key",
+	 key_encrypted_key );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( key_encrypted_key != NULL )
+	{
+		libfsapfs_key_encrypted_key_free(
+		 &key_encrypted_key,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfsapfs_key_encrypted_key_unlock_with_password function
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_key_encrypted_key_unlock_with_password(
+     void )
+{
+	uint8_t expected_unlocked_128[ 16 ] = {
+		0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f };
+	uint8_t expected_unlocked_256[ 32 ] = {
+		0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f,
+		0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f };
+	uint8_t salt[ 16 ]                  = {
+		0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10 };
+	uint8_t wrapped_pw_128[ 24 ]        = {
+		0x33, 0x5b, 0x03, 0xa8, 0x62, 0x86, 0x1b, 0xc6, 0xd8, 0xd4, 0xbc, 0xcc, 0xc1, 0x58, 0xfe, 0xff,
+		0x3c, 0x73, 0x30, 0x0c, 0xf5, 0xda, 0x73, 0xf2 };
+	uint8_t wrapped_pw_256[ 40 ]        = {
+		0x55, 0x5c, 0x9a, 0x67, 0x1e, 0x21, 0x34, 0x9b, 0x60, 0xce, 0x54, 0xac, 0x35, 0xd1, 0x4b, 0xdf,
+		0x68, 0x69, 0xee, 0x52, 0xb8, 0xe0, 0x41, 0x9b, 0x05, 0x98, 0x86, 0x6c, 0x45, 0xed, 0xa2, 0x4e,
+		0x87, 0x0e, 0x9d, 0x38, 0x8b, 0xec, 0x33, 0xe5 };
+	uint8_t unlocked_key[ 32 ];
+
+	libcerror_error_t *error                         = NULL;
+	libfsapfs_key_encrypted_key_t *key_encrypted_key = NULL;
+	int result                                       = 0;
+
+	/* Initialize test
+	 */
+	result = libfsapfs_key_encrypted_key_initialize(
+	          &key_encrypted_key,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "key_encrypted_key",
+	 key_encrypted_key );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	key_encrypted_key->number_of_iterations = 1;
+
+	memory_copy(
+	 key_encrypted_key->salt,
+	 salt,
+	 16 );
+
+	/* Test regular cases (flags == 0, AES-256)
+	 */
+	key_encrypted_key->flags = 0;
+
+	memory_copy(
+	 key_encrypted_key->wrapped_kek,
+	 wrapped_pw_256,
+	 40 );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_password(
+	          key_encrypted_key,
+	          (uint8_t *) "password",
+	          8,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          unlocked_key,
+	          expected_unlocked_256,
+	          32 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test wrong password returns 0
+	 */
+	result = libfsapfs_key_encrypted_key_unlock_with_password(
+	          key_encrypted_key,
+	          (uint8_t *) "wrong",
+	          5,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases (flags == 2, AES-128)
+	 */
+	key_encrypted_key->flags = 2;
+
+	memory_copy(
+	 key_encrypted_key->wrapped_kek,
+	 wrapped_pw_128,
+	 24 );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_password(
+	          key_encrypted_key,
+	          (uint8_t *) "password",
+	          8,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          unlocked_key,
+	          expected_unlocked_128,
+	          16 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test error cases
+	 */
+	result = libfsapfs_key_encrypted_key_unlock_with_password(
+	          NULL,
+	          (uint8_t *) "password",
+	          8,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	key_encrypted_key->flags = 99;
+
+	result = libfsapfs_key_encrypted_key_unlock_with_password(
+	          key_encrypted_key,
+	          (uint8_t *) "password",
+	          8,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	key_encrypted_key->flags = 0;
+
+	result = libfsapfs_key_encrypted_key_unlock_with_password(
+	          key_encrypted_key,
+	          (uint8_t *) "password",
+	          8,
+	          NULL,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_password(
+	          key_encrypted_key,
+	          (uint8_t *) "password",
+	          8,
+	          unlocked_key,
+	          128,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_key_encrypted_key_unlock_with_password(
+	          key_encrypted_key,
+	          NULL,
+	          8,
+	          unlocked_key,
+	          256,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfsapfs_key_encrypted_key_free(
+	          &key_encrypted_key,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "key_encrypted_key",
+	 key_encrypted_key );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( key_encrypted_key != NULL )
+	{
+		libfsapfs_key_encrypted_key_free(
+		 &key_encrypted_key,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
 /* The main program
@@ -1839,9 +2434,13 @@ int main(
 	 "libfsapfs_key_encrypted_key_read_data",
 	 fsapfs_test_key_encrypted_key_read_data );
 
-	/* TODO: add tests for libfsapfs_key_encrypted_key_unlock_with_password */
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_key_encrypted_key_unlock_with_key",
+	 fsapfs_test_key_encrypted_key_unlock_with_key );
 
-	/* TODO: add tests for libfsapfs_key_encrypted_key_unlock_with_volume_key */
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_key_encrypted_key_unlock_with_password",
+	 fsapfs_test_key_encrypted_key_unlock_with_password );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 

@@ -32,9 +32,9 @@
 #include "fsapfs_test_libuna.h"
 #include "fsapfs_test_macros.h"
 #include "fsapfs_test_types.h"
-#include "fsapfs_test_unused.h"
 #include "fsapfs_test_unicode_case_folding_mappings.h"
 #include "fsapfs_test_unicode_decomposition_mappings.h"
+#include "fsapfs_test_unused.h"
 
 #include "../libfsapfs/libfsapfs_name.h"
 
@@ -123,10 +123,10 @@ on_error:
 int fsapfs_test_name_compare_with_utf8_string(
      void )
 {
-        uint8_t utf8_string_equal[ 6 ]   = { 'e', 'q', 'u', 'a', 'l', 0 };
-        uint8_t utf8_string_greater[ 7 ] = { 'g', 'r', 'e', 'a', 't', 'e', 'r' };
-        uint8_t utf8_string_less[ 4 ]    = { 'l', 'e', 's', 's' };
-        uint8_t utf8_string_more[ 4 ]    = { 'm', 'o', 'r', 'e' };
+	uint8_t utf8_string_equal[ 6 ]   = { 'e', 'q', 'u', 'a', 'l', 0 };
+	uint8_t utf8_string_greater[ 7 ] = { 'g', 'r', 'e', 'a', 't', 'e', 'r' };
+	uint8_t utf8_string_less[ 4 ]    = { 'l', 'e', 's', 's' };
+	uint8_t utf8_string_more[ 4 ]    = { 'm', 'o', 'r', 'e' };
 	libcerror_error_t *error         = NULL;
 	int result                       = 0;
 
@@ -333,10 +333,10 @@ on_error:
 int fsapfs_test_name_compare_with_utf16_string(
      void )
 {
-        uint16_t utf16_string_equal[ 6 ]   = { 'e', 'q', 'u', 'a', 'l', 0 };
-        uint16_t utf16_string_greater[ 7 ] = { 'g', 'r', 'e', 'a', 't', 'e', 'r' };
-        uint16_t utf16_string_less[ 4 ]    = { 'l', 'e', 's', 's' };
-        uint16_t utf16_string_more[ 4 ]    = { 'm', 'o', 'r', 'e' };
+	uint16_t utf16_string_equal[ 6 ]   = { 'e', 'q', 'u', 'a', 'l', 0 };
+	uint16_t utf16_string_greater[ 7 ] = { 'g', 'r', 'e', 'a', 't', 'e', 'r' };
+	uint16_t utf16_string_less[ 4 ]    = { 'l', 'e', 's', 's' };
+	uint16_t utf16_string_more[ 4 ]    = { 'm', 'o', 'r', 'e' };
 	libcerror_error_t *error           = NULL;
 	int result                         = 0;
 

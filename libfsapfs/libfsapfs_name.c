@@ -7287,7 +7287,7 @@ int libfsapfs_name_compare_with_utf8_string(
 		     name,
 		     name_size,
 		     &name_index,
-                     error ) != 1 )
+		     error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -7473,7 +7473,7 @@ int libfsapfs_name_compare_with_utf16_string(
 		     name,
 		     name_size,
 		     &name_index,
-                     error ) != 1 )
+		     error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,

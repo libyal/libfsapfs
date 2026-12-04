@@ -42,8 +42,8 @@ libfsapfs_la_SOURCES = \
 	fsapfs_space_manager.h \
 	fsapfs_volume_superblock.h \
 	libfsapfs.c \
-	libfsapfs_attributes.c libfsapfs_attributes.h \
 	libfsapfs_attribute_values.c libfsapfs_attribute_values.h \
+	libfsapfs_attributes.c libfsapfs_attributes.h \
 	libfsapfs_bit_stream.c libfsapfs_bit_stream.h \
 	libfsapfs_btree_entry.c libfsapfs_btree_entry.h \
 	libfsapfs_btree_footer.c libfsapfs_btree_footer.h \
@@ -70,11 +70,11 @@ libfsapfs_la_SOURCES = \
 	libfsapfs_definitions.h \
 	libfsapfs_deflate.c libfsapfs_deflate.h \
 	libfsapfs_directory_record.c libfsapfs_directory_record.h \
-	libfsapfs_error.c libfsapfs_error.h \
 	libfsapfs_encryption_context.c libfsapfs_encryption_context.h \
+	libfsapfs_error.c libfsapfs_error.h \
 	libfsapfs_extended_attribute.c libfsapfs_extended_attribute.h \
-	libfsapfs_extern.h \
 	libfsapfs_extent_reference_tree.c libfsapfs_extent_reference_tree.h \
+	libfsapfs_extern.h \
 	libfsapfs_file_entry.c libfsapfs_file_entry.h \
 	libfsapfs_file_extent.c libfsapfs_file_extent.h \
 	libfsapfs_file_system.c libfsapfs_file_system.h \
@@ -148,9 +148,9 @@ libfsapfs_la_LIBADD = \
 libfsapfs_la_LDFLAGS = -no-undefined -version-info 1:0:0
 
 EXTRA_DIST = \
-	libfsapfs_definitions.h.in \
 	libfsapfs.rc \
-	libfsapfs.rc.in
+	libfsapfs.rc.in \
+	libfsapfs_definitions.h.in
 
 DISTCLEANFILES = \
 	libfsapfs_definitions.h \

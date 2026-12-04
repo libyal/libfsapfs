@@ -20,7 +20,9 @@
  */
 
 #include <common.h>
+#include <byte_stream.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -272,6 +274,317 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libfsapfs_fusion_middle_tree_read_data function
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_fusion_middle_tree_read_data(
+     void )
+{
+	uint8_t data[ 4096 ];
+
+	libcerror_error_t *error                           = NULL;
+	libfsapfs_fusion_middle_tree_t *fusion_middle_tree = NULL;
+	int result                                         = 0;
+
+	memory_set(
+	 data,
+	 0,
+	 4096 );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( data[ 24 ] ),
+	 (uint32_t) 0x40000002UL );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( data[ 28 ] ),
+	 (uint32_t) 0x00000015UL );
+
+	result = libfsapfs_fusion_middle_tree_initialize(
+	          &fusion_middle_tree,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test regular cases
+	 */
+	result = libfsapfs_fusion_middle_tree_read_data(
+	          fusion_middle_tree,
+	          data,
+	          4096,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test error cases
+	 */
+	result = libfsapfs_fusion_middle_tree_read_data(
+	          NULL,
+	          data,
+	          4096,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_fusion_middle_tree_read_data(
+	          fusion_middle_tree,
+	          NULL,
+	          4096,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_fusion_middle_tree_read_data(
+	          fusion_middle_tree,
+	          data,
+	          16,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_fusion_middle_tree_read_data(
+	          fusion_middle_tree,
+	          data,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	data[ 28 ] = 0;
+
+	result = libfsapfs_fusion_middle_tree_read_data(
+	          fusion_middle_tree,
+	          data,
+	          4096,
+	          &error );
+
+	data[ 28 ] = 0x15;
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	data[ 24 ] = 0;
+
+	result = libfsapfs_fusion_middle_tree_read_data(
+	          fusion_middle_tree,
+	          data,
+	          4096,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfsapfs_fusion_middle_tree_free(
+	          &fusion_middle_tree,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( fusion_middle_tree != NULL )
+	{
+		libfsapfs_fusion_middle_tree_free(
+		 &fusion_middle_tree,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfsapfs_fusion_middle_tree_read_file_io_handle function
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_fusion_middle_tree_read_file_io_handle(
+     void )
+{
+	uint8_t data[ 4096 ];
+
+	libbfio_handle_t *file_io_handle                   = NULL;
+	libcerror_error_t *error                           = NULL;
+	libfsapfs_fusion_middle_tree_t *fusion_middle_tree = NULL;
+	int result                                         = 0;
+
+	memory_set(
+	 data,
+	 0,
+	 4096 );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( data[ 24 ] ),
+	 (uint32_t) 0x40000002UL );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( data[ 28 ] ),
+	 (uint32_t) 0x00000015UL );
+
+	result = libfsapfs_fusion_middle_tree_initialize(
+	          &fusion_middle_tree,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = fsapfs_test_open_file_io_handle(
+	          &file_io_handle,
+	          data,
+	          4096,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test regular cases
+	 */
+	result = libfsapfs_fusion_middle_tree_read_file_io_handle(
+	          fusion_middle_tree,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test error cases
+	 */
+	result = libfsapfs_fusion_middle_tree_read_file_io_handle(
+	          NULL,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_fusion_middle_tree_read_file_io_handle(
+	          fusion_middle_tree,
+	          NULL,
+	          0,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_fusion_middle_tree_read_file_io_handle(
+	          fusion_middle_tree,
+	          file_io_handle,
+	          -1,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = fsapfs_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfsapfs_fusion_middle_tree_free(
+	          &fusion_middle_tree,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( fusion_middle_tree != NULL )
+	{
+		libfsapfs_fusion_middle_tree_free(
+		 &fusion_middle_tree,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
 /* The main program
@@ -299,9 +612,13 @@ int main(
 	 "libfsapfs_fusion_middle_tree_free",
 	 fsapfs_test_fusion_middle_tree_free );
 
-	/* TODO: add tests for libfsapfs_fusion_middle_tree_read_file_io_handle */
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_fusion_middle_tree_read_data",
+	 fsapfs_test_fusion_middle_tree_read_data );
 
-	/* TODO: add tests for libfsapfs_fusion_middle_tree_read_data */
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_fusion_middle_tree_read_file_io_handle",
+	 fsapfs_test_fusion_middle_tree_read_file_io_handle );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 

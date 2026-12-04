@@ -24,10 +24,10 @@
 #include <memory.h>
 #include <types.h>
 
+#include "libfsapfs_extent_reference_tree.h"
 #include "libfsapfs_libbfio.h"
 #include "libfsapfs_libcerror.h"
 #include "libfsapfs_libcnotify.h"
-#include "libfsapfs_extent_reference_tree.h"
 
 #include "fsapfs_extent_reference_tree.h"
 

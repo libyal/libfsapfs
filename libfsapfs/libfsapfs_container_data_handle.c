@@ -23,6 +23,7 @@
 #include <memory.h>
 #include <types.h>
 
+#include "libfsapfs_container_data_handle.h"
 #include "libfsapfs_data_block.h"
 #include "libfsapfs_definitions.h"
 #include "libfsapfs_libbfio.h"
@@ -31,7 +32,6 @@
 #include "libfsapfs_libfdata.h"
 #include "libfsapfs_profiler.h"
 #include "libfsapfs_unused.h"
-#include "libfsapfs_container_data_handle.h"
 
 /* Creates container data handle
  * Make sure the value container_data_handle is referencing, is set to NULL
@@ -174,9 +174,9 @@ int libfsapfs_container_data_handle_read_data_block(
 	int64_t profiler_start_timestamp   = 0;
 #endif
 
-	LIBFSAPFS_UNREFERENCED_PARAMETER( element_data_file_index );
-	LIBFSAPFS_UNREFERENCED_PARAMETER( element_data_flags );
-	LIBFSAPFS_UNREFERENCED_PARAMETER( read_flags );
+	LIBFSAPFS_UNREFERENCED_PARAMETER( element_data_file_index )
+	LIBFSAPFS_UNREFERENCED_PARAMETER( element_data_flags )
+	LIBFSAPFS_UNREFERENCED_PARAMETER( read_flags )
 
 	if( container_data_handle == NULL )
 	{

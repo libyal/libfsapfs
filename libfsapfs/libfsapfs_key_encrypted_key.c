@@ -37,7 +37,7 @@
 #include "fsapfs_key_bag.h"
 
 const uint8_t libfsapfs_key_encrypted_key_wrapped_kek_initialization_vector[ 8 ] = {
-       0xa6, 0xa6, 0xa6, 0xa6, 0xa6, 0xa6, 0xa6, 0xa6 };
+	0xa6, 0xa6, 0xa6, 0xa6, 0xa6, 0xa6, 0xa6, 0xa6 };
 
 /* Creates a key encrypted key
  * Make sure the value key_encrypted_key is referencing, is set to NULL

@@ -24,13 +24,13 @@
 #include <memory.h>
 #include <types.h>
 
-#include "libfsapfs_object.h"
 #include "libfsapfs_debug.h"
 #include "libfsapfs_io_handle.h"
 #include "libfsapfs_libbfio.h"
 #include "libfsapfs_libcerror.h"
 #include "libfsapfs_libcnotify.h"
 #include "libfsapfs_libfguid.h"
+#include "libfsapfs_object.h"
 
 #include "fsapfs_object.h"
 

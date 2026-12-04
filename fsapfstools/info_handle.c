@@ -1128,7 +1128,7 @@ int info_handle_file_entry_calculate_md5(
 
 		goto on_error;
 	}
-	if( libhmac_md5_initialize(
+	if( libhmac_md5_context_initialize(
 	     &md5_context,
 	     error ) != 1 )
 	{
@@ -1168,7 +1168,7 @@ int info_handle_file_entry_calculate_md5(
 		}
 		data_size -= read_size;
 
-		if( libhmac_md5_update(
+		if( libhmac_md5_context_update(
 		     md5_context,
 		     read_buffer,
 		     read_size,
@@ -1184,7 +1184,7 @@ int info_handle_file_entry_calculate_md5(
 			goto on_error;
 		}
 	}
-	if( libhmac_md5_finalize(
+	if( libhmac_md5_context_finalize(
 	     md5_context,
 	     md5_hash,
 	     LIBHMAC_MD5_HASH_SIZE,
@@ -1199,7 +1199,7 @@ int info_handle_file_entry_calculate_md5(
 
 		goto on_error;
 	}
-	if( libhmac_md5_free(
+	if( libhmac_md5_context_free(
 	     &md5_context,
 	     error ) != 1 )
 	{
@@ -1233,7 +1233,7 @@ int info_handle_file_entry_calculate_md5(
 on_error:
 	if( md5_context != NULL )
 	{
-		libhmac_md5_free(
+		libhmac_md5_context_free(
 		 &md5_context,
 		 NULL );
 	}

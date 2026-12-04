@@ -1,6 +1,6 @@
 dnl Checks for common headers and functions
 dnl
-dnl Version: 20260612
+dnl Version: 20261129
 
 dnl Function to test if a certain feature was disabled
 AC_DEFUN([AX_COMMON_ARG_DISABLE],
@@ -64,12 +64,16 @@ AC_DEFUN([AX_COMMON_CHECK_COMPILER_FLAG],
   dnl Force -Werror so Clang/GCC fail on unsupported options
   CFLAGS="$CFLAGS -Werror $1"
 
+  AC_LANG_PUSH(C)
+
   AC_COMPILE_IFELSE(
     [AC_LANG_PROGRAM([[]], [[]])],
     [AC_MSG_RESULT([yes])
      eval variable_name="yes"],
     [AC_MSG_RESULT([no])
      eval variable_name="no"])
+
+  AC_LANG_POP(C)
 
   CFLAGS="$BACKUP_CFLAGS"
   ])

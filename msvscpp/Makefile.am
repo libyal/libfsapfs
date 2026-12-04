@@ -1,4 +1,6 @@
 MSVSCPP_FILES = \
+	fsapfs_test_attribute_values/fsapfs_test_attribute_values.vcproj \
+	fsapfs_test_attributes/fsapfs_test_attributes.vcproj \
 	fsapfs_test_bit_stream/fsapfs_test_bit_stream.vcproj \
 	fsapfs_test_btree_entry/fsapfs_test_btree_entry.vcproj \
 	fsapfs_test_btree_footer/fsapfs_test_btree_footer.vcproj \
@@ -10,6 +12,7 @@ MSVSCPP_FILES = \
 	fsapfs_test_checksum/fsapfs_test_checksum.vcproj \
 	fsapfs_test_chunk_information_block/fsapfs_test_chunk_information_block.vcproj \
 	fsapfs_test_compressed_data_handle/fsapfs_test_compressed_data_handle.vcproj \
+	fsapfs_test_compressed_data_header/fsapfs_test_compressed_data_header.vcproj \
 	fsapfs_test_compression/fsapfs_test_compression.vcproj \
 	fsapfs_test_container/fsapfs_test_container.vcproj \
 	fsapfs_test_container_data_handle/fsapfs_test_container_data_handle.vcproj \
@@ -46,6 +49,7 @@ MSVSCPP_FILES = \
 	fsapfs_test_object_map/fsapfs_test_object_map.vcproj \
 	fsapfs_test_object_map_btree/fsapfs_test_object_map_btree.vcproj \
 	fsapfs_test_object_map_descriptor/fsapfs_test_object_map_descriptor.vcproj \
+	fsapfs_test_password/fsapfs_test_password.vcproj \
 	fsapfs_test_profiler/fsapfs_test_profiler.vcproj \
 	fsapfs_test_snapshot/fsapfs_test_snapshot.vcproj \
 	fsapfs_test_snapshot_metadata/fsapfs_test_snapshot_metadata.vcproj \

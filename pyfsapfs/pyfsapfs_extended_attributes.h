@@ -46,7 +46,7 @@ struct pyfsapfs_extended_attributes
 
 	/* The get item by index callback function
 	 */
-	PyObject* (*get_item_by_index)(
+	PyObject *(*get_item_by_index)(
 	             PyObject *parent_object,
 	             int index );
 
@@ -63,7 +63,7 @@ extern PyTypeObject pyfsapfs_extended_attributes_type_object;
 
 PyObject *pyfsapfs_extended_attributes_new(
            PyObject *parent_object,
-           PyObject* (*get_item_by_index)(
+           PyObject *(*get_item_by_index)(
                         PyObject *parent_object,
                         int index ),
            int number_of_items );

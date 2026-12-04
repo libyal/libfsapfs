@@ -292,7 +292,7 @@ PyMethodDef pyfsapfs_file_entry_object_methods[] = {
 	  "get_extent(extent_index) -> Tuple(Integer, Integer, Integer)\n"
 	  "\n"
 	  "Retrieves a specific extent.\n"
-          "The extent is a tuple of offset, size and flags." },
+	  "The extent is a tuple of offset, size and flags." },
 
 	/* Sentinel */
 	{ NULL, NULL, 0, NULL }
@@ -669,7 +669,7 @@ void pyfsapfs_file_entry_free(
 		 pyfsapfs_file_entry->parent_object );
 	}
 	ob_type->tp_free(
-	 (PyObject*) pyfsapfs_file_entry );
+	 (PyObject *) pyfsapfs_file_entry );
 }
 
 /* Retrieves the identifier
@@ -1579,7 +1579,7 @@ PyObject *pyfsapfs_file_entry_get_device_number(
 		return( Py_None );
 	}
 	tuple_object = PyTuple_New(
-                        2 );
+	                2 );
 
 #if PY_MAJOR_VERSION >= 3
 	integer_object = PyLong_FromLong(
@@ -2039,9 +2039,13 @@ PyObject *pyfsapfs_file_entry_get_extended_attribute_by_index(
 on_error:
 	if( extended_attribute != NULL )
 	{
+		Py_BEGIN_ALLOW_THREADS
+
 		libfsapfs_extended_attribute_free(
 		 &extended_attribute,
 		 NULL );
+
+		Py_END_ALLOW_THREADS
 	}
 	return( NULL );
 }
@@ -2127,8 +2131,7 @@ PyObject *pyfsapfs_file_entry_get_extended_attributes(
 
 	if( sequence_object == NULL )
 	{
-		pyfsapfs_error_raise(
-		 error,
+		PyErr_Format(
 		 PyExc_MemoryError,
 		 "%s: unable to create sequence object.",
 		 function );
@@ -2301,9 +2304,13 @@ PyObject *pyfsapfs_file_entry_get_extended_attribute_by_name(
 on_error:
 	if( extended_attribute != NULL )
 	{
+		Py_BEGIN_ALLOW_THREADS
+
 		libfsapfs_extended_attribute_free(
 		 &extended_attribute,
 		 NULL );
+
+		Py_END_ALLOW_THREADS
 	}
 	return( NULL );
 }
@@ -2428,9 +2435,13 @@ PyObject *pyfsapfs_file_entry_get_sub_file_entry_by_index(
 on_error:
 	if( sub_file_entry != NULL )
 	{
+		Py_BEGIN_ALLOW_THREADS
+
 		libfsapfs_file_entry_free(
 		 &sub_file_entry,
 		 NULL );
+
+		Py_END_ALLOW_THREADS
 	}
 	return( NULL );
 }
@@ -2516,8 +2527,7 @@ PyObject *pyfsapfs_file_entry_get_sub_file_entries(
 
 	if( sequence_object == NULL )
 	{
-		pyfsapfs_error_raise(
-		 error,
+		PyErr_Format(
 		 PyExc_MemoryError,
 		 "%s: unable to create sequence object.",
 		 function );
@@ -2614,9 +2624,13 @@ PyObject *pyfsapfs_file_entry_get_sub_file_entry_by_name(
 on_error:
 	if( sub_file_entry != NULL )
 	{
+		Py_BEGIN_ALLOW_THREADS
+
 		libfsapfs_file_entry_free(
 		 &sub_file_entry,
 		 NULL );
+
+		Py_END_ALLOW_THREADS
 	}
 	return( NULL );
 }
@@ -3093,7 +3107,7 @@ PyObject *pyfsapfs_file_entry_seek_offset(
 
 	Py_END_ALLOW_THREADS
 
- 	if( offset == -1 )
+	if( offset == -1 )
 	{
 		pyfsapfs_error_raise(
 		 error,
@@ -3331,7 +3345,7 @@ PyObject *pyfsapfs_file_entry_get_extent_by_index(
 		goto on_error;
 	}
 	tuple_object = PyTuple_New(
-                        3 );
+	                3 );
 
 	integer_object = pyfsapfs_integer_signed_new_from_64bit(
 	                  (int64_t) extent_offset );

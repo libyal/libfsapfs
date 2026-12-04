@@ -115,21 +115,21 @@ int libfsapfs_checksum_calculate_weak_crc32(
 
 		return( -1 );
 	}
-        if( libfsapfs_checksum_crc32_table_computed == 0 )
+	if( libfsapfs_checksum_crc32_table_computed == 0 )
 	{
 		libfsapfs_checksum_initialize_crc32_table(
 		 0x82f63b78UL );
 	}
 	safe_checksum = initial_value;
 
-        for( buffer_offset = 0;
+	for( buffer_offset = 0;
 	     buffer_offset < size;
 	     buffer_offset++ )
 	{
 		table_index = ( safe_checksum ^ buffer[ buffer_offset ] ) & 0x000000ffUL;
 
 		safe_checksum = libfsapfs_checksum_crc32_table[ table_index ] ^ ( safe_checksum >> 8 );
-        }
+	}
 	*checksum = safe_checksum;
 
 	return( 1 );
@@ -198,7 +198,7 @@ int libfsapfs_checksum_calculate_fletcher64(
 	lower_32bit = initial_value & 0xffffffffUL;
 	upper_32bit = ( initial_value >> 32 ) & 0xffffffffUL;
 
-        for( buffer_offset = 0;
+	for( buffer_offset = 0;
 	     buffer_offset < size;
 	     buffer_offset += 4 )
 	{

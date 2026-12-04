@@ -187,7 +187,7 @@ int libfsapfs_password_pbkdf2(
 		libcerror_error_set(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_MEMORY,
-		 LIBCERROR_MEMORY_ERROR_COPY_FAILED,
+		 LIBCERROR_MEMORY_ERROR_SET_FAILED,
 		 "%s: unable to clear data buffer.",
 		 function );
 
@@ -196,7 +196,7 @@ int libfsapfs_password_pbkdf2(
 	if( memory_copy(
 	     data_buffer,
 	     salt,
-	     salt_size ) == NULL)
+	     salt_size ) == NULL )
 	{
 		libcerror_error_set(
 		 error,
@@ -255,7 +255,7 @@ int libfsapfs_password_pbkdf2(
 		 &( data_buffer[ salt_size ] ),
 		 block_index + 1 );
 
-               	result = libhmac_sha256_calculate_hmac(
+		result = libhmac_sha256_calculate_hmac(
 		          password,
 		          password_size,
 		          data_buffer,

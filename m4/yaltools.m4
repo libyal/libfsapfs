@@ -6,41 +6,41 @@ dnl Function to determine how to link with MinGW binmode
 AC_DEFUN([AX_TOOLS_CHECK_MINGW_BINMODE],
   [MINGW_BINMODE_LDFLAGS=""
 
-  case "$host_os" in
-    *mingw* | *cygwin*)
-      AC_LANG_PUSH(C)
+  AS_CASE(
+    [$host_os],
+    [*mingw* | *cygwin*],
+    [AC_LANG_PUSH(C)
 
-      AC_MSG_CHECKING([how to link with MinGW binmode])
+    AC_MSG_CHECKING([how to link with MinGW binmode])
 
-      BACKUP_LDFLAGS="$LDFLAGS"
+    BACKUP_LDFLAGS="$LDFLAGS"
 
-      LDFLAGS="$LDFLAGS -lbinmode"
+    LDFLAGS="$LDFLAGS -lbinmode"
 
-      AC_LINK_IFELSE(
-        [AC_LANG_PROGRAM([], [])],
-        [MINGW_BINMODE_LDFLAGS="-lbinmode"],
+    AC_LINK_IFELSE(
+      [AC_LANG_PROGRAM([], [])],
+      [MINGW_BINMODE_LDFLAGS="-lbinmode"],
+      [MINGW_BINMODE_LDFLAGS=""])
+
+    LDFLAGS="$BACKUP_LDFLAGS"
+
+    AC_LANG_POP(C)
+
+    AS_IF(
+      [test "x$MINGW_BINMODE_LDFLAGS" = "x"],
+      [PATH_BINMODE_O=`$CC -print-file-name=binmode.o`
+
+      AS_IF(
+        [test -f "$PATH_BINMODE_O"],
+        [MINGW_BINMODE_LDFLAGS="-Wl,$PATH_BINMODE_O"],
         [MINGW_BINMODE_LDFLAGS=""])
-
-      LDFLAGS="$BACKUP_LDFLAGS"
 
       AS_IF(
         [test "x$MINGW_BINMODE_LDFLAGS" = "x"],
-        [PATH_BINMODE_O=`$CC -print-file-name=binmode.o`
-
-        AS_IF(
-          [test -f "$PATH_BINMODE_O"],
-          [MINGW_BINMODE_LDFLAGS="-Wl,$PATH_BINMODE_O"],
-          [MINGW_BINMODE_LDFLAGS=""])
-
-        AS_IF(
-          [test "x$MINGW_BINMODE_LDFLAGS" = "x"],
-          [AC_MSG_RESULT([undetermined])],
-          [AC_MSG_RESULT([$MINGW_BINMODE_LDFLAGS])])
+        [AC_MSG_RESULT([undetermined])],
+        [AC_MSG_RESULT([$MINGW_BINMODE_LDFLAGS])])
       ])
-      ;;
-    *)
-      ;;
-  esac
+    ])
 ])
 
 dnl Function to detect whether MinGW binmode support should be enabled

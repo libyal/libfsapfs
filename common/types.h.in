@@ -384,9 +384,9 @@ typedef int system_integer_t;
 #define SSIZE_MAX INT32_MAX
 #endif
 
-#endif /* WINAPI */
+#endif /* defined( WINAPI ) */
 
-#endif /* SSIZE_MAX */
+#endif /* !defined( SSIZE_MAX ) */
 
 #endif /* !defined( _TYPES_H ) */
 

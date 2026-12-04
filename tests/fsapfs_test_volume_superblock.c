@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -930,6 +931,297 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libfsapfs_volume_superblock getter functions
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_volume_superblock_getters(
+     void )
+{
+	uint8_t uuid_data[ 16 ];
+	uint8_t utf8_name[ 32 ];
+	uint16_t utf16_name[ 32 ];
+
+	libcerror_error_t *error                         = NULL;
+	libfsapfs_volume_superblock_t *volume_superblock = NULL;
+	size_t string_size                               = 0;
+	int result                                       = 0;
+
+	/* Initialize test
+	 */
+	result = libfsapfs_volume_superblock_initialize(
+	          &volume_superblock,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_volume_superblock_read_data(
+	          volume_superblock,
+	          fsapfs_test_volume_superblock_data1,
+	          4096,
+	          0,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test get_volume_identifier
+	 */
+	result = libfsapfs_volume_superblock_get_volume_identifier(
+	          volume_superblock,
+	          uuid_data,
+	          16,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_volume_superblock_get_volume_identifier(
+	          NULL,
+	          uuid_data,
+	          16,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_volume_superblock_get_volume_identifier(
+	          volume_superblock,
+	          NULL,
+	          16,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_volume_superblock_get_volume_identifier(
+	          volume_superblock,
+	          uuid_data,
+	          8,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_volume_superblock_get_volume_identifier(
+	          volume_superblock,
+	          uuid_data,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test get_utf8_volume_name_size and get_utf8_volume_name
+	 */
+	result = libfsapfs_volume_superblock_get_utf8_volume_name_size(
+	          volume_superblock,
+	          &string_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 11 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_volume_superblock_get_utf8_volume_name(
+	          volume_superblock,
+	          utf8_name,
+	          32,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf8_name,
+	          "TestVolume",
+	          11 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfsapfs_volume_superblock_get_utf8_volume_name_size(
+	          NULL,
+	          &string_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_volume_superblock_get_utf8_volume_name(
+	          NULL,
+	          utf8_name,
+	          32,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test get_utf16_volume_name_size and get_utf16_volume_name
+	 */
+	result = libfsapfs_volume_superblock_get_utf16_volume_name_size(
+	          volume_superblock,
+	          &string_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 11 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_volume_superblock_get_utf16_volume_name(
+	          volume_superblock,
+	          utf16_name,
+	          32,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfsapfs_volume_superblock_get_utf16_volume_name_size(
+	          NULL,
+	          &string_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_volume_superblock_get_utf16_volume_name(
+	          NULL,
+	          utf16_name,
+	          32,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfsapfs_volume_superblock_free(
+	          &volume_superblock,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "volume_superblock",
+	 volume_superblock );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( volume_superblock != NULL )
+	{
+		libfsapfs_volume_superblock_free(
+		 &volume_superblock,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
 /* The main program
@@ -965,15 +1257,9 @@ int main(
 	 "libfsapfs_volume_superblock_read_data",
 	 fsapfs_test_volume_superblock_read_data );
 
-/* TODO add tests for libfsapfs_volume_superblock_get_volume_identifier */
-
-/* TODO add tests for libfsapfs_volume_superblock_get_utf8_volume_name_size */
-
-/* TODO add tests for libfsapfs_volume_superblock_get_utf8_volume_name */
-
-/* TODO add tests for libfsapfs_volume_superblock_get_utf16_volume_name_size */
-
-/* TODO add tests for libfsapfs_volume_superblock_get_utf16_volume_name */
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_volume_superblock_getters",
+	 fsapfs_test_volume_superblock_getters );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 

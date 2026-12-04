@@ -35,11 +35,11 @@ DPKG_FILES = \
 	dpkg/compat \
 	dpkg/control \
 	dpkg/copyright \
-	dpkg/rules \
 	dpkg/libfsapfs-dev.install \
-	dpkg/libfsapfs.install \
 	dpkg/libfsapfs-python3.install \
 	dpkg/libfsapfs-tools.install \
+	dpkg/libfsapfs.install \
+	dpkg/rules \
 	dpkg/source/format
 
 GETTEXT_FILES = \

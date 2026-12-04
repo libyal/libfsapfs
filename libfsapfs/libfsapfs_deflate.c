@@ -32,7 +32,7 @@
 
 const uint8_t libfsapfs_deflate_code_sizes_sequence[ 19 ]  = {
 	16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2,
-        14, 1, 15 };
+	14, 1, 15 };
 
 const uint16_t libfsapfs_deflate_literal_codes_base[ 29 ] = {
 	3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31,

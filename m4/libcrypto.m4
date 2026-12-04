@@ -39,7 +39,7 @@ AC_DEFUN([AX_LIBCRYPTO_CHECK_XTS_DUPLICATE_KEYS_SUPPORT],
 #include <string.h>
 #include <openssl/evp.h>]],
         [[unsigned char initialization_vector[ 16 ] = {
-	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 unsigned char input_data[ 32 ] = { 0 };
 unsigned char output_data[ 32 ] = { 0 };
 int safe_output_data_size = 0;
@@ -48,11 +48,11 @@ const EVP_CIPHER *cipher = EVP_aes_128_xts();
 EVP_CIPHER_CTX *context = EVP_CIPHER_CTX_new();
 
 unsigned char key_encrypt[ 32 ] = {
-	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
-	15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 };
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+  15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 };
 unsigned char key_decrypt[ 32 ] = {
-	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
-	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 
 if( (cipher == NULL) || (context == NULL) ) return( EXIT_FAILURE );
 

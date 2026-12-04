@@ -77,7 +77,7 @@ int libfsapfs_error_sprint(
  */
 int libfsapfs_error_backtrace_fprint(
      libfsapfs_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

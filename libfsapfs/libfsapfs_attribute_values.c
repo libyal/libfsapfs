@@ -93,7 +93,9 @@ int libfsapfs_attribute_values_initialize(
 		 function );
 
 		memory_free(
-		 attribute_values );
+		 *attribute_values );
+
+		*attribute_values = NULL;
 
 		return( -1 );
 	}

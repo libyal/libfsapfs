@@ -78,8 +78,10 @@ int fsapfs_test_volume_initialize(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
-/* TODO create file_io_handle of container */
+#if defined( TODO )
+
+	/* TODO create file_io_handle of container
+	 */
 
 	result = libfsapfs_volume_initialize(
 	          &volume,
@@ -118,7 +120,7 @@ int fsapfs_test_volume_initialize(
 	 "error",
 	 error );
 
-#endif /* TODO */
+#endif /* defined( TODO ) */
 
 	/* Test error cases
 	 */
@@ -164,8 +166,10 @@ int fsapfs_test_volume_initialize(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
-/* TODO create file_io_handle of container */
+#if defined( TODO )
+
+	/* TODO create file_io_handle of container
+	 */
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
 
@@ -261,7 +265,7 @@ int fsapfs_test_volume_initialize(
 	}
 #endif /* defined( HAVE_FSAPFS_TEST_MEMORY ) */
 
-#endif /* TODO */
+#endif /* defined( TODO ) */
 
 	return( 1 );
 
@@ -393,9 +397,9 @@ int main(
 		 result,
 		 1 );
 
-	        FSAPFS_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		FSAPFS_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 	}
 #if defined( HAVE_DEBUG_OUTPUT ) && defined( FSAPFS_TEST_VOLUME_VERBOSE )
 	libfsapfs_notify_set_verbose(
@@ -431,13 +435,13 @@ int main(
 		 result,
 		 1 );
 
-	        FSAPFS_TEST_ASSERT_IS_NOT_NULL(
-	         "file_io_handle",
-	         file_io_handle );
+		FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+		 "file_io_handle",
+		 file_io_handle );
 
-	        FSAPFS_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		FSAPFS_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		string_length = system_string_length(
 		                 source );
@@ -460,9 +464,9 @@ int main(
 		 result,
 		 1 );
 
-	        FSAPFS_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		FSAPFS_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		result = libbfio_file_range_set(
 		          file_io_handle,
@@ -475,9 +479,9 @@ int main(
 		 result,
 		 1 );
 
-	        FSAPFS_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		FSAPFS_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		result = libfsapfs_check_volume_signature_file_io_handle(
 		          file_io_handle,
@@ -529,9 +533,9 @@ int main(
 	         "volume",
 	         volume );
 
-	        FSAPFS_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		FSAPFS_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		result = libbfio_handle_free(
 		          &file_io_handle,
@@ -546,9 +550,9 @@ int main(
 	         "file_io_handle",
 	         file_io_handle );
 
-	        FSAPFS_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		FSAPFS_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 	}
 #endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
 
