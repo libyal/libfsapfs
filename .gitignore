@@ -138,8 +138,8 @@ stamp-h[1-9]
 /tests/*.tmp
 /tests/atconfig
 /tests/atlocal
-/tests/fsapfs_test_attributes
 /tests/fsapfs_test_attribute_values
+/tests/fsapfs_test_attributes
 /tests/fsapfs_test_bit_stream
 /tests/fsapfs_test_btree_entry
 /tests/fsapfs_test_btree_footer

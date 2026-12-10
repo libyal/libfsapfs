@@ -126,6 +126,8 @@ jobs:
         include:
         - configure_options: '--enable-code-coverage --enable-wide-character-type --enable-winapi --with-openssl=no --with-zlib=no'
           codecov_name: 'mingw-w64-gcc-no-optimization'
+        - configure_options: '--enable-code-coverage --enable-wide-character-type --disable-winapi'
+          codecov_name: 'mingw-w64-gcc-no-optimization-no-winapi'
     steps:
     - name: Configure git
       run: git config --global core.autocrlf false
