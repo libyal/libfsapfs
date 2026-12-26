@@ -50,7 +50,8 @@ PyObject *pyfsapfs_integer_signed_new_from_64bit(
 	integer_object = PyLong_FromLongLong(
 	                  (long long) value_64bit );
 #else
-	if( current_offset > (off64_t) LONG_MAX )
+	if( ( value_64bit < (int64_t) LONG_MIN )
+	 || ( value_64bit > (int64_t) LONG_MAX ) )
 	{
 		PyErr_Format(
 		 PyExc_OverflowError,
@@ -61,7 +62,9 @@ PyObject *pyfsapfs_integer_signed_new_from_64bit(
 	}
 	integer_object = PyLong_FromLong(
 	                  (long) value_64bit );
-#endif
+
+#endif /* defined( HAVE_LONG_LONG ) */
+
 	return( integer_object );
 }
 
@@ -98,7 +101,9 @@ PyObject *pyfsapfs_integer_unsigned_new_from_64bit(
 	}
 	integer_object = PyLong_FromUnsignedLong(
 	                  (long) value_64bit );
-#endif
+
+#endif /* defined( HAVE_LONG_LONG ) */
+
 	return( integer_object );
 }
 
@@ -225,7 +230,7 @@ int pyfsapfs_integer_signed_copy_to_64bit(
 		return( -1 );
 	}
 #elif ( SIZEOF_LONG > 8 )
-	if( ( long_value > (long) INT64_MIN )
+	if( ( long_value < (long) INT64_MIN )
 	 || ( long_value > (long) INT64_MAX ) )
 	{
 		libcerror_error_set(
@@ -237,7 +242,8 @@ int pyfsapfs_integer_signed_copy_to_64bit(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_LONG_LONG ) && ( SIZEOF_LONG_LONG > 8 ) */
+
 	*value_64bit = (int64_t) long_value;
 
 	return( 1 );
@@ -326,10 +332,10 @@ int pyfsapfs_integer_unsigned_copy_to_64bit(
 
 #if defined( HAVE_LONG_LONG )
 			long_value = PyInt_AsUnsignedLongLongMask(
-				      integer_object );
+			              integer_object );
 #else
 			long_value = PyInt_AsUnsignedLongMask(
-				      integer_object );
+			              integer_object );
 #endif
 		}
 	}
@@ -379,7 +385,7 @@ int pyfsapfs_integer_unsigned_copy_to_64bit(
 	if( ( long_value < (long) 0 )
 	 || ( long_value > (long) UINT64_MAX ) )
 #else
-	if( long_value < (PY_LONG_LONG) 0 )
+	if( long_value < (long) 0 )
 #endif
 	{
 		libcerror_error_set(
@@ -391,7 +397,8 @@ int pyfsapfs_integer_unsigned_copy_to_64bit(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_LONG_LONG ) */
+
 	*value_64bit = (uint64_t) long_value;
 
 	return( 1 );

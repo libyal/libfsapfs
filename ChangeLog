@@ -45,7 +45,7 @@ library:
 * check if data block vector allocated size matches size of file extents
 * get_extent function, check inode flags and set extent is sparse flag
 
-* change container read bootstap as advised in documentation
+* change container read bootstrap as advised in documentation
 ** read backup container superblocks
 
 * API

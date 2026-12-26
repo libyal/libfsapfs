@@ -54,7 +54,7 @@ struct libfsapfs_internal_snapshot
 	 */
 	libbfio_handle_t *file_io_handle;
 
-	/* The snapshot metdata
+	/* The snapshot metadata
 	 */
 	libfsapfs_snapshot_metadata_t *snapshot_metadata;
 

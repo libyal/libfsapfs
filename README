@@ -12,10 +12,10 @@ Read-only supported APFS formats:
 Supported APFS format features:
 
 * decmpfs compression
-  * LZFSE (compresssion methods 11 and 12)
-  * LZVN (compresssion methods 7 and 8)
-  * raw (compresssion methods 9 and 10)
-  * ZLIB (compresssion methods 3 and 4)
+  * LZFSE (compression methods 11 and 12)
+  * LZVN (compression methods 7 and 8)
+  * raw (compression methods 9 and 10)
+  * ZLIB (compression methods 3 and 4)
 * encryption
 * extended attributes
 

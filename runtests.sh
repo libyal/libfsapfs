@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Script that runs tests.
 #
-# Version: 20261218
+# Version: 20261225
 
 initialize_configure_options()
 {
@@ -137,7 +137,8 @@ run_configure_make_check_with_code_coverage()
     then
         CONFIGURE_OPTIONS="${CONFIGURE_OPTIONS} --with-zlib=no"
     fi
-    run_configure_make_check CPPFLAGS="-DHAVE_MEMORY_TESTS=1"
+    # shellcheck disable=SC2086
+    run_configure_make_check ${CONFIGURE_OPTIONS} CPPFLAGS="-DHAVE_MEMORY_TESTS=1"
 }
 
 run_configure_make_check_with_ubsan()

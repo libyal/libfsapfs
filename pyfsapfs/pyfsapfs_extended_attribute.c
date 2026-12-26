@@ -441,7 +441,7 @@ PyObject *pyfsapfs_extended_attribute_get_identifier(
 		pyfsapfs_error_raise(
 		 error,
 		 PyExc_IOError,
-		 "%s: unable to retrieve identfier.",
+		 "%s: unable to retrieve identifier.",
 		 function );
 
 		libcerror_error_free(

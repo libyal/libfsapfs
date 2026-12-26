@@ -23,6 +23,7 @@ MSVSCPP_FILES = \
 	fsapfs_test_data_block_data_handle/fsapfs_test_data_block_data_handle.vcproj \
 	fsapfs_test_data_block_vector/fsapfs_test_data_block_vector.vcproj \
 	fsapfs_test_data_stream/fsapfs_test_data_stream.vcproj \
+	fsapfs_test_debug/fsapfs_test_debug.vcproj \
 	fsapfs_test_deflate/fsapfs_test_deflate.vcproj \
 	fsapfs_test_directory_record/fsapfs_test_directory_record.vcproj \
 	fsapfs_test_encryption_context/fsapfs_test_encryption_context.vcproj \

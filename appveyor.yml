@@ -2,28 +2,28 @@ environment:
   matrix:
   - TARGET: vs2008
     BUILD_ENVIRONMENT: msbuild
-    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2013
+    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2015
     VisualStudioVersion: 9.0
     platform: Win32
     configuration: Release
     PYTHON_PATH: "C:\\Python37"
   - TARGET: vs2010
     BUILD_ENVIRONMENT: msbuild
-    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2013
+    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2015
     VisualStudioVersion: 10.0
     platform: Win32
     configuration: Release
     PYTHON_PATH: "C:\\Python37"
   - TARGET: vs2012
     BUILD_ENVIRONMENT: msbuild
-    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2013
+    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2015
     VisualStudioVersion: 11.0
     platform: Win32
     configuration: Release
     PYTHON_PATH: "C:\\Python37"
   - TARGET: vs2013
     BUILD_ENVIRONMENT: msbuild
-    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2013
+    APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2015
     VisualStudioVersion: 12.0
     platform: Win32
     configuration: Release

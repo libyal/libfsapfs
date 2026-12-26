@@ -632,14 +632,14 @@ Current no read-only feature flags are defined
 
 [NOTE]
 According to `[APPLE18]` the pre-release version 1 and release version 2 are
-incompatble.
+incompatible.
 
 ==== [[container_counters]]Container counters
 
 [cols="1,1,5",options="header"]
 |===
 | Value | Identifier | Description
-| 0 | NX_CNTR_OBJ_CKSUM_SET| Number of times a checksum has been calculated when wrting to disk
+| 0 | NX_CNTR_OBJ_CKSUM_SET| Number of times a checksum has been calculated when writing to disk
 | 1 | NX_CNTR_OBJ_CKSUM_FAIL| Number of checksum errors when reading from disk
 |===
 
@@ -1224,7 +1224,7 @@ See section: <<key_bag_data_extent,Key bag data extent>>
 | 0xf8 | KB_TAG_USER_PAYLOAD | [yellow-background]*Unknown (user payload)*
 |===
 
-The volume master key is encryped with a volume key.
+The volume master key is encrypted with a volume key.
 
 ===== Volume key bag entry types
 
@@ -1237,7 +1237,7 @@ See section: <<key_bag_kek_packed_object,Key encryption key (KEK) packed object>
 Contains a string without end-of-string character
 |===
 
-The volume key is encryped with an user key.
+The volume key is encrypted with an user key.
 
 ==== [[key_bag_packed_object]]Key bag packed object
 
@@ -1829,7 +1829,7 @@ See section: <<extended_attribute_names,Extended attribute names>>
 |===
 
 [NOTE]
-The name of an extended attribute appears to be case senstive even on
+The name of an extended attribute appears to be case sensitive even on
 a case insensitive file system.
 
 ==== Extended attribute value data
@@ -2082,7 +2082,7 @@ The directory record can have 2 different types of keys:
 * Key with name and hash
 
 [NOTE]
-It apprears that current APFS file system use a key with name and hash.
+It appears that current APFS file system use a key with name and hash.
 `[APPLE18]` does not indicate how to distinguish between the two, but one
 method is to compare calculated and stored size of the key data.
 
@@ -2225,7 +2225,7 @@ The snapshot name (j_snap_name_val_t) is 8 bytes in size and consists of:
 [cols="1,1,1,5",options="header"]
 |===
 | Offset | Size | Value | Description
-| 0 | 60 bits | | Snapshot metdata object identifier
+| 0 | 60 bits | | Snapshot metadata object identifier
 | 7.4 | 4 bits | 0x1 | File system data type +
 See section: <<file_system_data_types,File system data types>>
 |===
@@ -2574,7 +2574,7 @@ consist of:
 |===
 | Offset | Size | Value | Description
 | 0 | 4 | | Compressed data size
-| 4 | 4 | | Number of block descriptiors (offset and size tuples)
+| 4 | 4 | | Number of block descriptors (offset and size tuples)
 | 8 | 8 x ... | | Array of block descriptors
 |===
 

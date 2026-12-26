@@ -2160,13 +2160,13 @@ int info_handle_file_entry_value_with_name_fprint(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-				 "%s: unable to retreive MD5 string.",
+				 "%s: unable to retrieve MD5 string.",
 				 function );
 
 				goto on_error;
 			}
 		}
-		/* Colums in a Sleuthkit 3.x and later bodyfile
+		/* Columns in a Sleuthkit 3.x and later bodyfile
 		 * MD5|name|inode|mode_as_string|UID|GID|size|atime|mtime|ctime|crtime
 		 */
 		fprintf(

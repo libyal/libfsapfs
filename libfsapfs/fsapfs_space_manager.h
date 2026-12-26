@@ -98,7 +98,7 @@ struct fsapfs_space_manager
 	 */
 	uint8_t main_device_number_of_cabs[ 4 ];
 
-	/* The number of unsused blocks of the main device
+	/* The number of unused blocks of the main device
 	 * Consists of 8 bytes
 	 */
 	uint8_t main_device_number_of_unused_blocks[ 8 ];
@@ -138,7 +138,7 @@ struct fsapfs_space_manager
 	 */
 	uint8_t tier2_device_number_of_cabs[ 4 ];
 
-	/* The number of unsused blocks of the tier2 device
+	/* The number of unused blocks of the tier2 device
 	 * Consists of 8 bytes
 	 */
 	uint8_t tier2_device_number_of_unused_blocks[ 8 ];

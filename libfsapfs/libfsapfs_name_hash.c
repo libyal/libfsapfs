@@ -425,7 +425,7 @@ int libfsapfs_name_hash_calculate_from_utf8_string(
 		 0 );
 
 		libcnotify_printf(
-		 "%s: CRC-32 checkum\t\t: 0x%08" PRIx32 "\n",
+		 "%s: CRC-32 checksum\t\t: 0x%08" PRIx32 "\n",
 		 function,
 		 calculated_checksum );
 
@@ -746,7 +746,7 @@ int libfsapfs_name_hash_calculate_from_utf16_string(
 		 0 );
 
 		libcnotify_printf(
-		 "%s: CRC-32 checkum\t\t: 0x%08" PRIx32 "\n",
+		 "%s: CRC-32 checksum\t\t: 0x%08" PRIx32 "\n",
 		 function,
 		 calculated_checksum );
 

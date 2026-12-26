@@ -248,7 +248,7 @@ int libfsapfs_volume_key_bag_read_file_io_handle(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_MEMORY,
 		 LIBCERROR_MEMORY_ERROR_INSUFFICIENT,
-		 "%s: unable to create enrypted data.",
+		 "%s: unable to create encrypted data.",
 		 function );
 
 		goto on_error;

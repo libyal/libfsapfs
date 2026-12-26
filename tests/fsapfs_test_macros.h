@@ -218,6 +218,13 @@
 		goto on_error; \
 	}
 
+#define FSAPFS_TEST_ASSERT_NOT_EQUAL_UINT64( name, value, expected_value ) \
+	if( value == expected_value ) \
+	{ \
+		fprintf( stdout, "%s:%d %s (%" PRIu64 ") == %" PRIu64 "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		goto on_error; \
+	}
+
 #define FSAPFS_TEST_ASSERT_IS_NOT_NULL( name, value ) \
 	if( value == NULL ) \
 	{ \

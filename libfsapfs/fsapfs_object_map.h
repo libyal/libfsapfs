@@ -76,7 +76,7 @@ struct fsapfs_object_map
 	/* The snapshots B-tree type
 	 * Consists of 4 bytes
 	 */
-	uint8_t snaphots_btree_type[ 4 ];
+	uint8_t snapshots_btree_type[ 4 ];
 
 	/* The B-tree block number
 	 * Consists of 8 bytes

@@ -75,7 +75,7 @@ void fsapfstools_signal_initialize_memory_debug(
 	/* Get the current state of the flag and store it in a temporary variable
 	 */
 	flag = _CrtSetDbgFlag(
-	         _CRTDBG_REPORT_FLAG );
+	        _CRTDBG_REPORT_FLAG );
 
 	/* Turn on client block identifiers and automatic leak detection
 	 */
@@ -150,7 +150,7 @@ int fsapfstools_signal_attach(
 	 * no practical effect.
 	 */
 	_configthreadlocale(
-	  _ENABLE_PER_THREAD_LOCALE );
+	 _ENABLE_PER_THREAD_LOCALE );
 
 	/* Set the current thread locale to the user default
 	 * ANSI code page.
@@ -163,7 +163,7 @@ int fsapfstools_signal_attach(
 	 * to use the same code page as the previous call to setlocale.
 	 */
 	_setmbcp(
-	  _MB_CP_LOCALE );
+	 _MB_CP_LOCALE );
 
 #endif /* defined( LOCALE_SUPPORT ) */
 

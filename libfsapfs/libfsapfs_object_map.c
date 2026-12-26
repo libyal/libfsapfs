@@ -378,7 +378,7 @@ int libfsapfs_object_map_read_data(
 		 value_32bit );
 
 		byte_stream_copy_to_uint32_little_endian(
-		 ( (fsapfs_object_map_t *) data )->snaphots_btree_type,
+		 ( (fsapfs_object_map_t *) data )->snapshots_btree_type,
 		 value_32bit );
 		libcnotify_printf(
 		 "%s: snapshots B-tree type\t\t\t: 0x%08" PRIx32 "\n",

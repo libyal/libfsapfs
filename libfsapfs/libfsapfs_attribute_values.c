@@ -495,7 +495,7 @@ int libfsapfs_attribute_values_read_value_data(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-			 "%s: data stream indentifier\t: %" PRIu64 "\n",
+			 "%s: data stream identifier\t: %" PRIu64 "\n",
 			 function,
 			 attribute_values->value_data_stream_identifier );
 
