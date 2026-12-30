@@ -197,10 +197,10 @@ int libfsapfs_decompress_data(
 		zlib_uncompressed_data_size = (uLongf) *uncompressed_data_size;
 
 		result = uncompress(
-			  (Bytef *) uncompressed_data,
-			  &zlib_uncompressed_data_size,
-			  (Bytef *) compressed_data,
-			  (uLong) compressed_data_size );
+		          (Bytef *) uncompressed_data,
+		          &zlib_uncompressed_data_size,
+		          (Bytef *) compressed_data,
+		          (uLong) compressed_data_size );
 
 		if( result == Z_OK )
 		{
@@ -228,7 +228,7 @@ int libfsapfs_decompress_data(
 			if( libcnotify_verbose != 0 )
 			{
 				libcnotify_printf(
-				"%s: unable to read compressed data: target buffer too small.\n",
+				 "%s: unable to read compressed data: target buffer too small.\n",
 				 function );
 			}
 #endif
@@ -267,11 +267,11 @@ int libfsapfs_decompress_data(
 		}
 #else
 		result = libfsapfs_deflate_decompress_zlib(
-			  compressed_data,
-			  compressed_data_size,
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  error );
+		          compressed_data,
+		          compressed_data_size,
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          error );
 
 		if( result != 1 )
 		{
@@ -310,11 +310,11 @@ int libfsapfs_decompress_data(
 	else if( compression_method == LIBFSAPFS_COMPRESSION_METHOD_LZVN )
 	{
 		result = libfmos_lzvn_decompress(
-			  compressed_data,
-			  compressed_data_size,
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  error );
+		          compressed_data,
+		          compressed_data_size,
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          error );
 
 		if( result != 1 )
 		{

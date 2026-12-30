@@ -297,9 +297,11 @@ int main(
 	 "libfsapfs_file_extent_free",
 	 fsapfs_test_file_extent_free );
 
-	/* TODO: add tests for libfsapfs_file_extent_read_key_data */
+	/* TODO: add tests for libfsapfs_file_extent_read_key_data
+	 */
 
-	/* TODO: add tests for libfsapfs_file_extent_read_value_data */
+	/* TODO: add tests for libfsapfs_file_extent_read_value_data
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
@@ -310,6 +312,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

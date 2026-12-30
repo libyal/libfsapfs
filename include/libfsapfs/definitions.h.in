@@ -38,16 +38,19 @@
 enum LIBFSAPFS_ACCESS_FLAGS
 {
 	LIBFSAPFS_ACCESS_FLAG_READ		= 0x01,
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 	LIBFSAPFS_ACCESS_FLAG_WRITE		= 0x02
 };
 
 /* The file access macros
  */
 #define LIBFSAPFS_OPEN_READ			( LIBFSAPFS_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBFSAPFS_OPEN_WRITE			( LIBFSAPFS_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBFSAPFS_OPEN_READ_WRITE		( LIBFSAPFS_ACCESS_FLAG_READ | LIBFSAPFS_ACCESS_FLAG_WRITE )
 
 /* The path segment separator

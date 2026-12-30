@@ -721,7 +721,8 @@ int fsapfs_test_checkpoint_map_read_file_io_handle(
 	 "error",
 	 error );
 
-/* TODO: test data invalid */
+/* TODO: test data invalid
+ */
 
 	/* Clean up
 	 */
@@ -1216,8 +1217,8 @@ int main(
 	/* Clean up
 	 */
 	result = libfsapfs_checkpoint_map_free(
-		  &checkpoint_map,
-		  &error );
+	          &checkpoint_map,
+	          &error );
 
 	FSAPFS_TEST_ASSERT_EQUAL_INT(
 	 "result",

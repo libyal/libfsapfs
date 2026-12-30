@@ -44,6 +44,7 @@ int libfsapfs_data_block_vector_initialize(
 	libfdata_vector_t *safe_vector       = NULL;
 	libfsapfs_file_extent_t *file_extent = NULL;
 	static char *function                = "libfsapfs_data_block_vector_initialize";
+	off64_t segment_offset               = 0;
 	uint64_t logical_offset              = 0;
 	uint32_t segment_flags               = 0;
 	int extent_index                     = 0;
@@ -183,11 +184,37 @@ int libfsapfs_data_block_vector_initialize(
 		{
 			segment_flags = LIBFDATA_RANGE_FLAG_IS_SPARSE;
 		}
+		if( file_extent->physical_block_number > ( (uint64_t) INT64_MAX / io_handle->block_size ) )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+			 "%s: invalid file extent: %d - physical block number value out of bounds.",
+			 function,
+			 extent_index );
+
+			goto on_error;
+		}
+		segment_offset = (off64_t) ( file_extent->physical_block_number * io_handle->block_size );
+
+		if( file_extent->data_size > ( (size64_t) INT64_MAX - (size64_t) segment_offset ) )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+			 "%s: invalid file extent: %d - data size value out of bounds.",
+			 function,
+			 extent_index );
+
+			goto on_error;
+		}
 		if( libfdata_vector_append_segment(
 		     safe_vector,
 		     &segment_index,
 		     extent_index,
-		     file_extent->physical_block_number * io_handle->block_size,
+		     segment_offset,
 		     file_extent->data_size,
 		     segment_flags,
 		     error ) != 1 )

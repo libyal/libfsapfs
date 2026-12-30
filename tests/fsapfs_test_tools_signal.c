@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #endif
 
+#include "fsapfs_test_function_hooks.h"
 #include "fsapfs_test_libcerror.h"
 #include "fsapfs_test_macros.h"
 #include "fsapfs_test_unused.h"
@@ -75,7 +76,8 @@ on_error:
 
 #if defined( _MSC_VER )
 
-	/* TODO add tests for fsapfstools_signal_initialize_memory_debug */
+	/* TODO add tests for fsapfstools_signal_initialize_memory_debug
+	 */
 
 #endif /* defined( _MSC_VER ) */
 
@@ -123,6 +125,35 @@ int fsapfs_test_tools_signal_attach(
 	libcerror_error_free(
 	 &error );
 
+#if !defined( WINAPI ) && defined( FSAPFS_TEST_FUNCTION_HOOKS )
+	/* Test error cases with the signal function failing
+	 */
+	fsapfs_test_signal_attempts_before_fail = 0;
+
+	result = fsapfstools_signal_attach(
+	          fsapfs_test_tools_signal_handler_function,
+	          &error );
+
+	if( fsapfs_test_signal_attempts_before_fail != -1 )
+	{
+		fsapfs_test_signal_attempts_before_fail = -1;
+	}
+	else
+	{
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* !defined( WINAPI ) && defined( FSAPFS_TEST_FUNCTION_HOOKS ) */
+
 	return( 1 );
 
 on_error:
@@ -156,6 +187,47 @@ int fsapfs_test_tools_signal_detach(
 	FSAPFS_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+#if !defined( WINAPI ) && defined( FSAPFS_TEST_FUNCTION_HOOKS )
+	/* Test error cases with the signal function failing
+	 */
+	fsapfs_test_signal_attempts_before_fail = 0;
+
+	result = fsapfstools_signal_detach(
+	          &error );
+
+	if( fsapfs_test_signal_attempts_before_fail != -1 )
+	{
+		fsapfs_test_signal_attempts_before_fail = -1;
+	}
+	else
+	{
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Restore the default signal handler
+	 */
+	result = fsapfstools_signal_detach(
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* !defined( WINAPI ) && defined( FSAPFS_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -191,7 +263,8 @@ int main(
 
 #if defined( _MSC_VER )
 
-	/* TODO add tests for fsapfstools_signal_initialize_memory_debug */
+	/* TODO add tests for fsapfstools_signal_initialize_memory_debug
+	 */
 
 #endif /* defined( _MSC_VER ) */
 

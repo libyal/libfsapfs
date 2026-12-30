@@ -430,7 +430,7 @@ int main( int argc, char * const argv[] )
 			goto on_error;
 		}
 		string_length = system_string_length(
-				 option_file_entry_identifier );
+		                 option_file_entry_identifier );
 
 		if( ( string_length == 3 )
 		 && ( system_string_compare(

@@ -89,7 +89,12 @@ int libfsapfs_space_manager_initialize(
 		 "%s: unable to clear space manager.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *space_manager );
+
+		*space_manager = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -806,8 +811,10 @@ int libfsapfs_space_manager_read_data(
 	}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
-/* TODO read value at main device offset */
-/* TODO read value at tier2 device offset */
+/* TODO read value at main device offset
+ */
+/* TODO read value at tier2 device offset
+ */
 
 	return( 1 );
 }

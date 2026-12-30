@@ -91,7 +91,12 @@ int libfsapfs_file_extent_initialize(
 		 "%s: unable to clear file extent.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *file_extent );
+
+		*file_extent = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

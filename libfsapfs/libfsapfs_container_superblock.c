@@ -93,7 +93,12 @@ int libfsapfs_container_superblock_initialize(
 		 "%s: unable to clear container superblock.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *container_superblock );
+
+		*container_superblock = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -392,7 +397,8 @@ int libfsapfs_container_superblock_read_data(
 
 		container_superblock->volume_object_identifiers[ object_identifier_index ] = volume_object_identifier;
 
-/* TODO what about non-consecutive volume object identifiers ?*/
+/* TODO what about non-consecutive volume object identifiers ?
+ */
 		if( volume_object_identifier != 0 )
 		{
 			container_superblock->number_of_volumes += 1;

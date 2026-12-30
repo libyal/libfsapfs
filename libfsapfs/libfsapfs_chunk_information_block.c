@@ -89,7 +89,12 @@ int libfsapfs_chunk_information_block_initialize(
 		 "%s: unable to clear chunk information block.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *chunk_information_block );
+
+		*chunk_information_block = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

@@ -129,9 +129,15 @@ int libfsapfs_snapshot_initialize(
 		 "%s: unable to clear snapshot.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_snapshot );
+
+		internal_snapshot = NULL;
+
+		return( -1 );
 	}
-/* TODO clone file_io_handle? */
+/* TODO clone file_io_handle?
+ */
 	internal_snapshot->io_handle         = io_handle;
 	internal_snapshot->file_io_handle    = file_io_handle;
 	internal_snapshot->snapshot_metadata = snapshot_metadata;
@@ -366,7 +372,8 @@ int libfsapfs_internal_snapshot_close(
 			result = -1;
 		}
 	}
-/* TODO */
+/* TODO
+ */
 	return( result );
 }
 

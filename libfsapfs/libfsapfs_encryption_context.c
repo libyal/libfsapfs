@@ -642,7 +642,8 @@ int libfsapfs_encryption_aes_key_unwrap(
 	}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
-/* TODO make this code more readable */
+/* TODO make this code more readable
+ */
 	initialization_vector = unwrapped_data;
 
 	for( round_index = 5;

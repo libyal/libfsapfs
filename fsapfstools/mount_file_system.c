@@ -260,7 +260,8 @@ int mount_file_system_signal_abort(
 
 		return( -1 );
 	}
-/* TODO implement */
+/* TODO implement
+ */
 	return( 1 );
 }
 

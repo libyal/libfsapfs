@@ -89,7 +89,12 @@ int libfsapfs_extent_reference_tree_initialize(
 		 "%s: unable to clear extent reference tree.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *extent_reference_tree );
+
+		*extent_reference_tree = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

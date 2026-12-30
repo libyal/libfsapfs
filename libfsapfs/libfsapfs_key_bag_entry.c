@@ -90,7 +90,12 @@ int libfsapfs_key_bag_entry_initialize(
 		 "%s: unable to clear key bag entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *key_bag_entry );
+
+		*key_bag_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

@@ -112,7 +112,12 @@ int libfsapfs_buffer_data_handle_initialize(
 		 "%s: unable to clear data handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *data_handle );
+
+		*data_handle = NULL;
+
+		return( -1 );
 	}
 	( *data_handle )->data      = data;
 	( *data_handle )->data_size = data_size;

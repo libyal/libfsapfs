@@ -26,7 +26,8 @@
 #include "libfsapfs_bit_stream.h"
 #include "libfsapfs_libcerror.h"
 
-/* TODO use memory alignment in bit stream */
+/* TODO use memory alignment in bit stream
+ */
 
 /* Creates a bit stream
  * Make sure the value bit_stream is referencing, is set to NULL
@@ -135,7 +136,12 @@ int libfsapfs_bit_stream_initialize(
 		 "%s: unable to clear bit stream.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *bit_stream );
+
+		*bit_stream = NULL;
+
+		return( -1 );
 	}
 	( *bit_stream )->byte_stream        = byte_stream;
 	( *bit_stream )->byte_stream_size   = byte_stream_size;

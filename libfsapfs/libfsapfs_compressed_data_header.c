@@ -88,7 +88,12 @@ int libfsapfs_compressed_data_header_initialize(
 		 "%s: unable to clear compressed data header.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *compressed_data_header );
+
+		*compressed_data_header = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

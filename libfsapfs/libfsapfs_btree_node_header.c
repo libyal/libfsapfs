@@ -90,7 +90,12 @@ int libfsapfs_btree_node_header_initialize(
 		 "%s: unable to clear B-tree node header.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *btree_node_header );
+
+		*btree_node_header = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

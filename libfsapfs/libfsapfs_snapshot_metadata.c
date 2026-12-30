@@ -91,7 +91,12 @@ int libfsapfs_snapshot_metadata_initialize(
 		 "%s: unable to clear snapshot metadata.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *snapshot_metadata );
+
+		*snapshot_metadata = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

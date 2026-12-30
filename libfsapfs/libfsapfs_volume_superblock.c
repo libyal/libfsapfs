@@ -95,7 +95,12 @@ int libfsapfs_volume_superblock_initialize(
 		 "%s: unable to clear volume superblock.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *volume_superblock );
+
+		*volume_superblock = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -393,7 +398,8 @@ int libfsapfs_volume_superblock_read_data(
 
 		return( -1 );
 	}
-/* TODO preserve modification time */
+/* TODO preserve modification time
+ */
 
 	byte_stream_copy_to_uint64_little_endian(
 	 ( (fsapfs_volume_superblock_t *) data )->volume_flags,

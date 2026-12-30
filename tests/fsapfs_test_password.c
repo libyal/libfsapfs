@@ -304,6 +304,7 @@ int fsapfs_test_password_pbkdf2(
 		}
 	}
 #endif /* defined( OPTIMIZATION_DISABLED ) */
+
 	for( test_number = 0;
 	     test_number < number_of_malloc_fail_tests;
 	     test_number++ )
@@ -425,5 +426,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }

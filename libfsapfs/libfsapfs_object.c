@@ -92,7 +92,12 @@ int libfsapfs_object_initialize(
 		 "%s: unable to clear object.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *object );
+
+		*object = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

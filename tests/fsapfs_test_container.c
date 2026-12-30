@@ -41,6 +41,8 @@
 #include "fsapfs_test_libuna.h"
 #include "fsapfs_test_macros.h"
 #include "fsapfs_test_memory.h"
+#include "fsapfs_test_rwlock.h"
+#include "fsapfs_test_synthetic_image.h"
 
 #include "../libfsapfs/libfsapfs_container.h"
 
@@ -1310,17 +1312,18 @@ void fsapfs_test_container_set_block_checksum(
 }
 
 /* Helper to append a variable-size B-tree entry to a 4096-byte root leaf node
+ * Returns 1 if successful or -1 on error
  */
-void fsapfs_test_container_btree_add_var_entry(
-      uint8_t *block,
-      uint16_t entry_index,
-      uint16_t entries_table_size,
-      uint16_t *key_cursor,
-      uint16_t *value_cursor,
-      const uint8_t *key_data,
-      uint16_t key_size,
-      const uint8_t *value_data,
-      uint16_t value_size )
+int fsapfs_test_container_btree_add_var_entry(
+     uint8_t *block,
+     uint16_t entry_index,
+     uint16_t entries_table_size,
+     uint16_t *key_cursor,
+     uint16_t *value_cursor,
+     const uint8_t *key_data,
+     uint16_t key_size,
+     const uint8_t *value_data,
+     uint16_t value_size )
 {
 	uint16_t entries_base = 56;
 	uint16_t footer_off   = 4056;
@@ -1329,16 +1332,20 @@ void fsapfs_test_container_btree_add_var_entry(
 	uint16_t key_off      = *key_cursor;
 	uint16_t val_off      = (uint16_t) ( *value_cursor + value_size );
 
-	memory_copy(
-	 &( block[ key_base + key_off ] ),
-	 key_data,
-	 key_size );
-
-	memory_copy(
-	 &( block[ footer_off - val_off ] ),
-	 value_data,
-	 value_size );
-
+	if( memory_copy(
+	     &( block[ key_base + key_off ] ),
+	     key_data,
+	     key_size ) == NULL )
+	{
+		return( -1 );
+	}
+	if( memory_copy(
+	     &( block[ footer_off - val_off ] ),
+	     value_data,
+	     value_size ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint16_little_endian(
 	 &( block[ toc_off + 0 ] ),
 	 key_off );
@@ -1354,12 +1361,15 @@ void fsapfs_test_container_btree_add_var_entry(
 
 	*key_cursor   = (uint16_t) ( key_off + key_size );
 	*value_cursor = val_off;
+
+	return( 1 );
 }
 
 /* Builds a valid 11-block (45056-byte) synthetic APFS container image in memory
+ * Returns 1 if successful or -1 on error
  */
-void fsapfs_test_container_build_synthetic_image(
-      uint8_t *image )
+int fsapfs_test_container_build_synthetic_image(
+     uint8_t *image )
 {
 	uint8_t container_uuid[ 16 ] = {
 		0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10 };
@@ -1375,11 +1385,13 @@ void fsapfs_test_container_build_synthetic_image(
 	uint16_t toc_size            = 0;
 	uint16_t value_cursor        = 0;
 
-	memory_set(
-	 image,
-	 0,
-	 11 * 4096 );
-
+	if( memory_set(
+	     image,
+	     0,
+	     11 * 4096 ) == NULL )
+	{
+		return( -1 );
+	}
 	/* Block 0: NXSB Container Superblock
 	 */
 	blk = &( image[ 0 * 4096 ] );
@@ -1392,20 +1404,26 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint32_little_endian(
 	 &( blk[ 24 ] ),
 	 (uint32_t) 0x80000001UL );
-	memory_copy(
-	 &( blk[ 32 ] ),
-	 "NXSB",
-	 4 );
+	if( memory_copy(
+	     &( blk[ 32 ] ),
+	     "NXSB",
+	     4 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint32_little_endian(
 	 &( blk[ 36 ] ),
 	 (uint32_t) 4096 );
 	byte_stream_copy_from_uint64_little_endian(
 	 &( blk[ 40 ] ),
 	 (uint64_t) 11 );
-	memory_copy(
-	 &( blk[ 72 ] ),
-	 container_uuid,
-	 16 );
+	if( memory_copy(
+	     &( blk[ 72 ] ),
+	     container_uuid,
+	     16 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( blk[ 88 ] ),
 	 (uint64_t) 0x500 );
@@ -1549,10 +1567,13 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint32_little_endian(
 	 &( blk[ 24 ] ),
 	 (uint32_t) 0x0000000dUL );
-	memory_copy(
-	 &( blk[ 32 ] ),
-	 "APSB",
-	 4 );
+	if( memory_copy(
+	     &( blk[ 32 ] ),
+	     "APSB",
+	     4 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( blk[ 88 ] ),
 	 (uint64_t) 10 );
@@ -1586,17 +1607,23 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint64_little_endian(
 	 &( blk[ 216 ] ),
 	 (uint64_t) 1 );
-	memory_copy(
-	 &( blk[ 240 ] ),
-	 volume_uuid,
-	 16 );
+	if( memory_copy(
+	     &( blk[ 240 ] ),
+	     volume_uuid,
+	     16 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( blk[ 264 ] ),
 	 (uint64_t) 1 );
-	memory_copy(
-	 &( blk[ 704 ] ),
-	 "TestVolume",
-	 11 );
+	if( memory_copy(
+	     &( blk[ 704 ] ),
+	     "TestVolume",
+	     11 ) == NULL )
+	{
+		return( -1 );
+	}
 	fsapfs_test_container_set_block_checksum(
 	 blk );
 
@@ -1717,10 +1744,13 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint64_little_endian(
 	 key_buf,
 	 fsid_key );
-	memory_set(
-	 val_buf,
-	 0,
-	 112 );
+	if( memory_set(
+	     val_buf,
+	     0,
+	     112 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 1 );
@@ -1754,21 +1784,26 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 98 ] ),
 	 (uint16_t) 5 );
-	memory_copy(
-	 &( val_buf[ 100 ] ),
-	 "root",
-	 5 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 8,
-	 val_buf,
-	 108 );
-
+	if( memory_copy(
+	     &( val_buf[ 100 ] ),
+	     "root",
+	     5 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     8,
+	     val_buf,
+	     108 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 1: DENTRY parent=2, "hello.txt" -> 16
 	 */
 	fsid_key = ( (uint64_t) 9 << 60 ) | 2;
@@ -1778,14 +1813,20 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( key_buf[ 8 ] ),
 	 (uint16_t) 10 );
-	memory_copy(
-	 &( key_buf[ 10 ] ),
-	 "hello.txt",
-	 10 );
-	memory_set(
-	 val_buf,
-	 0,
-	 18 );
+	if( memory_copy(
+	     &( key_buf[ 10 ] ),
+	     "hello.txt",
+	     10 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( memory_set(
+	     val_buf,
+	     0,
+	     18 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 16 );
@@ -1795,17 +1836,19 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 16 ] ),
 	 (uint16_t) 8 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 20,
-	 val_buf,
-	 18 );
-
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     20,
+	     val_buf,
+	     18 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 2: DENTRY parent=2, "link.txt" -> 17
 	 */
 	fsid_key = ( (uint64_t) 9 << 60 ) | 2;
@@ -1815,14 +1858,20 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( key_buf[ 8 ] ),
 	 (uint16_t) 9 );
-	memory_copy(
-	 &( key_buf[ 10 ] ),
-	 "link.txt",
-	 9 );
-	memory_set(
-	 val_buf,
-	 0,
-	 18 );
+	if( memory_copy(
+	     &( key_buf[ 10 ] ),
+	     "link.txt",
+	     9 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( memory_set(
+	     val_buf,
+	     0,
+	     18 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 17 );
@@ -1832,17 +1881,19 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 16 ] ),
 	 (uint16_t) 10 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 19,
-	 val_buf,
-	 18 );
-
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     19,
+	     val_buf,
+	     18 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 3: DENTRY parent=2, "subdir" -> 18
 	 */
 	fsid_key = ( (uint64_t) 9 << 60 ) | 2;
@@ -1852,14 +1903,20 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( key_buf[ 8 ] ),
 	 (uint16_t) 7 );
-	memory_copy(
-	 &( key_buf[ 10 ] ),
-	 "subdir",
-	 7 );
-	memory_set(
-	 val_buf,
-	 0,
-	 18 );
+	if( memory_copy(
+	     &( key_buf[ 10 ] ),
+	     "subdir",
+	     7 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( memory_set(
+	     val_buf,
+	     0,
+	     18 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 18 );
@@ -1869,27 +1926,32 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 16 ] ),
 	 (uint16_t) 4 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 17,
-	 val_buf,
-	 18 );
-
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     17,
+	     val_buf,
+	     18 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 4: INODE 16 ("hello.txt", regular file, 13 bytes)
 	 */
 	fsid_key = ( (uint64_t) 3 << 60 ) | 16;
 	byte_stream_copy_from_uint64_little_endian(
 	 key_buf,
 	 fsid_key );
-	memory_set(
-	 val_buf,
-	 0,
-	 168 );
+	if( memory_set(
+	     val_buf,
+	     0,
+	     168 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 2 );
@@ -1936,27 +1998,32 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 102 ] ),
 	 (uint16_t) 40 );
-	memory_copy(
-	 &( val_buf[ 104 ] ),
-	 "hello.txt",
-	 10 );
+	if( memory_copy(
+	     &( val_buf[ 104 ] ),
+	     "hello.txt",
+	     10 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 120 ] ),
 	 (uint64_t) 13 );
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 128 ] ),
 	 (uint64_t) 4096 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 8,
-	 val_buf,
-	 160 );
-
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     8,
+	     val_buf,
+	     160 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 5: XATTR on inode 16: "com.test.attr" = "val12" (inline, flags=2)
 	 */
 	fsid_key = ( (uint64_t) 4 << 60 ) | 16;
@@ -1966,31 +2033,39 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( key_buf[ 8 ] ),
 	 (uint16_t) 14 );
-	memory_copy(
-	 &( key_buf[ 10 ] ),
-	 "com.test.attr",
-	 14 );
+	if( memory_copy(
+	     &( key_buf[ 10 ] ),
+	     "com.test.attr",
+	     14 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint16_t) 2 );
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 2 ] ),
 	 (uint16_t) 5 );
-	memory_copy(
-	 &( val_buf[ 4 ] ),
-	 "val12",
-	 5 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 24,
-	 val_buf,
-	 9 );
-
+	if( memory_copy(
+	     &( val_buf[ 4 ] ),
+	     "val12",
+	     5 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     24,
+	     val_buf,
+	     9 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 6: FILE_EXTENT on inode 16: logical=0, size=4096, paddr=9
 	 */
 	fsid_key = ( (uint64_t) 8 << 60 ) | 16;
@@ -2000,37 +2075,45 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint64_little_endian(
 	 &( key_buf[ 8 ] ),
 	 (uint64_t) 0 );
-	memory_set(
-	 val_buf,
-	 0,
-	 24 );
+	if( memory_set(
+	     val_buf,
+	     0,
+	     24 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 4096 );
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 8 ] ),
 	 (uint64_t) 9 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 16,
-	 val_buf,
-	 24 );
-
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     16,
+	     val_buf,
+	     24 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 7: INODE 17 ("link.txt", symlink)
 	 */
 	fsid_key = ( (uint64_t) 3 << 60 ) | 17;
 	byte_stream_copy_from_uint64_little_endian(
 	 key_buf,
 	 fsid_key );
-	memory_set(
-	 val_buf,
-	 0,
-	 120 );
+	if( memory_set(
+	     val_buf,
+	     0,
+	     120 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 2 );
@@ -2056,21 +2139,26 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 98 ] ),
 	 (uint16_t) 9 );
-	memory_copy(
-	 &( val_buf[ 100 ] ),
-	 "link.txt",
-	 9 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 8,
-	 val_buf,
-	 116 );
-
+	if( memory_copy(
+	     &( val_buf[ 100 ] ),
+	     "link.txt",
+	     9 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     8,
+	     val_buf,
+	     116 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 8: XATTR on inode 17: "com.apple.fs.symlink" = "hello.txt\0"
 	 */
 	fsid_key = ( (uint64_t) 4 << 60 ) | 17;
@@ -2080,41 +2168,52 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( key_buf[ 8 ] ),
 	 (uint16_t) 21 );
-	memory_copy(
-	 &( key_buf[ 10 ] ),
-	 "com.apple.fs.symlink",
-	 21 );
+	if( memory_copy(
+	     &( key_buf[ 10 ] ),
+	     "com.apple.fs.symlink",
+	     21 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint16_t) 2 );
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 2 ] ),
 	 (uint16_t) 10 );
-	memory_copy(
-	 &( val_buf[ 4 ] ),
-	 "hello.txt",
-	 10 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 31,
-	 val_buf,
-	 14 );
-
+	if( memory_copy(
+	     &( val_buf[ 4 ] ),
+	     "hello.txt",
+	     10 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     31,
+	     val_buf,
+	     14 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 9: INODE 18 ("subdir", directory)
 	 */
 	fsid_key = ( (uint64_t) 3 << 60 ) | 18;
 	byte_stream_copy_from_uint64_little_endian(
 	 key_buf,
 	 fsid_key );
-	memory_set(
-	 val_buf,
-	 0,
-	 112 );
+	if( memory_set(
+	     val_buf,
+	     0,
+	     112 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 2 );
@@ -2140,21 +2239,26 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 98 ] ),
 	 (uint16_t) 7 );
-	memory_copy(
-	 &( val_buf[ 100 ] ),
-	 "subdir",
-	 7 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 8,
-	 val_buf,
-	 108 );
-
+	if( memory_copy(
+	     &( val_buf[ 100 ] ),
+	     "subdir",
+	     7 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     8,
+	     val_buf,
+	     108 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Entry 10: DENTRY parent=18, "nested.txt" -> 16
 	 */
 	fsid_key = ( (uint64_t) 9 << 60 ) | 18;
@@ -2164,14 +2268,20 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( key_buf[ 8 ] ),
 	 (uint16_t) 11 );
-	memory_copy(
-	 &( key_buf[ 10 ] ),
-	 "nested.txt",
-	 11 );
-	memory_set(
-	 val_buf,
-	 0,
-	 18 );
+	if( memory_copy(
+	     &( key_buf[ 10 ] ),
+	     "nested.txt",
+	     11 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( memory_set(
+	     val_buf,
+	     0,
+	     18 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 0 ] ),
 	 (uint64_t) 16 );
@@ -2181,17 +2291,19 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 16 ] ),
 	 (uint16_t) 8 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 21,
-	 val_buf,
-	 18 );
-
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     21,
+	     val_buf,
+	     18 ) != 1 )
+	{
+		return( -1 );
+	}
 	/* Block 7 Footer
 	 */
 	byte_stream_copy_from_uint32_little_endian(
@@ -2240,10 +2352,13 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint64_little_endian(
 	 key_buf,
 	 fsid_key );
-	memory_set(
-	 val_buf,
-	 0,
-	 56 );
+	if( memory_set(
+	     val_buf,
+	     0,
+	     56 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint64_little_endian(
 	 &( val_buf[ 8 ] ),
 	 (uint64_t) 10 );
@@ -2256,21 +2371,26 @@ void fsapfs_test_container_build_synthetic_image(
 	byte_stream_copy_from_uint16_little_endian(
 	 &( val_buf[ 48 ] ),
 	 (uint16_t) 6 );
-	memory_copy(
-	 &( val_buf[ 50 ] ),
-	 "snap1",
-	 6 );
-	fsapfs_test_container_btree_add_var_entry(
-	 blk,
-	 entry_idx++,
-	 toc_size,
-	 &key_cursor,
-	 &value_cursor,
-	 key_buf,
-	 8,
-	 val_buf,
-	 56 );
-
+	if( memory_copy(
+	     &( val_buf[ 50 ] ),
+	     "snap1",
+	     6 ) == NULL )
+	{
+		return( -1 );
+	}
+	if( fsapfs_test_container_btree_add_var_entry(
+	     blk,
+	     entry_idx++,
+	     toc_size,
+	     &key_cursor,
+	     &value_cursor,
+	     key_buf,
+	     8,
+	     val_buf,
+	     56 ) != 1 )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint32_little_endian(
 	 &( blk[ 4060 ] ),
 	 (uint32_t) 4096 );
@@ -2285,23 +2405,30 @@ void fsapfs_test_container_build_synthetic_image(
 
 	/* Block 9: Data block for "hello.txt"
 	 */
-	memory_copy(
-	 &( image[ 9 * 4096 ] ),
-	 "Hello, APFS!\n",
-	 13 );
-
+	if( memory_copy(
+	     &( image[ 9 * 4096 ] ),
+	     "Hello, APFS!\n",
+	     13 ) == NULL )
+	{
+		return( -1 );
+	}
 	/* Block 10: Snapshot APSB Volume Superblock (object_type = 0x4000000d)
 	 */
 	blk = &( image[ 10 * 4096 ] );
-	memory_copy(
-	 blk,
-	 &( image[ 4 * 4096 ] ),
-	 4096 );
+	if( memory_copy(
+	     blk,
+	     &( image[ 4 * 4096 ] ),
+	     4096 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint32_little_endian(
 	 &( blk[ 24 ] ),
 	 (uint32_t) 0x4000000dUL );
 	fsapfs_test_container_set_block_checksum(
 	 blk );
+
+	return( 1 );
 }
 
 /* Tests reading a synthetic in-memory APFS container, volume, snapshots,
@@ -2356,8 +2483,13 @@ int fsapfs_test_container_read_synthetic(
 	 "image",
 	 image );
 
-	fsapfs_test_container_build_synthetic_image(
-	 image );
+	result = fsapfs_test_container_build_synthetic_image(
+	          image );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
 
 	result = fsapfs_test_open_file_io_handle(
 	          &file_io_handle,
@@ -4259,6 +4391,344 @@ on_error:
 	 0 );
 }
 
+/* Tests rwlock and memory fault injection paths on libfsapfs_container
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_container_fault_injection(
+     void )
+{
+	uint8_t identifier[ 16 ];
+
+	libbfio_handle_t *file_io_handle = NULL;
+	libcerror_error_t *error         = NULL;
+	libfsapfs_container_t *container = NULL;
+	libfsapfs_volume_t *volume       = NULL;
+	uint8_t *image                   = NULL;
+	int result                       = 0;
+
+#if defined( HAVE_FSAPFS_TEST_RWLOCK_HOOK )
+	size64_t size_64bit              = 0;
+	int count                        = 0;
+	int mode                         = 0;
+#endif
+
+#if defined( HAVE_FSAPFS_TEST_RWLOCK_HOOK ) || defined( HAVE_FSAPFS_TEST_MEMORY )
+	int test_number                  = 0;
+#endif
+
+	image = (uint8_t *) memory_allocate(
+	                     FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "image",
+	 image );
+
+	result = fsapfs_test_synthetic_image_build(
+	          image,
+	          FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = fsapfs_test_open_file_io_handle(
+	          &file_io_handle,
+	          image,
+	          FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#if defined( HAVE_FSAPFS_TEST_MEMORY )
+	/* Test container_open_file_io_handle across malloc attempts 0..60
+	 */
+	for( test_number = 0;
+	     test_number < 60;
+	     test_number++ )
+	{
+		result = libfsapfs_container_initialize(
+		          &container,
+		          &error );
+
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		fsapfs_test_malloc_attempts_before_fail = test_number;
+		libfsapfs_container_open_file_io_handle(
+		 container,
+		 file_io_handle,
+		 LIBFSAPFS_OPEN_READ,
+		 &error );
+		fsapfs_test_malloc_attempts_before_fail = -1;
+
+		if( error != NULL )
+		{
+			libcerror_error_free(
+			 &error );
+		}
+		libfsapfs_container_close(
+		 container,
+		 NULL );
+		libfsapfs_container_free(
+		 &container,
+		 NULL );
+	}
+#endif /* defined( HAVE_FSAPFS_TEST_MEMORY ) */
+
+	result = libfsapfs_container_initialize(
+	          &container,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfsapfs_container_open_file_io_handle(
+	          container,
+	          file_io_handle,
+	          LIBFSAPFS_OPEN_READ,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Error cases for get_identifier and get_volume_by_index
+	 */
+	result = libfsapfs_container_get_identifier(
+	          NULL,
+	          identifier,
+	          16,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_container_get_identifier(
+	          container,
+	          NULL,
+	          16,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_container_get_identifier(
+	          container,
+	          identifier,
+	          8,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_container_get_volume_by_index(
+	          NULL,
+	          0,
+	          &volume,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_container_get_volume_by_index(
+	          container,
+	          0,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_container_get_volume_by_index(
+	          container,
+	          -1,
+	          &volume,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_container_get_volume_by_index(
+	          container,
+	          99,
+	          &volume,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_FSAPFS_TEST_RWLOCK_HOOK )
+	for( mode = 0;
+	     mode < 3;
+	     mode++ )
+	{
+		for( test_number = 0;
+		     test_number < 6;
+		     test_number++ )
+		{
+			if( mode == 0 )
+			{
+				fsapfs_test_pthread_rwlock_rdlock_attempts_before_fail = 0;
+			}
+			else if( mode == 1 )
+			{
+				fsapfs_test_pthread_rwlock_wrlock_attempts_before_fail = 0;
+			}
+#if defined( HAVE_PTHREAD_RWLOCK_UNLOCK_HOOK )
+			else
+			{
+				fsapfs_test_pthread_rwlock_unlock_attempts_before_fail = 0;
+			}
+#endif
+			switch( test_number )
+			{
+				case 0:
+					libfsapfs_container_is_locked( container, &error );
+					break;
+				case 1:
+					libfsapfs_container_get_size( container, &size_64bit, &error );
+					break;
+				case 2:
+					libfsapfs_container_get_identifier( container, identifier, 16, &error );
+					break;
+				case 3:
+					libfsapfs_container_get_number_of_volumes( container, &count, &error );
+					break;
+				case 4:
+					libfsapfs_container_get_volume_by_index( container, 0, &volume, &error );
+					break;
+				case 5:
+					libfsapfs_container_signal_abort( container, &error );
+					break;
+			}
+			fsapfs_test_pthread_rwlock_rdlock_attempts_before_fail = -1;
+			fsapfs_test_pthread_rwlock_wrlock_attempts_before_fail = -1;
+#if defined( HAVE_PTHREAD_RWLOCK_UNLOCK_HOOK )
+			fsapfs_test_pthread_rwlock_unlock_attempts_before_fail = -1;
+#endif
+			if( error != NULL )
+			{
+				libcerror_error_free(
+				 &error );
+			}
+			if( volume != NULL )
+			{
+				libfsapfs_volume_free(
+				 &volume,
+				 NULL );
+			}
+		}
+	}
+#endif /* defined( HAVE_FSAPFS_TEST_RWLOCK_HOOK ) */
+
+	result = libfsapfs_container_close(
+	          container,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfsapfs_container_free(
+	          &container,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = fsapfs_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	memory_free(
+	 image );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( volume != NULL )
+	{
+		libfsapfs_volume_free(
+		 &volume,
+		 NULL );
+	}
+	if( container != NULL )
+	{
+		libfsapfs_container_free(
+		 &container,
+		 NULL );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( image != NULL )
+	{
+		memory_free(
+		 image );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -4276,9 +4746,11 @@ int main(
 	libfsapfs_container_t *container  = NULL;
 	system_character_t *option_offset = NULL;
 	system_character_t *source        = NULL;
+	uint8_t *synthetic_image          = NULL;
 	system_integer_t option           = 0;
 	size_t string_length              = 0;
 	off64_t volume_offset             = 0;
+	int is_synthetic_source           = 0;
 	int result                        = 0;
 
 	while( ( option = fsapfs_test_getopt(
@@ -4350,7 +4822,48 @@ int main(
 	 "libfsapfs_container_read_synthetic",
 	 fsapfs_test_container_read_synthetic );
 
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_container_fault_injection",
+	 fsapfs_test_container_fault_injection );
+
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
+	if( source == NULL )
+	{
+		synthetic_image = (uint8_t *) memory_allocate(
+		                               FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE );
+
+		FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+		 "synthetic_image",
+		 synthetic_image );
+
+		result = fsapfs_test_synthetic_image_build(
+		          synthetic_image,
+		          FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE );
+
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = fsapfs_test_synthetic_image_write_file(
+		          _SYSTEM_STRING( "fsapfs_test_container.tmp" ),
+		          synthetic_image,
+		          FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE,
+		          &error );
+
+		memory_free(
+		 synthetic_image );
+
+		synthetic_image = NULL;
+
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		source              = _SYSTEM_STRING( "fsapfs_test_container.tmp" );
+		is_synthetic_source = 1;
+	}
 	if( source != NULL )
 	{
 		result = libbfio_file_range_initialize(
@@ -4483,7 +4996,8 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT )
 
-		/* TODO: add tests for libfsapfs_internal_container_open_read */
+		/* TODO: add tests for libfsapfs_internal_container_open_read
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
@@ -4492,14 +5006,16 @@ int main(
 		 fsapfs_test_container_get_size,
 		 container );
 
-		/* TODO: add tests for libfsapfs_container_get_identifier */
+		/* TODO: add tests for libfsapfs_container_get_identifier
+		 */
 
 		FSAPFS_TEST_RUN_WITH_ARGS(
 		 "libfsapfs_container_get_number_of_volumes",
 		 fsapfs_test_container_get_number_of_volumes,
 		 container );
 
-		/* TODO: add tests for libfsapfs_container_get_volume_by_index */
+		/* TODO: add tests for libfsapfs_container_get_volume_by_index
+		 */
 
 		/* Clean up
 		 */
@@ -4537,11 +5053,24 @@ int main(
 		 "error",
 		 error );
 	}
+	if( is_synthetic_source != 0 )
+	{
+		remove( "fsapfs_test_container.tmp" );
+	}
 #endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
 
 	return( EXIT_SUCCESS );
 
 on_error:
+	if( is_synthetic_source != 0 )
+	{
+		remove( "fsapfs_test_container.tmp" );
+	}
+	if( synthetic_image != NULL )
+	{
+		memory_free(
+		 synthetic_image );
+	}
 	if( error != NULL )
 	{
 		libcerror_error_free(

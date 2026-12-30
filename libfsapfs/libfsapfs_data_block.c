@@ -112,7 +112,7 @@ int libfsapfs_data_block_initialize(
 	if( data_size > 0 )
 	{
 		( *data_block )->data = (uint8_t *) memory_allocate(
-		                                      sizeof( uint8_t ) * data_size );
+		                                     sizeof( uint8_t ) * data_size );
 
 		if( ( *data_block )->data == NULL )
 		{

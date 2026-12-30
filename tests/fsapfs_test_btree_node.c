@@ -1351,8 +1351,8 @@ int main(
 	/* Clean up
 	 */
 	result = libfsapfs_btree_node_free(
-		  &btree_node,
-		  &error );
+	          &btree_node,
+	          &error );
 
 	FSAPFS_TEST_ASSERT_EQUAL_INT(
 	 "result",

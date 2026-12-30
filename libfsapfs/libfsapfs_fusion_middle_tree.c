@@ -89,7 +89,12 @@ int libfsapfs_fusion_middle_tree_initialize(
 		 "%s: unable to clear Fusion middle tree.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *fusion_middle_tree );
+
+		*fusion_middle_tree = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

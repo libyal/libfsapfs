@@ -245,10 +245,6 @@ void fsapfstools_getopt_wrapped_fprint(
 
 				break;
 			}
-			if( word_offset <= line_offset )
-			{
-				break;
-			}
 			next_word_offset++;
 
 			word_offset = next_word_offset;

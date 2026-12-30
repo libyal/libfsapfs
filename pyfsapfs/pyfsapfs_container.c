@@ -547,7 +547,8 @@ PyObject *pyfsapfs_container_open(
 
 		Py_DecRef(
 		 utf8_string_object );
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 		if( result != 1 )
 		{
 			pyfsapfs_error_raise(

@@ -391,7 +391,8 @@ int libfsapfs_btree_node_read_data(
 		goto on_error;
 	}
 */
-/* TODO sanity check other data_offset and data_size values */
+/* TODO sanity check other data_offset and data_size values
+ */
 
 	footer_offset = (uint16_t) data_size;
 

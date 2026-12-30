@@ -92,7 +92,12 @@ int libfsapfs_inode_initialize(
 		 "%s: unable to clear inode.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *inode );
+
+		*inode = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

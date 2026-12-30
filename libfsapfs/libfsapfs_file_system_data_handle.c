@@ -108,7 +108,12 @@ int libfsapfs_file_system_data_handle_initialize(
 		 "%s: unable to clear file system data handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *file_system_data_handle );
+
+		*file_system_data_handle = NULL;
+
+		return( -1 );
 	}
 	( *file_system_data_handle )->io_handle          = io_handle;
 	( *file_system_data_handle )->encryption_context = encryption_context;
@@ -178,7 +183,7 @@ int libfsapfs_file_system_data_handle_read_data_block(
 	libfsapfs_file_extent_t *file_extent = NULL;
 	static char *function                = "libfsapfs_file_system_data_handle_read_data_block";
 	uint64_t encryption_identifier       = 0;
-	int64_t file_extent_offset           = 0;
+	uint64_t file_extent_offset          = 0;
 
 #if defined( HAVE_PROFILER )
 	int64_t profiler_start_timestamp     = 0;
@@ -204,6 +209,28 @@ int libfsapfs_file_system_data_handle_read_data_block(
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_VALUE_MISSING,
 		 "%s: invalid file system data handle - missing IO handle.",
+		 function );
+
+		return( -1 );
+	}
+	if( element_data_offset < 0 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid element data offset value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
+	if( element_data_size == 0 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_ZERO_OR_LESS,
+		 "%s: invalid element data size value zero or less.",
 		 function );
 
 		return( -1 );
@@ -271,7 +298,7 @@ int libfsapfs_file_system_data_handle_read_data_block(
 	}
 	else
 	{
-		encryption_identifier = element_data_offset / element_data_size;
+		encryption_identifier = (uint64_t) element_data_offset / element_data_size;
 
 		if( file_system_data_handle->file_extents != NULL )
 		{
@@ -303,7 +330,19 @@ int libfsapfs_file_system_data_handle_read_data_block(
 
 				goto on_error;
 			}
-			file_extent_offset    = (int64_t) encryption_identifier - (int64_t) file_extent->physical_block_number;
+			if( encryption_identifier < file_extent->physical_block_number )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+				 "%s: invalid file extent: %d - physical block number value out of bounds.",
+				 function,
+				 element_data_file_index );
+
+				goto on_error;
+			}
+			file_extent_offset    = encryption_identifier - file_extent->physical_block_number;
 			encryption_identifier = file_extent->encryption_identifier + file_extent_offset;
 		}
 		if( libfsapfs_data_block_read(

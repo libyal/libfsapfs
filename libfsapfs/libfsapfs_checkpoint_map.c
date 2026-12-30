@@ -442,7 +442,8 @@ int libfsapfs_checkpoint_map_read_data(
 
 		goto on_error;
 	}
-/* TODO add support for chained checkpoint map objects */
+/* TODO add support for chained checkpoint map objects
+ */
 	if( ( flags & 0x00000001UL ) == 0 )
 	{
 		libcerror_error_set(

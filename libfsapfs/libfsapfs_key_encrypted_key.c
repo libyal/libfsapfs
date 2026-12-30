@@ -97,7 +97,12 @@ int libfsapfs_key_encrypted_key_initialize(
 		 "%s: unable to clear key encrypted key.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *key_encrypted_key );
+
+		*key_encrypted_key = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

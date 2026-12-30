@@ -1904,12 +1904,12 @@ int libfsapfs_internal_file_entry_get_extended_attributes(
 		goto on_error;
 	}
 	result = libfsapfs_file_system_btree_get_attributes(
-		  internal_file_entry->file_system_btree,
-		  internal_file_entry->file_io_handle,
-		  file_system_identifier,
-		  internal_file_entry->transaction_identifier,
-		  internal_file_entry->extended_attributes_array,
-		  error );
+	          internal_file_entry->file_system_btree,
+	          internal_file_entry->file_io_handle,
+	          file_system_identifier,
+	          internal_file_entry->transaction_identifier,
+	          internal_file_entry->extended_attributes_array,
+	          error );
 
 	if( result == -1 )
 	{
@@ -3515,12 +3515,12 @@ int libfsapfs_internal_file_entry_get_directory_entries(
 		goto on_error;
 	}
 	result = libfsapfs_file_system_btree_get_directory_entries(
-		  internal_file_entry->file_system_btree,
-		  internal_file_entry->file_io_handle,
-		  file_system_identifier,
-		  internal_file_entry->transaction_identifier,
-		  internal_file_entry->directory_entries,
-		  error );
+	          internal_file_entry->file_system_btree,
+	          internal_file_entry->file_io_handle,
+	          file_system_identifier,
+	          internal_file_entry->transaction_identifier,
+	          internal_file_entry->directory_entries,
+	          error );
 
 	if( result == -1 )
 	{
@@ -4245,12 +4245,12 @@ int libfsapfs_internal_file_entry_get_file_extents(
 		goto on_error;
 	}
 	result = libfsapfs_file_system_btree_get_file_extents(
-		  internal_file_entry->file_system_btree,
-		  internal_file_entry->file_io_handle,
-		  file_system_identifier,
-		  internal_file_entry->transaction_identifier,
-		  internal_file_entry->file_extents,
-		  error );
+	          internal_file_entry->file_system_btree,
+	          internal_file_entry->file_io_handle,
+	          file_system_identifier,
+	          internal_file_entry->transaction_identifier,
+	          internal_file_entry->file_extents,
+	          error );
 
 	if( result == -1 )
 	{
@@ -4988,7 +4988,8 @@ int libfsapfs_internal_file_entry_get_data_size(
 
 			goto on_error;
 		}
-/* TODO move into libfsapfs_compressed_data_header_read_data_stream */
+/* TODO move into libfsapfs_compressed_data_header_read_data_stream
+ */
 		read_count = libfdata_stream_read_buffer_at_offset(
 		              data_stream,
 		              (intptr_t *) internal_file_entry->file_io_handle,

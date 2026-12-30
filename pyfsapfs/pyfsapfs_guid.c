@@ -112,9 +112,9 @@ PyObject *pyfsapfs_string_new_from_guid(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 guid_string,
-			 (Py_ssize_t) 36,
-			 NULL );
+	                 guid_string,
+	                 (Py_ssize_t) 36,
+	                 NULL );
 
 	return( string_object );
 

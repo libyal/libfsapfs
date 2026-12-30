@@ -92,7 +92,12 @@ int libfsapfs_directory_record_initialize(
 		 "%s: unable to clear directory record.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *directory_record );
+
+		*directory_record = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

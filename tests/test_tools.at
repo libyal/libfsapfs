@@ -318,7 +318,7 @@ SETUP_HELPER_FUNCTIONS
 
 RUN_TEST_BINARIES(
   [SKIP_TOOLS_TESTS],
-  [tools_bodyfile tools_digest_hash tools_info_handle tools_mount_path_string tools_output tools_path_string tools_signal])
+  [tools_bodyfile tools_digest_hash tools_getopt tools_info_handle tools_mount_file_entry tools_mount_file_system tools_mount_handle tools_mount_path_string tools_output tools_path_string tools_signal])
 
 RUN_TEST_FSAPFSTOOL_AND_COMPARE_STDOUT(
   [fsapfsinfo],

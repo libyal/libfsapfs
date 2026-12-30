@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBFSAPFS_ATTRIBUTE_H )
-#define _LIBFSAPFS_ATTRIBUTE_H
+#if !defined( _LIBFSAPFS_ATTRIBUTES_H )
+#define _LIBFSAPFS_ATTRIBUTES_H
 
 #include <common.h>
 #include <types.h>
@@ -59,5 +59,5 @@ int libfsapfs_attributes_get_data_stream(
 }
 #endif
 
-#endif /* !defined( _LIBFSAPFS_ATTRIBUTE_H ) */
+#endif /* !defined( _LIBFSAPFS_ATTRIBUTES_H ) */
 

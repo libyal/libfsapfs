@@ -89,7 +89,12 @@ int libfsapfs_container_reaper_initialize(
 		 "%s: unable to clear container reaper.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *container_reaper );
+
+		*container_reaper = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

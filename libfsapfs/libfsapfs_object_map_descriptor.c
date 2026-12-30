@@ -88,7 +88,12 @@ int libfsapfs_object_map_descriptor_initialize(
 		 "%s: unable to clear object map descriptor.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *object_map_descriptor );
+
+		*object_map_descriptor = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

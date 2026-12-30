@@ -463,6 +463,96 @@ int fsapfs_test_data_block_vector_initialize(
 	file_extent->logical_offset = 0;
 	file_extent                 = NULL;
 
+	/* Test with out-of-bounds physical block number
+	 */
+	result = libcdata_array_get_entry_by_index(
+	          file_extents,
+	          0,
+	          (intptr_t **) &file_extent,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	file_extent->physical_block_number = 0x8000000000000063ULL;
+	file_extent                        = NULL;
+
+	result = libfsapfs_data_block_vector_initialize(
+	          &data_block_vector,
+	          io_handle,
+	          data_handle,
+	          file_extents,
+	          0,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcdata_array_get_entry_by_index(
+	          file_extents,
+	          0,
+	          (intptr_t **) &file_extent,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test with out-of-bounds data size relative to physical offset
+	 */
+	file_extent->physical_block_number = (uint64_t) INT64_MAX / 4096;
+	file_extent                        = NULL;
+
+	result = libfsapfs_data_block_vector_initialize(
+	          &data_block_vector,
+	          io_handle,
+	          data_handle,
+	          file_extents,
+	          0,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcdata_array_get_entry_by_index(
+	          file_extents,
+	          0,
+	          (intptr_t **) &file_extent,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	file_extent->physical_block_number = 1;
+	file_extent                        = NULL;
+
 	/* Test with NULL extent entry
 	 */
 	result = libcdata_array_append_entry(
@@ -739,5 +829,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }

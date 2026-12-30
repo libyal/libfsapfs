@@ -285,6 +285,293 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libfsapfs_file_system_get_file_entry_* error cases
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_file_system_get_file_entry_errors(
+     void )
+{
+	uint16_t utf16_path[ 10 ]            = { '/', 'h', 'e', 'l', 'l', 'o', '.', 't', 'x', 't' };
+
+	libcerror_error_t *error             = NULL;
+	libfsapfs_file_entry_t *file_entry   = NULL;
+	libfsapfs_file_system_t *file_system = NULL;
+	int result                           = 0;
+
+	result = libfsapfs_file_system_initialize(
+	          &file_system,
+	          NULL,
+	          NULL,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test get_file_entry_by_identifier error cases
+	 */
+	result = libfsapfs_file_system_get_file_entry_by_identifier(
+	          NULL,
+	          NULL,
+	          2,
+	          1,
+	          &file_entry,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_file_system_get_file_entry_by_identifier(
+	          file_system,
+	          NULL,
+	          2,
+	          1,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	file_entry = (libfsapfs_file_entry_t *) 0x12345678UL;
+
+	result = libfsapfs_file_system_get_file_entry_by_identifier(
+	          file_system,
+	          NULL,
+	          2,
+	          1,
+	          &file_entry,
+	          &error );
+
+	file_entry = NULL;
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test get_file_entry_by_utf8_path error cases
+	 */
+	result = libfsapfs_file_system_get_file_entry_by_utf8_path(
+	          NULL,
+	          NULL,
+	          (uint8_t *) "/hello.txt",
+	          10,
+	          1,
+	          &file_entry,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_file_system_get_file_entry_by_utf8_path(
+	          file_system,
+	          NULL,
+	          NULL,
+	          10,
+	          1,
+	          &file_entry,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_file_system_get_file_entry_by_utf8_path(
+	          file_system,
+	          NULL,
+	          (uint8_t *) "/hello.txt",
+	          (size_t) SSIZE_MAX + 1,
+	          1,
+	          &file_entry,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_file_system_get_file_entry_by_utf8_path(
+	          file_system,
+	          NULL,
+	          (uint8_t *) "/hello.txt",
+	          10,
+	          1,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	file_entry = (libfsapfs_file_entry_t *) 0x12345678UL;
+
+	result = libfsapfs_file_system_get_file_entry_by_utf8_path(
+	          file_system,
+	          NULL,
+	          (uint8_t *) "/hello.txt",
+	          10,
+	          1,
+	          &file_entry,
+	          &error );
+
+	file_entry = NULL;
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test get_file_entry_by_utf16_path error cases
+	 */
+	result = libfsapfs_file_system_get_file_entry_by_utf16_path(
+	          NULL,
+	          NULL,
+	          utf16_path,
+	          10,
+	          1,
+	          &file_entry,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_file_system_get_file_entry_by_utf16_path(
+	          file_system,
+	          NULL,
+	          NULL,
+	          10,
+	          1,
+	          &file_entry,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_file_system_get_file_entry_by_utf16_path(
+	          file_system,
+	          NULL,
+	          utf16_path,
+	          (size_t) SSIZE_MAX + 1,
+	          1,
+	          &file_entry,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_file_system_get_file_entry_by_utf16_path(
+	          file_system,
+	          NULL,
+	          utf16_path,
+	          10,
+	          1,
+	          NULL,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	file_entry = (libfsapfs_file_entry_t *) 0x12345678UL;
+
+	result = libfsapfs_file_system_get_file_entry_by_utf16_path(
+	          file_system,
+	          NULL,
+	          utf16_path,
+	          10,
+	          1,
+	          &file_entry,
+	          &error );
+
+	file_entry = NULL;
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfsapfs_file_system_free(
+	          &file_system,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_system != NULL )
+	{
+		libfsapfs_file_system_free(
+		 &file_system,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
 /* The main program
@@ -312,6 +599,10 @@ int main(
 	 "libfsapfs_file_system_free",
 	 fsapfs_test_file_system_free );
 
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_file_system_get_file_entry_errors",
+	 fsapfs_test_file_system_get_file_entry_errors );
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
@@ -321,6 +612,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

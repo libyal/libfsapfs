@@ -63,11 +63,14 @@ struct fsapfs_container_reaper
 	 */
 	uint8_t unknown1[ 8 ];
 
-/* TODO add more values */
+/* TODO add more values
+ */
 };
 
-/* TODO add more reaper list */
-/* TODO add more reaper list entry */
+/* TODO add more reaper list
+ */
+/* TODO add more reaper list entry
+ */
 
 #if defined( __cplusplus )
 }

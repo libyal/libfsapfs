@@ -466,7 +466,8 @@ int fsapfs_test_object_read_file_io_handle(
 	 "error",
 	 error );
 
-/* TODO: test data invalid */
+/* TODO: test data invalid
+ */
 
 	/* Clean up
 	 */
@@ -710,6 +711,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

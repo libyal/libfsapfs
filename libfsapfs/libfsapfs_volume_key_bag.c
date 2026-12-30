@@ -602,7 +602,8 @@ int libfsapfs_volume_key_bag_read_data(
 
 		goto on_error;
 	}
-/* TODO bounds check number of entries ? */
+/* TODO bounds check number of entries ?
+ */
 
 	data_offset += 16;
 

@@ -931,9 +931,11 @@ int main(
 	 "libfsapfs_snapshot_metadata_free",
 	 fsapfs_test_snapshot_metadata_free );
 
-	/* TODO: add tests for libfsapfs_snapshot_metadata_read_key_data */
+	/* TODO: add tests for libfsapfs_snapshot_metadata_read_key_data
+	 */
 
-	/* TODO: add tests for libfsapfs_snapshot_metadata_read_value_data */
+	/* TODO: add tests for libfsapfs_snapshot_metadata_read_value_data
+	 */
 
 	FSAPFS_TEST_RUN(
 	 "libfsapfs_snapshot_metadata_get_utf8_name_size",
@@ -960,6 +962,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBFSAPFS_DEFLATE_COMPRESSION_H )
-#define _LIBFSAPFS_DEFLATE_COMPRESSION_H
+#if !defined( _LIBFSAPFS_DEFLATE_H )
+#define _LIBFSAPFS_DEFLATE_H
 
 #include <common.h>
 #include <types.h>
@@ -110,5 +110,5 @@ int libfsapfs_deflate_decompress_zlib(
 }
 #endif
 
-#endif /* !defined( _LIBFSAPFS_DEFLATE_COMPRESSION_H ) */
+#endif /* !defined( _LIBFSAPFS_DEFLATE_H ) */
 

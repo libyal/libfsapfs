@@ -137,9 +137,15 @@ int libfsapfs_volume_initialize(
 		 "%s: unable to clear volume.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_volume );
+
+		internal_volume = NULL;
+
+		return( -1 );
 	}
-/* TODO clone file_io_handle? */
+/* TODO clone file_io_handle?
+ */
 	internal_volume->io_handle         = io_handle;
 	internal_volume->file_io_handle    = file_io_handle;
 	internal_volume->container_key_bag = container_key_bag;
@@ -451,7 +457,8 @@ int libfsapfs_internal_volume_open_read(
 
 		goto on_error;
 	}
-/* TODO refactor into function to read object map */
+/* TODO refactor into function to read object map
+ */
 	if( internal_volume->superblock->object_map_block_number == 0 )
 	{
 		libcerror_error_set(
@@ -1494,7 +1501,8 @@ int libfsapfs_volume_get_size(
 		return( -1 );
 	}
 #endif
-/* TODO implement */
+/* TODO implement
+ */
 	*size = (size64_t) 0;
 
 #if defined( HAVE_LIBFSAPFS_MULTI_THREAD_SUPPORT )
@@ -2890,7 +2898,8 @@ int libfsapfs_internal_volume_get_file_system(
 	{
 		if( result == 0 )
 		{
-/* TODO check if this fails on a T2 encrypted image */
+/* TODO check if this fails on a T2 encrypted image
+ */
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,

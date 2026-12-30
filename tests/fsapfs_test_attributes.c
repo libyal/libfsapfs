@@ -48,18 +48,18 @@ uint8_t fsapfs_test_attributes_value_data[ 4 ] = {
 int fsapfs_test_attributes_get_file_extents(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	int result                               = 0;
+	int result                                     = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_malloc_fail_tests          = 1;
-	int test_number                          = 0;
+	int number_of_malloc_fail_tests                = 1;
+	int test_number                                = 0;
 #endif
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -196,19 +196,19 @@ on_error:
 int fsapfs_test_attributes_get_data_stream(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	libfdata_stream_t *data_stream           = NULL;
-	int result                               = 0;
+	libfdata_stream_t *data_stream                 = NULL;
+	int result                                     = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_malloc_fail_tests          = 1;
-	int test_number                          = 0;
+	int number_of_malloc_fail_tests                = 1;
+	int test_number                                = 0;
 #endif
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -550,5 +550,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }

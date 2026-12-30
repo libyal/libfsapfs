@@ -65,10 +65,13 @@ int fsapfs_test_container_key_bag_encrypt_xts(
 	uint8_t carry                   = 0;
 	uint8_t next_carry              = 0;
 
-	memory_set(
-	 tweak,
-	 0,
-	 16 );
+	if( memory_set(
+	     tweak,
+	     0,
+	     16 ) == NULL )
+	{
+		return( -1 );
+	}
 
 	if( libcaes_context_initialize(
 	     &caes_context,
@@ -180,10 +183,13 @@ int fsapfs_test_container_key_bag_build_data(
 	{
 		return( -1 );
 	}
-	memory_set(
-	 data,
-	 0,
-	 data_size );
+	if( memory_set(
+	     data,
+	     0,
+	     data_size ) == NULL )
+	{
+		return( -1 );
+	}
 
 	/* Object header: type = 0x6b657973 ('syek' -> LE "keys"), subtype = 0
 	 */
@@ -205,10 +211,13 @@ int fsapfs_test_container_key_bag_build_data(
 
 	/* Entry 0 at offset 48 (24-byte header + 16-byte extent = 40 bytes, padded to 48 -> next offset 96)
 	 */
-	memory_copy(
-	 &( data[ 48 ] ),
-	 volume_identifier,
-	 16 );
+	if( memory_copy(
+	     &( data[ 48 ] ),
+	     volume_identifier,
+	     16 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint16_little_endian(
 	 &( data[ 64 ] ),
 	 3 );
@@ -224,20 +233,26 @@ int fsapfs_test_container_key_bag_build_data(
 
 	/* Entry 1 at offset 96 (24-byte header + 124-byte DER KEK = 148 bytes, padded to 160)
 	 */
-	memory_copy(
-	 &( data[ 96 ] ),
-	 volume_identifier,
-	 16 );
+	if( memory_copy(
+	     &( data[ 96 ] ),
+	     volume_identifier,
+	     16 ) == NULL )
+	{
+		return( -1 );
+	}
 	byte_stream_copy_from_uint16_little_endian(
 	 &( data[ 112 ] ),
 	 2 );
 	byte_stream_copy_from_uint16_little_endian(
 	 &( data[ 114 ] ),
 	 124 );
-	memory_copy(
-	 &( data[ 120 ] ),
-	 container_kek,
-	 124 );
+	if( memory_copy(
+	     &( data[ 120 ] ),
+	     container_kek,
+	     124 ) == NULL )
+	{
+		return( -1 );
+	}
 
 	if( libfsapfs_checksum_calculate_fletcher64(
 	     &checksum,
@@ -1418,6 +1433,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

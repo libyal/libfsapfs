@@ -212,19 +212,19 @@ uint8_t fsapfs_test_huffman_tree_data[ 2627 ] = {
 int fsapfs_test_huffman_tree_initialize(
      void )
 {
-	libcerror_error_t *error             = NULL;
+	libcerror_error_t *error               = NULL;
 	libfsapfs_huffman_tree_t *huffman_tree = NULL;
-	int result                           = 0;
+	int result                             = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_malloc_fail_tests      = 1;
-	int number_of_memset_fail_tests      = 1;
-	int test_number                      = 0;
+	int number_of_malloc_fail_tests        = 1;
+	int number_of_memset_fail_tests        = 1;
+	int test_number                        = 0;
 #endif
 
 	/* Test regular cases
 	 */
-	result = libfsapfs_huffman_tree_initialize(
+	result                                 = libfsapfs_huffman_tree_initialize(
 	          &huffman_tree,
 	          288,
 	          15,
@@ -458,9 +458,9 @@ int fsapfs_test_huffman_tree_build(
 	uint8_t code_size_array[ 318 ];
 
 	libfsapfs_huffman_tree_t *huffman_tree = NULL;
-	libcerror_error_t *error             = NULL;
-	uint16_t symbol                      = 0;
-	int result                           = 0;
+	libcerror_error_t *error               = NULL;
+	uint16_t symbol                        = 0;
+	int result                             = 0;
 
 	/* Initialize test
 	 */
@@ -644,7 +644,8 @@ int fsapfs_test_huffman_tree_build(
 #endif /* defined( OPTIMIZATION_DISABLED ) */
 #endif /* defined( HAVE_FSAPFS_TEST_MEMORY ) */
 
-	/* TODO test erroneous data */
+	/* TODO test erroneous data
+	 */
 
 	/* Clean up
 	 */
@@ -687,13 +688,13 @@ int fsapfs_test_huffman_tree_get_symbol_from_bit_stream(
 
 	libfsapfs_bit_stream_t *bit_stream     = NULL;
 	libfsapfs_huffman_tree_t *huffman_tree = NULL;
-	libcerror_error_t *error             = NULL;
-	uint16_t symbol                      = 0;
-	int result                           = 0;
+	libcerror_error_t *error               = NULL;
+	uint16_t symbol                        = 0;
+	int result                             = 0;
 
 	/* Initialize test
 	 */
-	result = libfsapfs_bit_stream_initialize(
+	result                                 = libfsapfs_bit_stream_initialize(
 	          &bit_stream,
 	          fsapfs_test_huffman_tree_data,
 	          2627,
@@ -978,6 +979,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

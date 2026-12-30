@@ -89,7 +89,12 @@ int libfsapfs_btree_entry_initialize(
 		 "%s: unable to clear B-tree entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *btree_entry );
+
+		*btree_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

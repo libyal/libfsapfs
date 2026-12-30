@@ -90,7 +90,12 @@ int libfsapfs_key_bag_header_initialize(
 		 "%s: unable to clear key bag header.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *key_bag_header );
+
+		*key_bag_header = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

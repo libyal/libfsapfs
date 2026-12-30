@@ -63,15 +63,15 @@ int libfsapfs_deflate_build_dynamic_huffman_trees(
 	uint8_t code_size_array[ 316 ];
 
 	libfsapfs_huffman_tree_t *codes_tree = NULL;
-	static char *function              = "libfsapfs_deflate_build_dynamic_huffman_trees";
-	uint32_t code_size                 = 0;
-	uint32_t code_size_index           = 0;
-	uint32_t code_size_sequence        = 0;
-	uint32_t number_of_code_sizes      = 0;
-	uint32_t number_of_distance_codes  = 0;
-	uint32_t number_of_literal_codes   = 0;
-	uint32_t times_to_repeat           = 0;
-	uint16_t symbol                    = 0;
+	static char *function                = "libfsapfs_deflate_build_dynamic_huffman_trees";
+	uint32_t code_size                   = 0;
+	uint32_t code_size_index             = 0;
+	uint32_t code_size_sequence          = 0;
+	uint32_t number_of_code_sizes        = 0;
+	uint32_t number_of_distance_codes    = 0;
+	uint32_t number_of_literal_codes     = 0;
+	uint32_t times_to_repeat             = 0;
+	uint16_t symbol                      = 0;
 
 	if( libfsapfs_bit_stream_get_value(
 	     bit_stream,
@@ -963,7 +963,8 @@ int libfsapfs_deflate_read_data_header(
 	compression_method      = compression_data & 0x0f;
 	compression_information = compression_data >> 4;
 
-/* TODO validate check bits */
+/* TODO validate check bits
+ */
 	if( ( flags & 0x20 ) != 0 )
 	{
 		if( ( compressed_data_size < 6 )
@@ -1132,12 +1133,12 @@ int libfsapfs_deflate_read_block(
 {
 	libfsapfs_huffman_tree_t *dynamic_huffman_distances_tree = NULL;
 	libfsapfs_huffman_tree_t *dynamic_huffman_literals_tree  = NULL;
-	static char *function                                  = "libfsapfs_deflate_read_block";
-	size_t safe_uncompressed_data_offset                   = 0;
-	uint32_t block_size                                    = 0;
-	uint32_t block_size_copy                               = 0;
-	uint32_t value_32bit                                   = 0;
-	uint8_t skip_bits                                      = 0;
+	static char *function                                    = "libfsapfs_deflate_read_block";
+	size_t safe_uncompressed_data_offset                     = 0;
+	uint32_t block_size                                      = 0;
+	uint32_t block_size_copy                                 = 0;
+	uint32_t value_32bit                                     = 0;
+	uint8_t skip_bits                                        = 0;
 
 	if( bit_stream == NULL )
 	{
@@ -1448,12 +1449,12 @@ int libfsapfs_deflate_decompress(
 	libfsapfs_bit_stream_t *bit_stream                     = NULL;
 	libfsapfs_huffman_tree_t *fixed_huffman_distances_tree = NULL;
 	libfsapfs_huffman_tree_t *fixed_huffman_literals_tree  = NULL;
-	static char *function                                = "libfsapfs_deflate_decompress";
-	size_t compressed_data_offset                        = 0;
-	size_t safe_uncompressed_data_size                   = 0;
-	size_t uncompressed_data_offset                      = 0;
-	uint8_t block_type                                   = 0;
-	uint8_t last_block_flag                              = 0;
+	static char *function                                  = "libfsapfs_deflate_decompress";
+	size_t compressed_data_offset                          = 0;
+	size_t safe_uncompressed_data_size                     = 0;
+	size_t uncompressed_data_offset                        = 0;
+	uint8_t block_type                                     = 0;
+	uint8_t last_block_flag                                = 0;
 
 	if( compressed_data == NULL )
 	{
@@ -1716,14 +1717,14 @@ int libfsapfs_deflate_decompress_zlib(
 	libfsapfs_bit_stream_t *bit_stream                     = NULL;
 	libfsapfs_huffman_tree_t *fixed_huffman_distances_tree = NULL;
 	libfsapfs_huffman_tree_t *fixed_huffman_literals_tree  = NULL;
-	static char *function                                = "libfsapfs_deflate_decompress_zlib";
-	size_t compressed_data_offset                        = 0;
-	size_t safe_uncompressed_data_size                   = 0;
-	size_t uncompressed_data_offset                      = 0;
-	uint32_t calculated_checksum                         = 0;
-	uint32_t stored_checksum                             = 0;
-	uint8_t block_type                                   = 0;
-	uint8_t last_block_flag                              = 0;
+	static char *function                                  = "libfsapfs_deflate_decompress_zlib";
+	size_t compressed_data_offset                          = 0;
+	size_t safe_uncompressed_data_size                     = 0;
+	size_t uncompressed_data_offset                        = 0;
+	uint32_t calculated_checksum                           = 0;
+	uint32_t stored_checksum                               = 0;
+	uint8_t block_type                                     = 0;
+	uint8_t last_block_flag                                = 0;
 
 	if( compressed_data == NULL )
 	{

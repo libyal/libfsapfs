@@ -88,7 +88,12 @@ int libfsapfs_checkpoint_map_entry_initialize(
 		 "%s: unable to clear checkpoint map entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *checkpoint_map_entry );
+
+		*checkpoint_map_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

@@ -89,7 +89,12 @@ int libfsapfs_object_map_initialize(
 		 "%s: unable to clear object map.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *object_map );
+
+		*object_map = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

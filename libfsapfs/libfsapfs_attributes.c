@@ -84,12 +84,12 @@ int libfsapfs_attributes_get_file_extents(
 		goto on_error;
 	}
 	result = libfsapfs_file_system_btree_get_file_extents(
-		  file_system_btree,
-		  file_io_handle,
-		  attribute_values->value_data_stream_identifier,
-		  transaction_identifier,
-		  attribute_values->value_data_file_extents,
-		  error );
+	          file_system_btree,
+	          file_io_handle,
+	          attribute_values->value_data_stream_identifier,
+	          transaction_identifier,
+	          attribute_values->value_data_file_extents,
+	          error );
 
 	if( result == -1 )
 	{

@@ -1839,6 +1839,7 @@ int fsapfs_test_key_encrypted_key_unlock_with_key(
 
 	libcerror_error_t *error                         = NULL;
 	libfsapfs_key_encrypted_key_t *key_encrypted_key = NULL;
+	void *memcpy_result                              = NULL;
 	int result                                       = 0;
 
 	/* Initialize test
@@ -1864,10 +1865,14 @@ int fsapfs_test_key_encrypted_key_unlock_with_key(
 	 */
 	key_encrypted_key->flags = 0;
 
-	memory_copy(
-	 key_encrypted_key->wrapped_kek,
-	 wrapped_key_256,
-	 40 );
+	memcpy_result = memory_copy(
+	                 key_encrypted_key->wrapped_kek,
+	                 wrapped_key_256,
+	                 40 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
 
 	result = libfsapfs_key_encrypted_key_unlock_with_key(
 	          key_encrypted_key,
@@ -1919,15 +1924,23 @@ int fsapfs_test_key_encrypted_key_unlock_with_key(
 	 */
 	key_encrypted_key->flags = 2;
 
-	memory_copy(
-	 key_encrypted_key->identifier,
-	 identifier,
-	 16 );
+	memcpy_result = memory_copy(
+	                 key_encrypted_key->identifier,
+	                 identifier,
+	                 16 );
 
-	memory_copy(
-	 key_encrypted_key->wrapped_kek,
-	 wrapped_key_128,
-	 24 );
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+
+	memcpy_result = memory_copy(
+	                 key_encrypted_key->wrapped_kek,
+	                 wrapped_key_128,
+	                 24 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
 
 	result = libfsapfs_key_encrypted_key_unlock_with_key(
 	          key_encrypted_key,
@@ -2142,6 +2155,7 @@ int fsapfs_test_key_encrypted_key_unlock_with_password(
 
 	libcerror_error_t *error                         = NULL;
 	libfsapfs_key_encrypted_key_t *key_encrypted_key = NULL;
+	void *memcpy_result                              = NULL;
 	int result                                       = 0;
 
 	/* Initialize test
@@ -2165,19 +2179,27 @@ int fsapfs_test_key_encrypted_key_unlock_with_password(
 
 	key_encrypted_key->number_of_iterations = 1;
 
-	memory_copy(
-	 key_encrypted_key->salt,
-	 salt,
-	 16 );
+	memcpy_result = memory_copy(
+	                 key_encrypted_key->salt,
+	                 salt,
+	                 16 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
 
 	/* Test regular cases (flags == 0, AES-256)
 	 */
 	key_encrypted_key->flags = 0;
 
-	memory_copy(
-	 key_encrypted_key->wrapped_kek,
-	 wrapped_pw_256,
-	 40 );
+	memcpy_result = memory_copy(
+	                 key_encrypted_key->wrapped_kek,
+	                 wrapped_pw_256,
+	                 40 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
 
 	result = libfsapfs_key_encrypted_key_unlock_with_password(
 	          key_encrypted_key,
@@ -2229,10 +2251,14 @@ int fsapfs_test_key_encrypted_key_unlock_with_password(
 	 */
 	key_encrypted_key->flags = 2;
 
-	memory_copy(
-	 key_encrypted_key->wrapped_kek,
-	 wrapped_pw_128,
-	 24 );
+	memcpy_result = memory_copy(
+	                 key_encrypted_key->wrapped_kek,
+	                 wrapped_pw_128,
+	                 24 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
 
 	result = libfsapfs_key_encrypted_key_unlock_with_password(
 	          key_encrypted_key,
@@ -2451,6 +2477,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

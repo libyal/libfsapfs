@@ -364,9 +364,11 @@ int main(
 	 "libfsapfs_container_data_handle_free",
 	 fsapfs_test_container_data_handle_free );
 
-	/* TODO: add tests for libfsapfs_container_data_handle_set_volume_master_key */
+	/* TODO: add tests for libfsapfs_container_data_handle_set_volume_master_key
+	 */
 
-	/* TODO: add tests for libfsapfs_container_data_handle_read_sector */
+	/* TODO: add tests for libfsapfs_container_data_handle_read_sector
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
@@ -377,6 +379,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

@@ -106,7 +106,12 @@ int libfsapfs_container_initialize(
 		 "%s: unable to clear container.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_container );
+
+		internal_container = NULL;
+
+		return( -1 );
 	}
 	if( libfsapfs_io_handle_initialize(
 	     &( internal_container->io_handle ),
@@ -853,7 +858,8 @@ int libfsapfs_container_close(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( internal_container->file_io_handle_opened_in_library != 0 )
 	{
 		if( libbfio_handle_close(
@@ -1649,7 +1655,8 @@ int libfsapfs_internal_container_open_read(
 
 		goto on_error;
 	}
-/* TODO refactor into function to read object map */
+/* TODO refactor into function to read object map
+ */
 	if( internal_container->superblock->object_map_block_number == 0 )
 	{
 		libcerror_error_set(

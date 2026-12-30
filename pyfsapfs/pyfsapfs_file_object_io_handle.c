@@ -100,7 +100,12 @@ int pyfsapfs_file_object_io_handle_initialize(
 		 "%s: unable to clear file object IO handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *file_object_io_handle );
+
+		*file_object_io_handle = NULL;
+
+		return( -1 );
 	}
 	( *file_object_io_handle )->file_object = file_object;
 

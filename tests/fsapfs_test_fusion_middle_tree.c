@@ -284,12 +284,17 @@ int fsapfs_test_fusion_middle_tree_read_data(
 
 	libcerror_error_t *error                           = NULL;
 	libfsapfs_fusion_middle_tree_t *fusion_middle_tree = NULL;
+	void *memset_result                                = NULL;
 	int result                                         = 0;
 
-	memory_set(
-	 data,
-	 0,
-	 4096 );
+	memset_result = memory_set(
+	                 data,
+	                 0,
+	                 4096 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
 
 	byte_stream_copy_from_uint32_little_endian(
 	 &( data[ 24 ] ),
@@ -451,12 +456,17 @@ int fsapfs_test_fusion_middle_tree_read_file_io_handle(
 	libbfio_handle_t *file_io_handle                   = NULL;
 	libcerror_error_t *error                           = NULL;
 	libfsapfs_fusion_middle_tree_t *fusion_middle_tree = NULL;
+	void *memset_result                                = NULL;
 	int result                                         = 0;
 
-	memory_set(
-	 data,
-	 0,
-	 4096 );
+	memset_result = memory_set(
+	                 data,
+	                 0,
+	                 4096 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
 
 	byte_stream_copy_from_uint32_little_endian(
 	 &( data[ 24 ] ),
@@ -629,6 +639,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

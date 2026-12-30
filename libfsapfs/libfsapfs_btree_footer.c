@@ -89,7 +89,12 @@ int libfsapfs_btree_footer_initialize(
 		 "%s: unable to clear B-tree footer.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *btree_footer );
+
+		*btree_footer = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

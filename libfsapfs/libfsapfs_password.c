@@ -149,7 +149,8 @@ int libfsapfs_password_pbkdf2(
 
 		goto on_error;
 	}
-/* TODO add bounds check */
+/* TODO add bounds check
+ */
 	number_of_blocks    = output_data_size / hash_size;
 	remaining_data_size = output_data_size - ( number_of_blocks * hash_size );
 	data_buffer_size    = salt_size + 4;
@@ -244,7 +245,8 @@ int libfsapfs_password_pbkdf2(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	for( block_index = 0;
 	     block_index < number_of_blocks;
 	     block_index++ )

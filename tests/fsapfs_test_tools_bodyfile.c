@@ -30,6 +30,7 @@
 #include "fsapfs_test_libcerror.h"
 #include "fsapfs_test_libfsapfs.h"
 #include "fsapfs_test_macros.h"
+#include "fsapfs_test_memory.h"
 #include "fsapfs_test_unused.h"
 
 #include "../fsapfstools/bodyfile.h"
@@ -42,16 +43,20 @@ int fsapfs_test_tools_bodyfile_path_string_copy_from_file_entry_path(
 {
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	system_character_t file_entry_path3[ 5 ] = { 't', 'e', 0x2028, 't', 0 };
+	system_character_t invalid_path[ 2 ]     = { 0xd800, 0 };
 #else
 	system_character_t file_entry_path3[ 7 ] = { 't', 'e', 0xe2, 0x80, 0xa8, 't', 0 };
+	system_character_t invalid_path[ 2 ]     = { (char) 0xff, 0 };
 #endif
 	system_character_t file_entry_path1[ 5 ] = { 't', 'e', 's', 't', 0 };
 	system_character_t file_entry_path2[ 5 ] = { 't', 'e', 0x03, 't', 0 };
 	system_character_t file_entry_path4[ 5 ] = { 't', 'e', '\\', 't', 0 };
+	system_character_t file_entry_path5[ 5 ] = { 't', 'e', '|', 't', 0 };
 	system_character_t expected_path1[ 5 ]   = { 't', 'e', 's', 't', 0 };
 	system_character_t expected_path2[ 8 ]   = { 't', 'e', '\\', 'x', '0', '3', 't', 0 };
 	system_character_t expected_path3[ 14 ]  = { 't', 'e', '\\', 'U', '0', '0', '0', '0', '2', '0', '2', '8', 't', 0 };
 	system_character_t expected_path4[ 6 ]   = { 't', 'e', '\\', '\\', 't', 0 };
+	system_character_t expected_path5[ 6 ]   = { 't', 'e', '\\', '|', 't', 0 };
 	libcerror_error_t *error                 = NULL;
 	system_character_t *path                 = NULL;
 	size_t path_size                         = 0;
@@ -233,7 +238,45 @@ int fsapfs_test_tools_bodyfile_path_string_copy_from_file_entry_path(
 
 	path = NULL;
 
-/* TODO add test for escaping | */
+	result = bodyfile_path_string_copy_from_file_entry_path(
+	          &path,
+	          &path_size,
+	          file_entry_path5,
+	          4,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "path",
+	 path );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "path_size",
+	 path_size,
+	 (size_t) 41 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          path,
+	          expected_path5,
+	          6 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	memory_free(
+	 path );
+
+	path = NULL;
 
 	/* Test error cases
 	 */
@@ -331,6 +374,86 @@ int fsapfs_test_tools_bodyfile_path_string_copy_from_file_entry_path(
 
 	libcerror_error_free(
 	 &error );
+
+	result = bodyfile_path_string_copy_from_file_entry_path(
+	          &path,
+	          &path_size,
+	          file_entry_path1,
+	          (size_t) ( SSIZE_MAX / 2 ),
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = bodyfile_path_string_copy_from_file_entry_path(
+	          &path,
+	          &path_size,
+	          invalid_path,
+	          1,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_FSAPFS_TEST_MEMORY )
+	fsapfs_test_malloc_attempts_before_fail = 0;
+
+	result = bodyfile_path_string_copy_from_file_entry_path(
+	          &path,
+	          &path_size,
+	          file_entry_path1,
+	          4,
+	          &error );
+
+	if( fsapfs_test_malloc_attempts_before_fail != -1 )
+	{
+		fsapfs_test_malloc_attempts_before_fail = -1;
+
+		if( path != NULL )
+		{
+			memory_free(
+			 path );
+
+			path = NULL;
+		}
+	}
+	else
+	{
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FSAPFS_TEST_ASSERT_IS_NULL(
+		 "path",
+		 path );
+
+		FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_FSAPFS_TEST_MEMORY ) */
 
 	return( 1 );
 

@@ -200,154 +200,157 @@ int libfsapfs_name_hash_calculate_from_utf8_string(
 			{
 				nfd_mapping = &( special_case_folding_00001f80[ unicode_character - 0x00001f80UL ] );
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x000000dfUL:
-					nfd_mapping = &special_case_folding_000000df;
-					break;
+				switch( unicode_character )
+				{
+					case 0x000000dfUL:
+						nfd_mapping = &special_case_folding_000000df;
+						break;
 
-				case 0x00000130UL:
-					nfd_mapping = &special_case_folding_00000130;
-					break;
+					case 0x00000130UL:
+						nfd_mapping = &special_case_folding_00000130;
+						break;
 
-				case 0x00000149UL:
-					nfd_mapping = &special_case_folding_00000149;
-					break;
+					case 0x00000149UL:
+						nfd_mapping = &special_case_folding_00000149;
+						break;
 
-				case 0x00000587UL:
-					nfd_mapping = &special_case_folding_00000587;
-					break;
+					case 0x00000587UL:
+						nfd_mapping = &special_case_folding_00000587;
+						break;
 
-				case 0x00001e9aUL:
-					nfd_mapping = &special_case_folding_00001e9a;
-					break;
+					case 0x00001e9aUL:
+						nfd_mapping = &special_case_folding_00001e9a;
+						break;
 
-				case 0x00001fb2UL:
-					nfd_mapping = &special_case_folding_00001fb2;
-					break;
+					case 0x00001fb2UL:
+						nfd_mapping = &special_case_folding_00001fb2;
+						break;
 
-				case 0x00001fb3UL:
-					nfd_mapping = &special_case_folding_00001fb3;
-					break;
+					case 0x00001fb3UL:
+						nfd_mapping = &special_case_folding_00001fb3;
+						break;
 
-				case 0x00001fb4UL:
-					nfd_mapping = &special_case_folding_00001fb4;
-					break;
+					case 0x00001fb4UL:
+						nfd_mapping = &special_case_folding_00001fb4;
+						break;
 
-				case 0x00001fb6UL:
-					nfd_mapping = &special_case_folding_00001fb6;
-					break;
+					case 0x00001fb6UL:
+						nfd_mapping = &special_case_folding_00001fb6;
+						break;
 
-				case 0x00001fb7UL:
-					nfd_mapping = &special_case_folding_00001fb7;
-					break;
+					case 0x00001fb7UL:
+						nfd_mapping = &special_case_folding_00001fb7;
+						break;
 
-				case 0x00001fbcUL:
-					nfd_mapping = &special_case_folding_00001fbc;
-					break;
+					case 0x00001fbcUL:
+						nfd_mapping = &special_case_folding_00001fbc;
+						break;
 
-				case 0x00001fc2UL:
-					nfd_mapping = &special_case_folding_00001fc2;
-					break;
+					case 0x00001fc2UL:
+						nfd_mapping = &special_case_folding_00001fc2;
+						break;
 
-				case 0x00001fc3UL:
-					nfd_mapping = &special_case_folding_00001fc3;
-					break;
+					case 0x00001fc3UL:
+						nfd_mapping = &special_case_folding_00001fc3;
+						break;
 
-				case 0x00001fc4UL:
-					nfd_mapping = &special_case_folding_00001fc4;
-					break;
+					case 0x00001fc4UL:
+						nfd_mapping = &special_case_folding_00001fc4;
+						break;
 
-				case 0x00001fc6UL:
-					nfd_mapping = &special_case_folding_00001fc6;
-					break;
+					case 0x00001fc6UL:
+						nfd_mapping = &special_case_folding_00001fc6;
+						break;
 
-				case 0x00001fc7UL:
-					nfd_mapping = &special_case_folding_00001fc7;
-					break;
+					case 0x00001fc7UL:
+						nfd_mapping = &special_case_folding_00001fc7;
+						break;
 
-				case 0x00001fccUL:
-					nfd_mapping = &special_case_folding_00001fcc;
-					break;
+					case 0x00001fccUL:
+						nfd_mapping = &special_case_folding_00001fcc;
+						break;
 
-				case 0x00001ff2UL:
-					nfd_mapping = &special_case_folding_00001ff2;
-					break;
+					case 0x00001ff2UL:
+						nfd_mapping = &special_case_folding_00001ff2;
+						break;
 
-				case 0x00001ff3UL:
-					nfd_mapping = &special_case_folding_00001ff3;
-					break;
+					case 0x00001ff3UL:
+						nfd_mapping = &special_case_folding_00001ff3;
+						break;
 
-				case 0x00001ff4UL:
-					nfd_mapping = &special_case_folding_00001ff4;
-					break;
+					case 0x00001ff4UL:
+						nfd_mapping = &special_case_folding_00001ff4;
+						break;
 
-				case 0x00001ff6UL:
-					nfd_mapping = &special_case_folding_00001ff6;
-					break;
+					case 0x00001ff6UL:
+						nfd_mapping = &special_case_folding_00001ff6;
+						break;
 
-				case 0x00001ff7UL:
-					nfd_mapping = &special_case_folding_00001ff7;
-					break;
+					case 0x00001ff7UL:
+						nfd_mapping = &special_case_folding_00001ff7;
+						break;
 
-				case 0x00001ffcUL:
-					nfd_mapping = &special_case_folding_00001ffc;
-					break;
+					case 0x00001ffcUL:
+						nfd_mapping = &special_case_folding_00001ffc;
+						break;
 
-				case 0x0000fb00UL:
-					nfd_mapping = &special_case_folding_0000fb00;
-					break;
+					case 0x0000fb00UL:
+						nfd_mapping = &special_case_folding_0000fb00;
+						break;
 
-				case 0x0000fb01UL:
-					nfd_mapping = &special_case_folding_0000fb01;
-					break;
+					case 0x0000fb01UL:
+						nfd_mapping = &special_case_folding_0000fb01;
+						break;
 
-				case 0x0000fb02UL:
-					nfd_mapping = &special_case_folding_0000fb02;
-					break;
+					case 0x0000fb02UL:
+						nfd_mapping = &special_case_folding_0000fb02;
+						break;
 
-				case 0x0000fb03UL:
-					nfd_mapping = &special_case_folding_0000fb03;
-					break;
+					case 0x0000fb03UL:
+						nfd_mapping = &special_case_folding_0000fb03;
+						break;
 
-				case 0x0000fb04UL:
-					nfd_mapping = &special_case_folding_0000fb04;
-					break;
+					case 0x0000fb04UL:
+						nfd_mapping = &special_case_folding_0000fb04;
+						break;
 
-				case 0x0000fb05UL:
-					nfd_mapping = &special_case_folding_0000fb05;
-					break;
+					case 0x0000fb05UL:
+						nfd_mapping = &special_case_folding_0000fb05;
+						break;
 
-				case 0x0000fb06UL:
-					nfd_mapping = &special_case_folding_0000fb06;
-					break;
+					case 0x0000fb06UL:
+						nfd_mapping = &special_case_folding_0000fb06;
+						break;
 
-				case 0x0000fb13UL:
-					nfd_mapping = &special_case_folding_0000fb13;
-					break;
+					case 0x0000fb13UL:
+						nfd_mapping = &special_case_folding_0000fb13;
+						break;
 
-				case 0x0000fb14UL:
-					nfd_mapping = &special_case_folding_0000fb14;
-					break;
+					case 0x0000fb14UL:
+						nfd_mapping = &special_case_folding_0000fb14;
+						break;
 
-				case 0x0000fb15UL:
-					nfd_mapping = &special_case_folding_0000fb15;
-					break;
+					case 0x0000fb15UL:
+						nfd_mapping = &special_case_folding_0000fb15;
+						break;
 
-				case 0x0000fb16UL:
-					nfd_mapping = &special_case_folding_0000fb16;
-					break;
+					case 0x0000fb16UL:
+						nfd_mapping = &special_case_folding_0000fb16;
+						break;
 
-				case 0x0000fb17UL:
-					nfd_mapping = &special_case_folding_0000fb17;
-					break;
+					case 0x0000fb17UL:
+						nfd_mapping = &special_case_folding_0000fb17;
+						break;
 
-				default:
-					libfsapfs_name_get_decomposition_mapping(
-					 unicode_character,
-					 nfd_mapping,
-					 single_nfd_mapping );
-					break;
+					default:
+						libfsapfs_name_get_decomposition_mapping(
+						 unicode_character,
+						 nfd_mapping,
+						 single_nfd_mapping );
+						break;
+				}
 			}
 		}
 		else
@@ -521,154 +524,157 @@ int libfsapfs_name_hash_calculate_from_utf16_string(
 			{
 				nfd_mapping = &( special_case_folding_00001f80[ unicode_character - 0x00001f80UL ] );
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x000000dfUL:
-					nfd_mapping = &special_case_folding_000000df;
-					break;
+				switch( unicode_character )
+				{
+					case 0x000000dfUL:
+						nfd_mapping = &special_case_folding_000000df;
+						break;
 
-				case 0x00000130UL:
-					nfd_mapping = &special_case_folding_00000130;
-					break;
+					case 0x00000130UL:
+						nfd_mapping = &special_case_folding_00000130;
+						break;
 
-				case 0x00000149UL:
-					nfd_mapping = &special_case_folding_00000149;
-					break;
+					case 0x00000149UL:
+						nfd_mapping = &special_case_folding_00000149;
+						break;
 
-				case 0x00000587UL:
-					nfd_mapping = &special_case_folding_00000587;
-					break;
+					case 0x00000587UL:
+						nfd_mapping = &special_case_folding_00000587;
+						break;
 
-				case 0x00001e9aUL:
-					nfd_mapping = &special_case_folding_00001e9a;
-					break;
+					case 0x00001e9aUL:
+						nfd_mapping = &special_case_folding_00001e9a;
+						break;
 
-				case 0x00001fb2UL:
-					nfd_mapping = &special_case_folding_00001fb2;
-					break;
+					case 0x00001fb2UL:
+						nfd_mapping = &special_case_folding_00001fb2;
+						break;
 
-				case 0x00001fb3UL:
-					nfd_mapping = &special_case_folding_00001fb3;
-					break;
+					case 0x00001fb3UL:
+						nfd_mapping = &special_case_folding_00001fb3;
+						break;
 
-				case 0x00001fb4UL:
-					nfd_mapping = &special_case_folding_00001fb4;
-					break;
+					case 0x00001fb4UL:
+						nfd_mapping = &special_case_folding_00001fb4;
+						break;
 
-				case 0x00001fb6UL:
-					nfd_mapping = &special_case_folding_00001fb6;
-					break;
+					case 0x00001fb6UL:
+						nfd_mapping = &special_case_folding_00001fb6;
+						break;
 
-				case 0x00001fb7UL:
-					nfd_mapping = &special_case_folding_00001fb7;
-					break;
+					case 0x00001fb7UL:
+						nfd_mapping = &special_case_folding_00001fb7;
+						break;
 
-				case 0x00001fbcUL:
-					nfd_mapping = &special_case_folding_00001fbc;
-					break;
+					case 0x00001fbcUL:
+						nfd_mapping = &special_case_folding_00001fbc;
+						break;
 
-				case 0x00001fc2UL:
-					nfd_mapping = &special_case_folding_00001fc2;
-					break;
+					case 0x00001fc2UL:
+						nfd_mapping = &special_case_folding_00001fc2;
+						break;
 
-				case 0x00001fc3UL:
-					nfd_mapping = &special_case_folding_00001fc3;
-					break;
+					case 0x00001fc3UL:
+						nfd_mapping = &special_case_folding_00001fc3;
+						break;
 
-				case 0x00001fc4UL:
-					nfd_mapping = &special_case_folding_00001fc4;
-					break;
+					case 0x00001fc4UL:
+						nfd_mapping = &special_case_folding_00001fc4;
+						break;
 
-				case 0x00001fc6UL:
-					nfd_mapping = &special_case_folding_00001fc6;
-					break;
+					case 0x00001fc6UL:
+						nfd_mapping = &special_case_folding_00001fc6;
+						break;
 
-				case 0x00001fc7UL:
-					nfd_mapping = &special_case_folding_00001fc7;
-					break;
+					case 0x00001fc7UL:
+						nfd_mapping = &special_case_folding_00001fc7;
+						break;
 
-				case 0x00001fccUL:
-					nfd_mapping = &special_case_folding_00001fcc;
-					break;
+					case 0x00001fccUL:
+						nfd_mapping = &special_case_folding_00001fcc;
+						break;
 
-				case 0x00001ff2UL:
-					nfd_mapping = &special_case_folding_00001ff2;
-					break;
+					case 0x00001ff2UL:
+						nfd_mapping = &special_case_folding_00001ff2;
+						break;
 
-				case 0x00001ff3UL:
-					nfd_mapping = &special_case_folding_00001ff3;
-					break;
+					case 0x00001ff3UL:
+						nfd_mapping = &special_case_folding_00001ff3;
+						break;
 
-				case 0x00001ff4UL:
-					nfd_mapping = &special_case_folding_00001ff4;
-					break;
+					case 0x00001ff4UL:
+						nfd_mapping = &special_case_folding_00001ff4;
+						break;
 
-				case 0x00001ff6UL:
-					nfd_mapping = &special_case_folding_00001ff6;
-					break;
+					case 0x00001ff6UL:
+						nfd_mapping = &special_case_folding_00001ff6;
+						break;
 
-				case 0x00001ff7UL:
-					nfd_mapping = &special_case_folding_00001ff7;
-					break;
+					case 0x00001ff7UL:
+						nfd_mapping = &special_case_folding_00001ff7;
+						break;
 
-				case 0x00001ffcUL:
-					nfd_mapping = &special_case_folding_00001ffc;
-					break;
+					case 0x00001ffcUL:
+						nfd_mapping = &special_case_folding_00001ffc;
+						break;
 
-				case 0x0000fb00UL:
-					nfd_mapping = &special_case_folding_0000fb00;
-					break;
+					case 0x0000fb00UL:
+						nfd_mapping = &special_case_folding_0000fb00;
+						break;
 
-				case 0x0000fb01UL:
-					nfd_mapping = &special_case_folding_0000fb01;
-					break;
+					case 0x0000fb01UL:
+						nfd_mapping = &special_case_folding_0000fb01;
+						break;
 
-				case 0x0000fb02UL:
-					nfd_mapping = &special_case_folding_0000fb02;
-					break;
+					case 0x0000fb02UL:
+						nfd_mapping = &special_case_folding_0000fb02;
+						break;
 
-				case 0x0000fb03UL:
-					nfd_mapping = &special_case_folding_0000fb03;
-					break;
+					case 0x0000fb03UL:
+						nfd_mapping = &special_case_folding_0000fb03;
+						break;
 
-				case 0x0000fb04UL:
-					nfd_mapping = &special_case_folding_0000fb04;
-					break;
+					case 0x0000fb04UL:
+						nfd_mapping = &special_case_folding_0000fb04;
+						break;
 
-				case 0x0000fb05UL:
-					nfd_mapping = &special_case_folding_0000fb05;
-					break;
+					case 0x0000fb05UL:
+						nfd_mapping = &special_case_folding_0000fb05;
+						break;
 
-				case 0x0000fb06UL:
-					nfd_mapping = &special_case_folding_0000fb06;
-					break;
+					case 0x0000fb06UL:
+						nfd_mapping = &special_case_folding_0000fb06;
+						break;
 
-				case 0x0000fb13UL:
-					nfd_mapping = &special_case_folding_0000fb13;
-					break;
+					case 0x0000fb13UL:
+						nfd_mapping = &special_case_folding_0000fb13;
+						break;
 
-				case 0x0000fb14UL:
-					nfd_mapping = &special_case_folding_0000fb14;
-					break;
+					case 0x0000fb14UL:
+						nfd_mapping = &special_case_folding_0000fb14;
+						break;
 
-				case 0x0000fb15UL:
-					nfd_mapping = &special_case_folding_0000fb15;
-					break;
+					case 0x0000fb15UL:
+						nfd_mapping = &special_case_folding_0000fb15;
+						break;
 
-				case 0x0000fb16UL:
-					nfd_mapping = &special_case_folding_0000fb16;
-					break;
+					case 0x0000fb16UL:
+						nfd_mapping = &special_case_folding_0000fb16;
+						break;
 
-				case 0x0000fb17UL:
-					nfd_mapping = &special_case_folding_0000fb17;
-					break;
+					case 0x0000fb17UL:
+						nfd_mapping = &special_case_folding_0000fb17;
+						break;
 
-				default:
-					libfsapfs_name_get_decomposition_mapping(
-					 unicode_character,
-					 nfd_mapping,
-					 single_nfd_mapping );
-					break;
+					default:
+						libfsapfs_name_get_decomposition_mapping(
+						 unicode_character,
+						 nfd_mapping,
+						 single_nfd_mapping );
+						break;
+				}
 			}
 		}
 		else

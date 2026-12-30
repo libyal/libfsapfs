@@ -60,19 +60,19 @@ uint8_t fsapfs_test_compressed_data_header_data2[ 16 ] = {
 int fsapfs_test_compressed_data_header_initialize(
      void )
 {
-	libcerror_error_t *error                    = NULL;
+	libcerror_error_t *error                                   = NULL;
 	libfsapfs_compressed_data_header_t *compressed_data_header = NULL;
-	int result                                   = 0;
+	int result                                                 = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_malloc_fail_tests              = 1;
-	int number_of_memset_fail_tests              = 1;
-	int test_number                              = 0;
+	int number_of_malloc_fail_tests                            = 1;
+	int number_of_memset_fail_tests                            = 1;
+	int test_number                                            = 0;
 #endif
 
 	/* Test regular cases
 	 */
-	result = libfsapfs_compressed_data_header_initialize(
+	result                                                     = libfsapfs_compressed_data_header_initialize(
 	          &compressed_data_header,
 	          &error );
 
@@ -293,13 +293,13 @@ on_error:
 int fsapfs_test_compressed_data_header_read_data(
      void )
 {
-	libcerror_error_t *error                    = NULL;
+	libcerror_error_t *error                                   = NULL;
 	libfsapfs_compressed_data_header_t *compressed_data_header = NULL;
-	int result                                   = 0;
+	int result                                                 = 0;
 
 	/* Initialize test
 	 */
-	result = libfsapfs_compressed_data_header_initialize(
+	result                                                     = libfsapfs_compressed_data_header_initialize(
 	          &compressed_data_header,
 	          &error );
 
@@ -488,5 +488,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }

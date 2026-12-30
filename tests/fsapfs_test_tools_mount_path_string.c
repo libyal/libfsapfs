@@ -31,6 +31,7 @@
 #include "fsapfs_test_libcpath.h"
 #include "fsapfs_test_libfsapfs.h"
 #include "fsapfs_test_macros.h"
+#include "fsapfs_test_memory.h"
 #include "fsapfs_test_unused.h"
 
 #include "../fsapfstools/mount_path_string.h"
@@ -204,7 +205,7 @@ int fsapfs_test_tools_mount_path_string_copy_from_file_entry_path(
 	system_character_t expected_path4[ 8 ]   = { 't', 'e', ESCAPE_CHARACTER, 'x', '2', 'f', 't', 0 };
 #endif
 	system_character_t expected_path5[ 6 ]   = { 't', 'e', ESCAPE_CHARACTER, ESCAPE_CHARACTER, 't', 0 };
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
 
 	system_character_t file_entry_path1[ 5 ] = { 't', 'e', 's', 't', 0 };
 	system_character_t file_entry_path2[ 5 ] = { 't', 'e', 0x03, 't', 0 };
@@ -894,6 +895,312 @@ on_error:
 	return( 0 );
 }
 
+/* Tests additional escape sequences and error cases for mount_path_string functions
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_tools_mount_path_string_extended(
+     void )
+{
+#if defined( HAVE_WIDE_SYSTEM_CHARACTER )
+	system_character_t invalid_utf[ 3 ]   = { LIBCPATH_SEPARATOR, 0xd800, 0 };
+#else
+	system_character_t invalid_utf[ 3 ]   = { LIBCPATH_SEPARATOR, (char) 0xff, 0 };
+#endif
+	system_character_t esc_hex_hi[ 6 ]    = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'x', '7', 'f', 0 };
+	system_character_t esc_hex_oob[ 6 ]   = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'x', '4', '1', 0 };
+	system_character_t esc_hex_short[ 5 ] = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'x', '0', 0 };
+	system_character_t esc_hex_bad[ 6 ]   = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'x', 'z', 'z', 0 };
+	system_character_t esc_uni_oob[ 12 ]  = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'U', '0', '0', '0', '0', '0', '0', '4', '1', 0 };
+	system_character_t esc_uni_short[ 7 ] = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'U', '0', '0', '0', 0 };
+	system_character_t esc_uni_bad[ 12 ]  = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'U', 'z', 'z', 'z', 'z', 'z', 'z', 'z', 'z', 0 };
+	system_character_t esc_invalid[ 4 ]   = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'z', 0 };
+	system_character_t esc_trailing[ 3 ]  = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 0 };
+	system_character_t no_lead_sep[ 5 ]   = { 't', 'e', 's', 't', 0 };
+	system_character_t hex_lower[ 3 ]     = { 'a', 'f', 0 };
+	libcerror_error_t *error              = NULL;
+	system_character_t *output_path       = NULL;
+	size_t output_path_size               = 0;
+	uint32_t value_32bit                  = 0;
+	int result                            = 0;
+
+	result = mount_path_string_copy_hexadecimal_to_integer_32_bit(
+	          hex_lower,
+	          2,
+	          &value_32bit,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_UINT32(
+	 "value_32bit",
+	 value_32bit,
+	 (uint32_t) 0xaf );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_hex_hi,
+	          5,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	memory_free(
+	 output_path );
+
+	output_path = NULL;
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          no_lead_sep,
+	          4,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_hex_oob,
+	          5,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_hex_short,
+	          4,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_hex_bad,
+	          5,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_uni_oob,
+	          11,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_uni_short,
+	          6,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_uni_bad,
+	          11,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_invalid,
+	          3,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_trailing,
+	          2,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          invalid_utf,
+	          2,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_from_file_entry_path(
+	          &output_path,
+	          &output_path_size,
+	          invalid_utf,
+	          2,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_from_file_entry_path(
+	          &output_path,
+	          &output_path_size,
+	          esc_hex_hi,
+	          (size_t) ( SSIZE_MAX / 2 ),
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_FSAPFS_TEST_MEMORY )
+	fsapfs_test_malloc_attempts_before_fail = 0;
+
+	result = mount_path_string_copy_from_file_entry_path(
+	          &output_path,
+	          &output_path_size,
+	          esc_hex_hi,
+	          4,
+	          &error );
+
+	fsapfs_test_malloc_attempts_before_fail = -1;
+
+	if( output_path != NULL )
+	{
+		memory_free(
+		 output_path );
+
+		output_path = NULL;
+	}
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	fsapfs_test_malloc_attempts_before_fail = 0;
+
+	result = mount_path_string_copy_to_file_entry_path(
+	          esc_hex_hi,
+	          4,
+	          &output_path,
+	          &output_path_size,
+	          &error );
+
+	fsapfs_test_malloc_attempts_before_fail = -1;
+
+	if( output_path != NULL )
+	{
+		memory_free(
+		 output_path );
+
+		output_path = NULL;
+	}
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_FSAPFS_TEST_MEMORY ) */
+
+	return( 1 );
+
+on_error:
+	if( output_path != NULL )
+	{
+		memory_free(
+		 output_path );
+	}
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -920,6 +1227,10 @@ int main(
 	FSAPFS_TEST_RUN(
 	 "mount_path_string_copy_to_file_entry_path",
 	 fsapfs_test_tools_mount_path_string_copy_to_file_entry_path )
+
+	FSAPFS_TEST_RUN(
+	 "mount_path_string_extended",
+	 fsapfs_test_tools_mount_path_string_extended )
 
 	return( EXIT_SUCCESS );
 

@@ -38,8 +38,8 @@
 #include <libcthreads_definitions.h>
 #include <libcthreads_lock.h>
 #include <libcthreads_mutex.h>
-#include <libcthreads_read_write_lock.h>
 #include <libcthreads_queue.h>
+#include <libcthreads_read_write_lock.h>
 #include <libcthreads_thread.h>
 #include <libcthreads_thread_attributes.h>
 #include <libcthreads_thread_pool.h>

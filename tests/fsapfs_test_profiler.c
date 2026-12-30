@@ -341,15 +341,18 @@ int main(
 	 "libfsapfs_profiler_free",
 	 fsapfs_test_profiler_free );
 
-	/* TODO: add tests for libfsapfs_profiler_open */
+	/* TODO: add tests for libfsapfs_profiler_open
+	 */
 
 	FSAPFS_TEST_RUN(
 	 "libfsapfs_profiler_close",
 	 fsapfs_test_profiler_close );
 
-	/* TODO: add tests for libfsapfs_profiler_start_timing */
+	/* TODO: add tests for libfsapfs_profiler_start_timing
+	 */
 
-	/* TODO: add tests for libfsapfs_profiler_stop_timing */
+	/* TODO: add tests for libfsapfs_profiler_stop_timing
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 

@@ -213,7 +213,12 @@ int mount_handle_initialize(
 		 "%s: unable to clear mount handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *mount_handle );
+
+		*mount_handle = NULL;
+
+		return( -1 );
 	}
 	if( mount_file_system_initialize(
 	     &( ( *mount_handle )->file_system ),
@@ -631,7 +636,8 @@ int mount_handle_open(
 
 		goto on_error;
 	}
-/* TODO add support for volume selection including all volumes */
+/* TODO add support for volume selection including all volumes
+ */
 	if( libfsapfs_container_get_number_of_volumes(
 	     mount_handle->container,
 	     &number_of_volumes,
@@ -1111,7 +1117,7 @@ int mount_handle_get_file_entry_by_path(
 	{
 		path_length--;
 	}
-	path_index = path_length;
+	path_index = path_length - 1;
 
 	while( path_index > 0 )
 	{

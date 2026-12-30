@@ -32,6 +32,7 @@
 #include "fsapfs_test_libcnotify.h"
 #include "fsapfs_test_libfsapfs.h"
 #include "fsapfs_test_macros.h"
+#include "fsapfs_test_memory.h"
 #include "fsapfs_test_unused.h"
 
 #include "../libfsapfs/libfsapfs_bit_stream.h"
@@ -700,18 +701,18 @@ int fsapfs_test_deflate_build_dynamic_huffman_trees(
 	libfsapfs_bit_stream_t *bit_stream       = NULL;
 	libfsapfs_huffman_tree_t *distances_tree = NULL;
 	libfsapfs_huffman_tree_t *literals_tree  = NULL;
-	libcerror_error_t *error               = NULL;
-	uint32_t value_32bit                   = 0;
-	int result                             = 0;
+	libcerror_error_t *error                 = NULL;
+	uint32_t value_32bit                     = 0;
+	int result                               = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_memset_fail_tests        = 6;
-	int test_number                        = 0;
+	int number_of_memset_fail_tests          = 6;
+	int test_number                          = 0;
 #endif
 
 	/* Initialize test
 	 */
-	result = libfsapfs_bit_stream_initialize(
+	result                                   = libfsapfs_bit_stream_initialize(
 	          &bit_stream,
 	          fsapfs_test_deflate_compressed_data,
 	          2627,
@@ -944,6 +945,12 @@ int fsapfs_test_deflate_build_dynamic_huffman_trees(
 		if( fsapfs_test_memset_attempts_before_fail != -1 )
 		{
 			fsapfs_test_memset_attempts_before_fail = -1;
+
+			if( error != NULL )
+			{
+				libcerror_error_free(
+				 &error );
+			}
 		}
 		else
 		{
@@ -1052,17 +1059,17 @@ int fsapfs_test_deflate_build_fixed_huffman_trees(
 {
 	libfsapfs_huffman_tree_t *distances_tree = NULL;
 	libfsapfs_huffman_tree_t *literals_tree  = NULL;
-	libcerror_error_t *error               = NULL;
-	int result                             = 0;
+	libcerror_error_t *error                 = NULL;
+	int result                               = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_memset_fail_tests        = 4;
-	int test_number                        = 0;
+	int number_of_memset_fail_tests          = 4;
+	int test_number                          = 0;
 #endif
 
 	/* Initialize test
 	 */
-	result = libfsapfs_huffman_tree_initialize(
+	result                                   = libfsapfs_huffman_tree_initialize(
 	          &literals_tree,
 	          288,
 	          15,
@@ -1170,6 +1177,12 @@ int fsapfs_test_deflate_build_fixed_huffman_trees(
 		if( fsapfs_test_memset_attempts_before_fail != -1 )
 		{
 			fsapfs_test_memset_attempts_before_fail = -1;
+
+			if( error != NULL )
+			{
+				libcerror_error_free(
+				 &error );
+			}
 		}
 		else
 		{
@@ -1258,14 +1271,14 @@ int fsapfs_test_deflate_decode_huffman(
 	libfsapfs_bit_stream_t *bit_stream       = NULL;
 	libfsapfs_huffman_tree_t *distances_tree = NULL;
 	libfsapfs_huffman_tree_t *literals_tree  = NULL;
-	libcerror_error_t *error               = NULL;
-	size_t uncompressed_data_offset        = 0;
-	uint32_t value_32bit                   = 0;
-	int result                             = 0;
+	libcerror_error_t *error                 = NULL;
+	size_t uncompressed_data_offset          = 0;
+	uint32_t value_32bit                     = 0;
+	int result                               = 0;
 
 	/* Initialize test
 	 */
-	result = libfsapfs_bit_stream_initialize(
+	result                                   = libfsapfs_bit_stream_initialize(
 	          &bit_stream,
 	          fsapfs_test_deflate_compressed_data,
 	          2627,
@@ -1879,8 +1892,10 @@ int fsapfs_test_deflate_read_data_header(
 	libcerror_error_free(
 	 &error );
 
-/* TODO test compression_method != 8 */
-/* TODO test compression_window_size > 32768 */
+/* TODO test compression_method != 8
+ */
+/* TODO test compression_window_size > 32768
+ */
 
 	return( 1 );
 
@@ -1900,14 +1915,14 @@ int fsapfs_test_deflate_read_block_header(
      void )
 {
 	libfsapfs_bit_stream_t *bit_stream = NULL;
-	libcerror_error_t *error         = NULL;
-	uint8_t block_type               = 0;
-	uint8_t last_block_flag          = 0;
-	int result                       = 0;
+	libcerror_error_t *error           = NULL;
+	uint8_t block_type                 = 0;
+	uint8_t last_block_flag            = 0;
+	int result                         = 0;
 
 	/* Initialize test
 	 */
-	result = libfsapfs_bit_stream_initialize(
+	result                             = libfsapfs_bit_stream_initialize(
 	          &bit_stream,
 	          fsapfs_test_deflate_compressed_data,
 	          2627,
@@ -2090,12 +2105,12 @@ int fsapfs_test_deflate_read_block(
 	libfsapfs_bit_stream_t *bit_stream             = NULL;
 	libfsapfs_huffman_tree_t *fixed_distances_tree = NULL;
 	libfsapfs_huffman_tree_t *fixed_literals_tree  = NULL;
-	libcerror_error_t *error                     = NULL;
-	size_t uncompressed_data_offset              = 0;
-	size_t uncompressed_data_size                = 7640;
-	uint8_t block_type                           = 0;
-	uint8_t last_block_flag                      = 0;
-	int result                                   = 0;
+	libcerror_error_t *error                       = NULL;
+	size_t uncompressed_data_offset                = 0;
+	size_t uncompressed_data_size                  = 7640;
+	uint8_t block_type                             = 0;
+	uint8_t last_block_flag                        = 0;
+	int result                                     = 0;
 
 	/* Initialize test
 	 */
@@ -2213,7 +2228,8 @@ int fsapfs_test_deflate_read_block(
 	 "error",
 	 error );
 
-/* TODO: test uncompressed data too small */
+/* TODO: test uncompressed data too small
+ */
 
 	/* Clean up
 	 */
@@ -2464,7 +2480,8 @@ int fsapfs_test_deflate_decompress(
 	 "error",
 	 error );
 
-/* TODO: test uncompressed data too small */
+/* TODO: test uncompressed data too small
+ */
 
 	/* Test error cases
 	 */
@@ -2590,7 +2607,8 @@ int fsapfs_test_deflate_decompress_zlib(
 	 "error",
 	 error );
 
-/* TODO: test uncompressed data too small */
+/* TODO: test uncompressed data too small
+ */
 
 	/* Test error cases
 	 */
@@ -2681,6 +2699,489 @@ on_error:
 	return( 0 );
 }
 
+/* Tests additional deflate block types, headers, and error paths
+ * Returns 1 if successful or 0 if not
+ */
+int fsapfs_test_deflate_extended_cases(
+     void )
+{
+	uint8_t zlib_fixed_hello[ 13 ] = {
+		0x78, 0x9c, 0xcb, 0x48, 0xcd, 0xc9, 0xc9, 0x07, 0x00, 0x06, 0x2c, 0x02, 0x15 };
+	uint8_t zlib_bad_checksum[ 13 ] = {
+		0x78, 0x9c, 0xcb, 0x48, 0xcd, 0xc9, 0xc9, 0x07, 0x00, 0x06, 0x2c, 0x02, 0x16 };
+	uint8_t raw_uncompressed[ 9 ] = {
+		0x01, 0x04, 0x00, 0xfb, 0xff, 0x74, 0x65, 0x73, 0x74 };
+	uint8_t raw_empty_uncompressed[ 5 ] = {
+		0x01, 0x00, 0x00, 0xff, 0xff };
+	uint8_t raw_bad_nlen[ 9 ] = {
+		0x01, 0x04, 0x00, 0x00, 0x00, 0x74, 0x65, 0x73, 0x74 };
+	uint8_t raw_trunc_uncompressed[ 9 ] = {
+		0x01, 0x64, 0x00, 0x9b, 0xff, 0x74, 0x65, 0x73, 0x74 };
+	uint8_t raw_reserved_block[ 2 ] = {
+		0x07, 0x00 };
+	uint8_t header_fdict_valid[ 8 ] = {
+		0x78, 0xbb, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00 };
+	uint8_t header_fdict_short[ 3 ] = {
+		0x78, 0xbb, 0x00 };
+	uint8_t header_bad_method[ 2 ] = {
+		0x77, 0x9c };
+	uint8_t header_bad_window[ 2 ] = {
+		0x88, 0x9c };
+	uint8_t uncompressed_data[ 8192 ];
+
+	libcerror_error_t *error      = NULL;
+	size_t compressed_data_offset = 0;
+	size_t uncompressed_data_size = 0;
+	int result                    = 0;
+
+#if defined( HAVE_FSAPFS_TEST_MEMORY )
+	int test_number               = 0;
+#endif
+
+	/* Test read_data_header with FDICT valid, FDICT too short, bad method, bad window
+	 */
+	compressed_data_offset = 0;
+
+	result = libfsapfs_deflate_read_data_header(
+	          header_fdict_valid,
+	          8,
+	          &compressed_data_offset,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "compressed_data_offset",
+	 compressed_data_offset,
+	 (size_t) 6 );
+
+	compressed_data_offset = 0;
+
+	result = libfsapfs_deflate_read_data_header(
+	          header_fdict_short,
+	          3,
+	          &compressed_data_offset,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	compressed_data_offset = 0;
+
+	result = libfsapfs_deflate_read_data_header(
+	          header_bad_method,
+	          2,
+	          &compressed_data_offset,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	compressed_data_offset = 0;
+
+	result = libfsapfs_deflate_read_data_header(
+	          header_bad_window,
+	          2,
+	          &compressed_data_offset,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test decompress with fixed Huffman block ("hello")
+	 */
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress(
+	          &( zlib_fixed_hello[ 2 ] ),
+	          7,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "uncompressed_data_size",
+	 uncompressed_data_size,
+	 (size_t) 5 );
+
+	/* Test decompress with uncompressed block ("test")
+	 */
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress(
+	          raw_uncompressed,
+	          9,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "uncompressed_data_size",
+	 uncompressed_data_size,
+	 (size_t) 4 );
+
+	/* Test decompress with empty uncompressed block
+	 */
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress(
+	          raw_empty_uncompressed,
+	          5,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "uncompressed_data_size",
+	 uncompressed_data_size,
+	 (size_t) 0 );
+
+	/* Test decompress error cases: bad NLEN, truncated uncompressed, small output, reserved block, empty input, size > SSIZE_MAX
+	 */
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress(
+	          raw_bad_nlen,
+	          9,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress(
+	          raw_trunc_uncompressed,
+	          9,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = 2;
+
+	result = libfsapfs_deflate_decompress(
+	          raw_uncompressed,
+	          9,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress(
+	          raw_reserved_block,
+	          2,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress(
+	          raw_uncompressed,
+	          0,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = (size_t) SSIZE_MAX + 1;
+
+	result = libfsapfs_deflate_decompress(
+	          raw_uncompressed,
+	          9,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test literal & backreference output buffer too small in decode_huffman
+	 */
+	uncompressed_data_size = 2;
+
+	result = libfsapfs_deflate_decompress(
+	          &( zlib_fixed_hello[ 2 ] ),
+	          7,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = 100;
+
+	result = libfsapfs_deflate_decompress(
+	          &( fsapfs_test_deflate_compressed_data[ 2 ] ),
+	          2627 - 6,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test decompress_zlib with fixed Huffman, bad checksum, bad header, empty payload, size > SSIZE_MAX
+	 */
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress_zlib(
+	          zlib_fixed_hello,
+	          13,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_EQUAL_SIZE(
+	 "uncompressed_data_size",
+	 uncompressed_data_size,
+	 (size_t) 5 );
+
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress_zlib(
+	          zlib_bad_checksum,
+	          13,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress_zlib(
+	          header_bad_method,
+	          2,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = 64;
+
+	result = libfsapfs_deflate_decompress_zlib(
+	          zlib_fixed_hello,
+	          2,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = (size_t) SSIZE_MAX + 1;
+
+	result = libfsapfs_deflate_decompress_zlib(
+	          zlib_fixed_hello,
+	          13,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	uncompressed_data_size = 2;
+
+	result = libfsapfs_deflate_decompress_zlib(
+	          zlib_fixed_hello,
+	          13,
+	          uncompressed_data,
+	          &uncompressed_data_size,
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_FSAPFS_TEST_MEMORY )
+	for( test_number = 0;
+	     test_number < 8;
+	     test_number++ )
+	{
+		uncompressed_data_size                  = 64;
+		fsapfs_test_malloc_attempts_before_fail = test_number;
+
+		result = libfsapfs_deflate_decompress(
+		          &( zlib_fixed_hello[ 2 ] ),
+		          7,
+		          uncompressed_data,
+		          &uncompressed_data_size,
+		          &error );
+
+		if( fsapfs_test_malloc_attempts_before_fail != -1 )
+		{
+			fsapfs_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			FSAPFS_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			libcerror_error_free(
+			 &error );
+		}
+		uncompressed_data_size                  = 64;
+		fsapfs_test_malloc_attempts_before_fail = test_number;
+
+		result = libfsapfs_deflate_decompress_zlib(
+		          zlib_fixed_hello,
+		          13,
+		          uncompressed_data,
+		          &uncompressed_data_size,
+		          &error );
+
+		if( fsapfs_test_malloc_attempts_before_fail != -1 )
+		{
+			fsapfs_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			FSAPFS_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_FSAPFS_TEST_MEMORY ) */
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
 /* The main program
@@ -2729,6 +3230,10 @@ int main(
 	 fsapfs_test_deflate_read_data_header );
 
 	FSAPFS_TEST_RUN(
+	 "libfsapfs_deflate_read_block_header",
+	 fsapfs_test_deflate_read_block_header );
+
+	FSAPFS_TEST_RUN(
 	 "libfsapfs_deflate_read_block",
 	 fsapfs_test_deflate_read_block );
 
@@ -2740,6 +3245,10 @@ int main(
 	 "libfsapfs_deflate_decompress_zlib",
 	 fsapfs_test_deflate_decompress_zlib );
 
+	FSAPFS_TEST_RUN(
+	 "libfsapfs_deflate_extended_cases",
+	 fsapfs_test_deflate_extended_cases );
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
@@ -2749,6 +3258,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }
 

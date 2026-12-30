@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #endif
 
+#include "fsapfs_test_function_hooks.h"
 #include "fsapfs_test_libcerror.h"
 #include "fsapfs_test_libfsapfs.h"
 #include "fsapfs_test_macros.h"
@@ -70,9 +71,58 @@ int fsapfs_test_notify_set_stream(
 	 "error",
 	 error );
 
+#if defined( FSAPFS_TEST_FUNCTION_HOOKS )
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_set failure */
+	result = libfsapfs_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	fsapfs_test_fclose_attempts_before_fail = 0;
+
+	result = libfsapfs_notify_set_stream(
+	          NULL,
+	          &error );
+
+	if( fsapfs_test_fclose_attempts_before_fail != -1 )
+	{
+		fsapfs_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	result = libfsapfs_notify_stream_close(
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( FSAPFS_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -175,9 +225,57 @@ int fsapfs_test_notify_stream_close(
 	 "error",
 	 error );
 
+#if defined( FSAPFS_TEST_FUNCTION_HOOKS )
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_close failure */
+	result = libfsapfs_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	fsapfs_test_fclose_attempts_before_fail = 0;
+
+	result = libfsapfs_notify_stream_close(
+	          &error );
+
+	if( fsapfs_test_fclose_attempts_before_fail != -1 )
+	{
+		fsapfs_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	result = libfsapfs_notify_stream_close(
+	          &error );
+
+	FSAPFS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FSAPFS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( FSAPFS_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -207,23 +305,22 @@ int main(
 
 	FSAPFS_TEST_RUN(
 	 "libfsapfs_notify_set_verbose",
-	 fsapfs_test_notify_set_verbose )
+	 fsapfs_test_notify_set_verbose );
 
 	FSAPFS_TEST_RUN(
 	 "libfsapfs_notify_set_stream",
-	 fsapfs_test_notify_set_stream )
+	 fsapfs_test_notify_set_stream );
 
 	FSAPFS_TEST_RUN(
 	 "libfsapfs_notify_stream_open",
-	 fsapfs_test_notify_stream_open )
+	 fsapfs_test_notify_stream_open );
 
 	FSAPFS_TEST_RUN(
 	 "libfsapfs_notify_stream_close",
-	 fsapfs_test_notify_stream_close )
+	 fsapfs_test_notify_stream_close );
 
 	return( EXIT_SUCCESS );
 
 on_error:
 	return( EXIT_FAILURE );
 }
-

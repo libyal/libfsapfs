@@ -42,8 +42,6 @@ void (*fsapfstools_signal_signal_handler)( fsapfstools_signal_t ) = NULL;
 BOOL WINAPI fsapfstools_signal_handler(
              fsapfstools_signal_t signal )
 {
-	static char *function = "fsapfstools_signal_handler";
-
 	switch( signal )
 	{
 		/* use Ctrl+C or Ctrl+Break to simulate SERVICE_CONTROL_STOP in debug mode

@@ -103,7 +103,12 @@ int libfsapfs_container_data_handle_initialize(
 		 "%s: unable to clear container data handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *container_data_handle );
+
+		*container_data_handle = NULL;
+
+		return( -1 );
 	}
 	( *container_data_handle )->io_handle = io_handle;
 

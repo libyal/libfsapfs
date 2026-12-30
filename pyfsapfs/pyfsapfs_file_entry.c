@@ -1876,10 +1876,10 @@ PyObject *pyfsapfs_file_entry_get_symbolic_link_target(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libfsapfs_file_entry_get_utf8_symbolic_link_target(
-		  pyfsapfs_file_entry->file_entry,
-		  target,
-		  target_size,
-		  &error );
+	          pyfsapfs_file_entry->file_entry,
+	          target,
+	          target_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -1901,9 +1901,9 @@ PyObject *pyfsapfs_file_entry_get_symbolic_link_target(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) target,
-			 (Py_ssize_t) target_size - 1,
-			 NULL );
+	                 (char *) target,
+	                 (Py_ssize_t) target_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 target );
@@ -2180,10 +2180,10 @@ PyObject *pyfsapfs_file_entry_has_extended_attribute_by_name(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libfsapfs_file_entry_has_extended_attribute_by_utf8_name(
-	           pyfsapfs_file_entry->file_entry,
-	           (uint8_t *) extended_attribute_name,
-	           extended_attribute_name_length,
-	           &error );
+	          pyfsapfs_file_entry->file_entry,
+	          (uint8_t *) extended_attribute_name,
+	          extended_attribute_name_length,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -2256,11 +2256,11 @@ PyObject *pyfsapfs_file_entry_get_extended_attribute_by_name(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libfsapfs_file_entry_get_extended_attribute_by_utf8_name(
-	           pyfsapfs_file_entry->file_entry,
-	           (uint8_t *) extended_attribute_name,
-	           extended_attribute_name_length,
-	           &extended_attribute,
-	           &error );
+	          pyfsapfs_file_entry->file_entry,
+	          (uint8_t *) extended_attribute_name,
+	          extended_attribute_name_length,
+	          &extended_attribute,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 

@@ -511,7 +511,8 @@ int libfsapfs_huffman_tree_get_symbol_from_bit_stream(
 
 		return( -1 );
 	}
-/* TODO get maximum_code_size of bits into local bit buffer */
+/* TODO get maximum_code_size of bits into local bit buffer
+ */
 
 	for( bit_index = 1;
 	     bit_index <= huffman_tree->maximum_code_size;

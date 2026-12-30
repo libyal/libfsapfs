@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <narrow_string.h>
 #include <system_string.h>
 #include <types.h>
@@ -30,6 +31,10 @@
 #include <stdlib.h>
 #endif
 
+#if defined( HAVE_UNISTD_H )
+#include <unistd.h>
+#endif
+
 #include "fsapfs_test_functions.h"
 #include "fsapfs_test_getopt.h"
 #include "fsapfs_test_libbfio.h"
@@ -37,6 +42,7 @@
 #include "fsapfs_test_libfsapfs.h"
 #include "fsapfs_test_macros.h"
 #include "fsapfs_test_memory.h"
+#include "fsapfs_test_synthetic_image.h"
 #include "fsapfs_test_unused.h"
 
 #if !defined( LIBFSAPFS_HAVE_BFIO )
@@ -1527,6 +1533,7 @@ int main(
 	libcerror_error_t *error          = NULL;
 	system_character_t *option_offset = NULL;
 	system_character_t *source        = NULL;
+	uint8_t *synthetic_image          = NULL;
 	system_integer_t option           = 0;
 	size_t string_length              = 0;
 	off64_t volume_offset             = 0;
@@ -1602,8 +1609,87 @@ int main(
 	 fsapfs_test_check_signatures_memory );
 
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
-	if( ( source != NULL )
-	 && ( volume_offset == 0 ) )
+	if( source == NULL )
+	{
+		synthetic_image = (uint8_t *) memory_allocate(
+		                               FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE );
+
+		FSAPFS_TEST_ASSERT_IS_NOT_NULL(
+		 "synthetic_image",
+		 synthetic_image );
+
+		result = fsapfs_test_synthetic_image_build(
+		          synthetic_image,
+		          FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE );
+
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = fsapfs_test_synthetic_image_write_file(
+		          _SYSTEM_STRING( "fsapfs_test_support.tmp" ),
+		          synthetic_image,
+		          FSAPFS_TEST_SYNTHETIC_IMAGE_SIZE,
+		          &error );
+
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = fsapfs_test_synthetic_image_write_file(
+		          _SYSTEM_STRING( "fsapfs_test_support_vol.tmp" ),
+		          &( synthetic_image[ 4 * 4096 ] ),
+		          4096,
+		          &error );
+
+		memory_free(
+		 synthetic_image );
+
+		FSAPFS_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		FSAPFS_TEST_RUN_WITH_ARGS(
+		 "libfsapfs_check_container_signature",
+		 fsapfs_test_check_container_signature,
+		 _SYSTEM_STRING( "fsapfs_test_support.tmp" ) );
+
+		FSAPFS_TEST_RUN_WITH_ARGS(
+		 "libfsapfs_check_volume_signature",
+		 fsapfs_test_check_volume_signature,
+		 _SYSTEM_STRING( "fsapfs_test_support_vol.tmp" ) );
+
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+
+		FSAPFS_TEST_RUN_WITH_ARGS(
+		 "libfsapfs_check_container_signature_wide",
+		 fsapfs_test_check_container_signature_wide,
+		 _SYSTEM_STRING( "fsapfs_test_support.tmp" ) );
+
+		FSAPFS_TEST_RUN_WITH_ARGS(
+		 "libfsapfs_check_volume_signature_wide",
+		 fsapfs_test_check_volume_signature_wide,
+		 _SYSTEM_STRING( "fsapfs_test_support_vol.tmp" ) );
+
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
+
+		FSAPFS_TEST_RUN_WITH_ARGS(
+		 "libfsapfs_check_container_signature_file_io_handle",
+		 fsapfs_test_check_container_signature_file_io_handle,
+		 _SYSTEM_STRING( "fsapfs_test_support.tmp" ) );
+
+		FSAPFS_TEST_RUN_WITH_ARGS(
+		 "libfsapfs_check_volume_signature_file_io_handle",
+		 fsapfs_test_check_volume_signature_file_io_handle,
+		 _SYSTEM_STRING( "fsapfs_test_support_vol.tmp" ) );
+
+		remove( "fsapfs_test_support.tmp" );
+		remove( "fsapfs_test_support_vol.tmp" );
+	}
+	else if( volume_offset == 0 )
 	{
 		FSAPFS_TEST_RUN_WITH_ARGS(
 		 "libfsapfs_check_container_signature",

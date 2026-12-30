@@ -41,34 +41,44 @@
  * Name "test" of 4 bytes
  */
 uint8_t fsapfs_test_attribute_values_key1[ 14 ] = {
-	/* fsapfs_file_system_btree_key_extended_attribute */
+	/* fsapfs_file_system_btree_key_extended_attribute
+	 */
 	0x88, 0x77, 0x66, 0x55, 0x44, 0x33, 0x22, 0x11,
-	/* Name size */
+	/* Name size
+	 */
 	0x04, 0x00
-	/* Name */
-	/* 't', 'e', 's', 't' */
+	/* Name
+	 */
+	/* 't', 'e', 's', 't'
+	 */
 };
 
 /* fsapfs_file_system_btree_key_extended_attribute
  * With an out-of-bounds name size
  */
 uint8_t fsapfs_test_attribute_values_key2[ 12 ] = {
-	/* fsapfs_file_system_btree_key_extended_attribute */
+	/* fsapfs_file_system_btree_key_extended_attribute
+	 */
 	0x88, 0x77, 0x66, 0x55, 0x44, 0x33, 0x22, 0x11,
-	/* Name size */
+	/* Name size
+	 */
 	0x00, 0x10
-	/* Name */
-	/* 0x00, 0x00 */
+	/* Name
+	 */
+	/* 0x00, 0x00
+	 */
 };
 
 /* fsapfs_file_system_btree_value_extended_attribute
  * Value is stored inline (flags 0x0002) and consists of 8 bytes
  */
 uint8_t fsapfs_test_attribute_values_value1[ 12 ] = {
-	/* fsapfs_file_system_btree_value_extended_attribute */
+	/* fsapfs_file_system_btree_value_extended_attribute
+	 */
 	0x02, 0x00,
 	0x08, 0x00,
-	/* Data */
+	/* Data
+	 */
 	0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08
 };
 
@@ -80,10 +90,12 @@ uint8_t fsapfs_test_attribute_values_value1[ 12 ] = {
  * Encryption identifier 4
  */
 uint8_t fsapfs_test_attribute_values_value2[ 52 ] = {
-	/* fsapfs_file_system_btree_value_extended_attribute */
+	/* fsapfs_file_system_btree_value_extended_attribute
+	 */
 	0x01, 0x00,
 	0x30, 0x00,
-	/* fsapfs_file_system_extended_attribute_data_stream */
+	/* fsapfs_file_system_extended_attribute_data_stream
+	 */
 	0xef, 0xcd, 0xab, 0x90, 0x78, 0x56, 0x34, 0x12,
 	0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -114,19 +126,19 @@ uint8_t fsapfs_test_attribute_values_name_data[ 4 ] = {
 int fsapfs_test_attribute_values_initialize(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	int result                               = 0;
+	int result                                     = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_malloc_fail_tests          = 1;
-	int number_of_memset_fail_tests          = 1;
-	int test_number                          = 0;
+	int number_of_malloc_fail_tests                = 1;
+	int number_of_memset_fail_tests                = 1;
+	int test_number                                = 0;
 #endif
 
 	/* Test regular cases
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -349,19 +361,19 @@ on_error:
 int fsapfs_test_attribute_values_read_key_data(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	int result                               = 0;
+	int result                                     = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_memcpy_fail_tests           = 1;
-	int number_of_malloc_fail_tests          = 1;
-	int test_number                          = 0;
+	int number_of_memcpy_fail_tests                = 1;
+	int number_of_malloc_fail_tests                = 1;
+	int test_number                                = 0;
 #endif
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -642,19 +654,19 @@ on_error:
 int fsapfs_test_attribute_values_read_value_data(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	int result                               = 0;
+	int result                                     = 0;
 
 #if defined( HAVE_FSAPFS_TEST_MEMORY )
-	int number_of_memcpy_fail_tests           = 1;
-	int number_of_malloc_fail_tests          = 1;
-	int test_number                          = 0;
+	int number_of_memcpy_fail_tests                = 1;
+	int number_of_malloc_fail_tests                = 1;
+	int test_number                                = 0;
 #endif
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -1006,22 +1018,22 @@ on_error:
 int fsapfs_test_attribute_values_compare_name_with_utf8_string(
      void )
 {
-	const uint8_t *less_string       = NULL;
-	const uint8_t *greater_string    = NULL;
-	libcerror_error_t *error        = NULL;
+	const uint8_t *less_string                     = NULL;
+	const uint8_t *greater_string                  = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	size_t string_length             = 0;
-	int result                       = 0;
-	static uint8_t equal_string[ 5 ] = {
+	size_t string_length                           = 0;
+	int result                                     = 0;
+	static uint8_t equal_string[ 5 ]               = {
 		't', 'e', 's', 't', 0 };
 
-	less_string      = (const uint8_t *) "ab";
-	greater_string    = (const uint8_t *) "zst";
-	string_length     = 2;
+	less_string                                    = (const uint8_t *) "ab";
+	greater_string                                 = (const uint8_t *) "zst";
+	string_length                                  = 2;
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -1157,16 +1169,16 @@ on_error:
 int fsapfs_test_attribute_values_get_utf8_name_size(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	size_t utf8_string_size                 = 0;
-	int result                               = 0;
-	static uint8_t name[ 5 ]                 = {
+	size_t utf8_string_size                        = 0;
+	int result                                     = 0;
+	static uint8_t name[ 5 ]                       = {
 		't', 'e', 's', 't', 0 };
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -1272,16 +1284,16 @@ on_error:
 int fsapfs_test_attribute_values_get_utf8_name(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	uint8_t utf8_string[ 6 ]                = { 0 };
-	int result                               = 0;
-	static uint8_t name[ 5 ]                 = {
+	uint8_t utf8_string[ 6 ]                       = { 0 };
+	int result                                     = 0;
+	static uint8_t name[ 5 ]                       = {
 		't', 'e', 's', 't', 0 };
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -1417,21 +1429,21 @@ on_error:
 int fsapfs_test_attribute_values_compare_name_with_utf16_string(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	int result                               = 0;
-	static uint16_t equal_string[ 5 ]        = {
+	int result                                     = 0;
+	static uint16_t equal_string[ 5 ]              = {
 		't', 'e', 's', 't', 0 };
 
-	static uint16_t greater_string[ 4 ]      = {
+	static uint16_t greater_string[ 4 ]            = {
 		'z', 't', 't', 0 };
 
-	static uint16_t less_string[ 3 ]         = {
+	static uint16_t less_string[ 3 ]               = {
 		'a', 'b', 0 };
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -1564,16 +1576,16 @@ on_error:
 int fsapfs_test_attribute_values_get_utf16_name_size(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	size_t utf16_string_size                = 0;
-	int result                               = 0;
-	static uint8_t name[ 5 ]                 = {
+	size_t utf16_string_size                       = 0;
+	int result                                     = 0;
+	static uint8_t name[ 5 ]                       = {
 		't', 'e', 's', 't', 0 };
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -1679,16 +1691,16 @@ on_error:
 int fsapfs_test_attribute_values_get_utf16_name(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	uint16_t utf16_string[ 6 ]              = { 0 };
-	int result                               = 0;
-	static uint8_t name[ 5 ]                 = {
+	uint16_t utf16_string[ 6 ]                     = { 0 };
+	int result                                     = 0;
+	static uint8_t name[ 5 ]                       = {
 		't', 'e', 's', 't', 0 };
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -1824,14 +1836,14 @@ on_error:
 int fsapfs_test_attribute_values_get_number_of_extents(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	int number_of_extents                   = 999;
-	int result                               = 0;
+	int number_of_extents                          = 999;
+	int result                                     = 0;
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -1945,13 +1957,13 @@ on_error:
 int fsapfs_test_attribute_values_get_extent_by_index(
      void )
 {
-	libcerror_error_t *error                = NULL;
+	libcerror_error_t *error                       = NULL;
 	libfsapfs_attribute_values_t *attribute_values = NULL;
-	int result                               = 0;
+	int result                                     = 0;
 
 	/* Initialize test
 	 */
-	result = libfsapfs_attribute_values_initialize(
+	result                                         = libfsapfs_attribute_values_initialize(
 	          &attribute_values,
 	          &error );
 
@@ -2116,5 +2128,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFSAPFS_DLL_IMPORT ) */
+#endif
 }

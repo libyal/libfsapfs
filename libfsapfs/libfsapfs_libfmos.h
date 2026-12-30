@@ -28,8 +28,8 @@
  */
 #if defined( HAVE_LOCAL_LIBFMOS )
 
-#include <libfmos_definitions.h>
 #include <libfmos_adc.h>
+#include <libfmos_definitions.h>
 #include <libfmos_lzfse.h>
 #include <libfmos_lzvn.h>
 #include <libfmos_types.h>

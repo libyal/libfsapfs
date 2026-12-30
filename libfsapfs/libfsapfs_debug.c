@@ -183,7 +183,8 @@ void libfsapfs_debug_print_container_read_only_compatible_features_flags(
 {
 	LIBFSAPFS_UNREFERENCED_PARAMETER( read_only_compatible_features_flags )
 
-	/* Currently there are no container read-only compatible feature flags defined */
+	/* Currently there are no container read-only compatible feature flags defined
+	 */
 }
 
 /* Prints the directory entry flags
@@ -530,7 +531,8 @@ void libfsapfs_debug_print_volume_read_only_compatible_features_flags(
 {
 	LIBFSAPFS_UNREFERENCED_PARAMETER( read_only_compatible_features_flags )
 
-	/* Currently there are no volume read-only compatible feature flags defined */
+	/* Currently there are no volume read-only compatible feature flags defined
+	 */
 }
 
 /* Prints the file system data type

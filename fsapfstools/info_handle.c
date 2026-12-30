@@ -1364,18 +1364,18 @@ int info_handle_posix_time_in_nano_seconds_value_fprint(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libfdatetime_posix_time_copy_to_utf16_string(
-			  posix_time,
-			  (uint16_t *) date_time_string,
-			  32,
-			  LIBFDATETIME_STRING_FORMAT_TYPE_ISO8601 | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-			  error );
+		          posix_time,
+		          (uint16_t *) date_time_string,
+		          32,
+		          LIBFDATETIME_STRING_FORMAT_TYPE_ISO8601 | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+		          error );
 #else
 		result = libfdatetime_posix_time_copy_to_utf8_string(
-			  posix_time,
-			  (uint8_t *) date_time_string,
-			  32,
-			  LIBFDATETIME_STRING_FORMAT_TYPE_ISO8601 | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-			  error );
+		          posix_time,
+		          (uint8_t *) date_time_string,
+		          32,
+		          LIBFDATETIME_STRING_FORMAT_TYPE_ISO8601 | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1477,18 +1477,18 @@ int info_handle_uuid_value_fprint(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libfguid_identifier_copy_to_utf16_string(
-		  uuid,
-		  (uint16_t *) uuid_string,
-		  48,
-		  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-		  error );
+	          uuid,
+	          (uint16_t *) uuid_string,
+	          48,
+	          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+	          error );
 #else
 	result = libfguid_identifier_copy_to_utf8_string(
-		  uuid,
-		  (uint8_t *) uuid_string,
-		  48,
-		  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-		  error );
+	          uuid,
+	          (uint8_t *) uuid_string,
+	          48,
+	          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -1628,7 +1628,8 @@ void info_handle_volume_read_only_compatible_features_flags_fprint(
 {
 	FSAPFSTOOLS_UNREFERENCED_PARAMETER( read_only_compatible_features_flags )
 
-	/* Currently there are no volume read-only compatible feature flags defined */
+	/* Currently there are no volume read-only compatible feature flags defined
+	 */
 
 	fprintf(
 	 notify_stream,
@@ -1998,7 +1999,8 @@ int info_handle_file_entry_value_with_name_fprint(
 
 		goto on_error;
 	}
-/* TODO move into function */
+/* TODO move into function
+ */
 	if( ( file_mode & 0x0001 ) != 0 )
 	{
 		file_mode_string[ 9 ] = 'x';
@@ -3105,18 +3107,18 @@ int info_handle_file_system_hierarchy_fprint(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libfguid_identifier_copy_to_utf16_string(
-			  uuid,
-			  (uint16_t *) &( uuid_string[ 1 ] ),
-			  48 - 1,
-			  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE | LIBFGUID_STRING_FORMAT_FLAG_USE_SURROUNDING_BRACES,
-			  error );
+		          uuid,
+		          (uint16_t *) &( uuid_string[ 1 ] ),
+		          48 - 1,
+		          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE | LIBFGUID_STRING_FORMAT_FLAG_USE_SURROUNDING_BRACES,
+		          error );
 #else
 		result = libfguid_identifier_copy_to_utf8_string(
-			  uuid,
-			  (uint8_t *) &( uuid_string[ 1 ] ),
-			  48 - 1,
-			  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE | LIBFGUID_STRING_FORMAT_FLAG_USE_SURROUNDING_BRACES,
-			  error );
+		          uuid,
+		          (uint8_t *) &( uuid_string[ 1 ] ),
+		          48 - 1,
+		          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE | LIBFGUID_STRING_FORMAT_FLAG_USE_SURROUNDING_BRACES,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -4076,7 +4078,8 @@ int info_handle_volume_fprint(
 	 read_only_compatible_features_flags,
 	 info_handle->notify_stream );
 
-/* TODO print additional volume information such as size */
+/* TODO print additional volume information such as size
+ */
 
 	result = libfsapfs_volume_is_locked(
 	          volume,
@@ -4140,7 +4143,8 @@ int info_handle_volume_fprint(
 
 				goto on_error;
 			}
-/* TODO move into separate print function */
+/* TODO move into separate print function
+ */
 			fprintf(
 			 info_handle->notify_stream,
 			 "\tSnapshot: %d information:\n",
@@ -4152,14 +4156,14 @@ int info_handle_volume_fprint(
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libfsapfs_snapshot_get_utf16_name_size(
-				  snapshot,
-				  &snapshot_name_size,
-				  error );
+			          snapshot,
+			          &snapshot_name_size,
+			          error );
 #else
 			result = libfsapfs_snapshot_get_utf8_name_size(
-				  snapshot,
-				  &snapshot_name_size,
-				  error );
+			          snapshot,
+			          &snapshot_name_size,
+			          error );
 #endif
 			if( result != 1 )
 			{
@@ -4190,16 +4194,16 @@ int info_handle_volume_fprint(
 				}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libfsapfs_snapshot_get_utf16_name(
-					  snapshot,
-					  (uint16_t *) snapshot_name,
-					  snapshot_name_size,
-					  error );
+				          snapshot,
+				          (uint16_t *) snapshot_name,
+				          snapshot_name_size,
+				          error );
 #else
 				result = libfsapfs_snapshot_get_utf8_name(
-					  snapshot,
-					  (uint8_t *) snapshot_name,
-					  snapshot_name_size,
-					  error );
+				          snapshot,
+				          (uint8_t *) snapshot_name,
+				          snapshot_name_size,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -4322,7 +4326,8 @@ int info_handle_container_fprint(
 
 		goto on_error;
 	}
-/* TODO print additional container information such as size */
+/* TODO print additional container information such as size
+ */
 
 	if( libfsapfs_container_get_number_of_volumes(
 	     info_handle->input_container,
