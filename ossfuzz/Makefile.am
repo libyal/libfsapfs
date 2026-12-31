@@ -12,13 +12,27 @@ AM_CPPFLAGS = \
 	@LIBBFIO_CPPFLAGS@
 
 bin_PROGRAMS = \
+	btree_fuzzer \
 	compression_fuzzer \
 	container_fuzzer \
 	extended_attribute_fuzzer \
 	file_entry_fuzzer \
+	key_bag_fuzzer \
 	name_fuzzer \
 	snapshot_fuzzer \
 	volume_fuzzer
+
+btree_fuzzer_SOURCES = \
+	btree_fuzzer.cc \
+	ossfuzz_libfsapfs.h
+
+btree_fuzzer_LDADD = \
+	@LIB_FUZZING_ENGINE@ \
+	../libfsapfs/libfsapfs.la \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@LIBINTL@
 
 compression_fuzzer_SOURCES = \
 	compression_fuzzer.cc \
@@ -86,6 +100,18 @@ file_entry_fuzzer_LDADD = \
 	@LIBCERROR_LIBADD@ \
 	@LIBINTL@
 
+key_bag_fuzzer_SOURCES = \
+	key_bag_fuzzer.cc \
+	ossfuzz_libfsapfs.h
+
+key_bag_fuzzer_LDADD = \
+	@LIB_FUZZING_ENGINE@ \
+	../libfsapfs/libfsapfs.la \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@LIBINTL@
+
 name_fuzzer_SOURCES = \
 	name_fuzzer.cc \
 	ossfuzz_libfsapfs.h
@@ -141,6 +167,8 @@ DISTCLEANFILES = \
 	Makefile.in
 
 splint-local:
+	@echo "Running splint on btree_fuzzer ..."
+	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(btree_fuzzer_SOURCES)
 	@echo "Running splint on compression_fuzzer ..."
 	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(compression_fuzzer_SOURCES)
 	@echo "Running splint on container_fuzzer ..."
@@ -149,6 +177,8 @@ splint-local:
 	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(extended_attribute_fuzzer_SOURCES)
 	@echo "Running splint on file_entry_fuzzer ..."
 	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(file_entry_fuzzer_SOURCES)
+	@echo "Running splint on key_bag_fuzzer ..."
+	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(key_bag_fuzzer_SOURCES)
 	@echo "Running splint on name_fuzzer ..."
 	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(name_fuzzer_SOURCES)
 	@echo "Running splint on snapshot_fuzzer ..."
